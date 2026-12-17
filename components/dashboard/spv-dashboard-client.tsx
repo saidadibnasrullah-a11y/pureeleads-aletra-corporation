@@ -422,14 +422,22 @@ export function SpvDashboardClient({ data }: DashboardProps) {
       </div>
 
       {/* Pencapaian Tim vs Target Bulanan */}
-      <Card>
+      <Card className="overflow-hidden">
+        <div className="h-1 w-full bg-gradient-to-r from-teal-700 via-teal-500 to-emerald-400" />
         <CardHeader className="pb-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2 text-teal-700">
-              <Target className="h-5 w-5" />
-              <CardTitle className="text-base">
-                Pencapaian Tim vs Target ({data.teamTarget.monthLabel})
-              </CardTitle>
+            <div className="flex items-center gap-3">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-700 ring-1 ring-teal-100">
+                <Target className="h-4 w-4" />
+              </span>
+              <div>
+                <CardTitle className="text-base">
+                  Pencapaian Tim vs Target ({data.teamTarget.monthLabel})
+                </CardTitle>
+                <CardDescription className="text-xs">
+                  Realisasi DO dihitung dari prospek berstatus DO dengan tanggal serah terima pada bulan berjalan.
+                </CardDescription>
+              </div>
             </div>
             <Link href="/target">
               <Button size="sm" variant="outline">
@@ -437,37 +445,34 @@ export function SpvDashboardClient({ data }: DashboardProps) {
               </Button>
             </Link>
           </div>
-          <CardDescription>
-            Realisasi DO dihitung dari prospek berstatus DO dengan tanggal serah terima pada bulan berjalan.
-          </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div>
-            <div className="mb-1.5 flex items-center justify-between text-sm">
-              <span className="font-medium text-foreground">
+            <div className="mb-2 flex items-center justify-between text-sm">
+              <span className="font-medium text-slate-600">
                 Target Utama DO:{" "}
-                <strong>
+                <strong className="font-bold tabular-nums text-slate-900">
                   {data.teamTarget.actualDo} / {data.teamTarget.targetDo} unit
                 </strong>
               </span>
-              <span className="font-bold text-teal-700">
+              <span className="rounded-full bg-teal-50 px-2.5 py-0.5 text-xs font-bold tabular-nums text-teal-800 ring-1 ring-teal-200/70">
                 {data.teamTarget.pctDo}%
               </span>
             </div>
-            <div className="h-3.5 w-full overflow-hidden rounded-full bg-muted">
+            <div className="h-3 w-full overflow-hidden rounded-full bg-slate-100 ring-1 ring-inset ring-slate-200/60">
               <div
-                className="h-full rounded-full bg-aletra-gradient transition-all"
+                className="h-full rounded-full bg-aletra-gradient transition-all duration-500"
                 style={{ width: `${Math.min(100, data.teamTarget.pctDo)}%` }}
               />
             </div>
           </div>
 
           {data.teamTarget.targetSpk > 0 && (
-            <div className="flex items-center justify-between rounded-xl bg-muted/50 px-3.5 py-2.5 text-xs">
-              <span className="text-muted-foreground">
-                Target SPK Pendamping:
+            <div className="flex items-center justify-between rounded-xl border border-slate-200/70 bg-slate-50/80 px-3.5 py-2.5 text-xs">
+              <span className="font-medium text-slate-500">
+                Target SPK Pendamping
               </span>
-              <span className="font-semibold text-foreground">
+              <span className="font-bold tabular-nums text-slate-900">
                 {data.teamTarget.actualSpk} / {data.teamTarget.targetSpk} unit
               </span>
             </div>

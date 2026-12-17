@@ -128,9 +128,10 @@ export function RaporListClient({
 
           {/* Tabel Perbandingan Laptop */}
           <Card className="hidden overflow-hidden md:block">
+            <div className="h-1 w-full bg-gradient-to-r from-teal-700 via-teal-500 to-emerald-400" />
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className="border-b border-border bg-muted/50 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                <thead className="border-b border-slate-200/80 bg-slate-50/90 text-[11px] font-bold uppercase tracking-[0.06em] text-slate-500">
                   <tr>
                     <th className="px-4 py-3">Sales</th>
                     <th className="px-4 py-3 text-right">Prospek</th>
@@ -144,9 +145,9 @@ export function RaporListClient({
                     <th className="px-4 py-3 text-right">Detail</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-border bg-white">
+                <tbody className="divide-y divide-slate-100 bg-white">
                   {rows.map((r) => (
-                    <tr key={r.salesId} className="hover:bg-muted/25">
+                    <tr key={r.salesId} className="transition-colors hover:bg-teal-50/30">
                       <td className="px-4 py-3">
                         <div className="font-semibold text-foreground">
                           {r.fullName}

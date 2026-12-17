@@ -1,3 +1,5 @@
+import { UserPlus } from "lucide-react";
+import { PageHero } from "@/components/layout/page-hero";
 import { NewLeadForm } from "@/components/leads/new-lead-form";
 import { isManagerRole } from "@/lib/auth/roles";
 import { requireProfile } from "@/lib/auth/session";
@@ -9,16 +11,17 @@ export default async function ProspekBaruPage() {
 
   return (
     <div className="space-y-5">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">
-          Tambah Prospek Baru
-        </h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          {isManagerRole(profile.role)
+      <PageHero
+        backHref="/prospek"
+        backLabel="Kembali ke Daftar Prospek"
+        icon={<UserPlus className="h-5 w-5" />}
+        title="Tambah Prospek Baru"
+        description={
+          isManagerRole(profile.role)
             ? "Catat prospek masuk dan bagikan langsung ke Sales yang bertugas."
-            : "Prospek baru akan tercatat otomatis atas nama Anda."}
-        </p>
-      </div>
+            : "Prospek baru akan tercatat otomatis atas nama Anda."
+        }
+      />
 
       <NewLeadForm
         userRole={profile.role}

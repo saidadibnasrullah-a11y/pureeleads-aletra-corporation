@@ -1,3 +1,5 @@
+import { Target } from "lucide-react";
+import { PageHero } from "@/components/layout/page-hero";
 import { SpvTargetsClient } from "@/components/targets/spv-targets-client";
 import { MANAGER_ROLES } from "@/lib/auth/roles";
 import { requireProfile } from "@/lib/auth/session";
@@ -14,14 +16,12 @@ export default async function TargetSpvPage({
 
   return (
     <div className="space-y-5">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">
-          Target Bulanan Sales
-        </h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Tetapkan target DO (dan SPK opsional) untuk setiap Sales per bulan.
-        </p>
-      </div>
+      <PageHero
+        icon={<Target className="h-5 w-5" />}
+        title="Target Bulanan Sales"
+        badge={range.label}
+        description="Tetapkan target DO dan SPK untuk setiap Sales per bulan."
+      />
 
       <SpvTargetsClient
         month={range.month}

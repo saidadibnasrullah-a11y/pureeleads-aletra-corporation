@@ -55,22 +55,31 @@ export default async function LoginPage({
             </div>
           )}
 
-          <Card className="overflow-hidden border-slate-200/80 shadow-xl shadow-slate-900/[0.06]">
-            <div className="h-1.5 w-full bg-aletra-gradient" />
-            <CardHeader className="space-y-3 pb-4 pt-7 text-center">
-              <div className="mx-auto inline-flex rounded-2xl bg-aletra-header px-5 py-2.5 shadow-md shadow-teal-950/15">
-                <BrandLogo compact />
+          <Card className="overflow-hidden border-slate-200/80 shadow-2xl shadow-teal-950/10">
+            <div className="relative overflow-hidden bg-aletra-header px-6 py-7 text-center text-white">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-emerald-400/20 blur-2xl"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-12 -left-10 h-32 w-32 rounded-full bg-cyan-400/15 blur-2xl"
+              />
+              <div className="relative space-y-3">
+                <div className="mx-auto inline-flex rounded-2xl border border-white/15 bg-white/10 px-4 py-2 backdrop-blur-md">
+                  <BrandLogo compact />
+                </div>
+                <div className="space-y-1">
+                  <h1 className="text-xl font-bold tracking-tight text-white">
+                    Masuk ke PureEleads
+                  </h1>
+                  <p className="text-xs text-teal-100/80">
+                    Portal manajemen prospek &amp; kinerja tim Aletra Puri.
+                  </p>
+                </div>
               </div>
-              <div className="space-y-1 pt-1">
-                <CardTitle className="text-xl font-bold tracking-tight">
-                  Masuk ke PureEleads
-                </CardTitle>
-                <CardDescription className="text-xs sm:text-sm">
-                  Portal manajemen prospek &amp; kinerja tim Aletra Puri.
-                </CardDescription>
-              </div>
-            </CardHeader>
-            <CardContent className="pb-7">
+            </div>
+            <CardContent className="p-6 sm:p-7">
               <LoginForm initialNotice={initialNotice} />
             </CardContent>
           </Card>

@@ -1,3 +1,5 @@
+import { Settings } from "lucide-react";
+import { PageHero } from "@/components/layout/page-hero";
 import { SettingsClient, type MasterRow } from "@/components/settings/settings-client";
 import { MANAGER_ROLES } from "@/lib/auth/roles";
 import { requireProfile } from "@/lib/auth/session";
@@ -27,14 +29,11 @@ export default async function PengaturanPage() {
 
   return (
     <div className="space-y-5">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">
-          Pengaturan Master Data
-        </h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Tambah, ubah nama, atau nonaktifkan tipe mobil, sumber prospek, dan alasan Lost.
-        </p>
-      </div>
+      <PageHero
+        icon={<Settings className="h-5 w-5" />}
+        title="Pengaturan Master Data"
+        description="Tambah, ubah nama, atau nonaktifkan tipe mobil, sumber prospek, dan alasan Lost."
+      />
 
       <SettingsClient
         carModels={(carsRes.data ?? []) as MasterRow[]}

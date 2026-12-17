@@ -1,3 +1,5 @@
+import { Users } from "lucide-react";
+import { PageHero } from "@/components/layout/page-hero";
 import { TimClient, type TeamMemberRow } from "@/components/team/tim-client";
 import { isAdminRole, MANAGER_ROLES, ROLE_ORDER } from "@/lib/auth/roles";
 import { requireProfile } from "@/lib/auth/session";
@@ -50,16 +52,16 @@ export default async function TimPage() {
 
   return (
     <div className="space-y-5">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">
-          {isAdmin ? "Kelola Tim & Akun" : "Kelola Tim Sales"}
-        </h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          {isAdmin
+      <PageHero
+        icon={<Users className="h-5 w-5" />}
+        title={isAdmin ? "Kelola Tim & Akun" : "Kelola Tim Sales"}
+        badge={`${members.length} Akun`}
+        description={
+          isAdmin
             ? "Buat akun Admin, SPV, atau Sales, ubah nama dan peran, atur ulang kata sandi, atau nonaktifkan akun."
-            : "Buat akun Sales baru, ubah nama dan keterangan jabatan, atau atur ulang kata sandi akun Sales."}
-        </p>
-      </div>
+            : "Buat akun Sales baru, ubah nama dan keterangan jabatan, atau atur ulang kata sandi akun Sales."
+        }
+      />
 
       <TimClient
         members={members}

@@ -1,3 +1,5 @@
+import { Target } from "lucide-react";
+import { PageHero } from "@/components/layout/page-hero";
 import { SalesTargetClient } from "@/components/targets/sales-target-client";
 import { requireProfile } from "@/lib/auth/session";
 import { getSalesOwnTargetData } from "@/lib/queries/monitoring";
@@ -13,14 +15,12 @@ export default async function TargetSayaPage({
 
   return (
     <div className="space-y-5">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">
-          Target Saya
-        </h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Pantau pencapaian target DO dan SPK bulanan Anda secara real-time.
-        </p>
-      </div>
+      <PageHero
+        icon={<Target className="h-5 w-5" />}
+        title="Target Saya"
+        badge={data.range.label}
+        description="Pantau pencapaian target DO dan SPK bulanan Anda secara real-time."
+      />
 
       <SalesTargetClient data={data} />
     </div>

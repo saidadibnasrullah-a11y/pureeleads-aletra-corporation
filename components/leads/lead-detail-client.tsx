@@ -244,89 +244,103 @@ export function LeadDetailClient({
   return (
     <div className="space-y-5">
       <AutoRefresh intervalMs={60_000} />
-      {/* Header Atas & Aksi Cepat */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="space-y-1">
-          <Link
-            href="/prospek"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-teal-700 hover:underline"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            Kembali ke Daftar Prospek
-          </Link>
-          <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="text-2xl font-bold tracking-tight text-foreground">
-              {lead.customer_name}
-            </h1>
-            <StageBadge stage={lead.stage} />
-            <OverdueBadge
-              stage={lead.stage}
-              firstContactedAt={lead.first_contacted_at}
-              createdAt={lead.created_at}
-              isArchived={lead.is_archived}
-            />
-            {lead.is_archived && (
-              <Badge variant="outline" className="gap-1">
-                <Archive className="h-3 w-3" /> Diarsipkan
-              </Badge>
-            )}
-          </div>
-          <p className="text-sm text-muted-foreground">
-            {lead.phone_normalized} · Pemegang:{" "}
-            <strong className="text-foreground">
-              {lead.owner?.full_name ?? "-"}
-            </strong>
-          </p>
-        </div>
-
-        <div className="flex flex-wrap gap-2">
-          {lead.stage === "new_lead" && (
-            <Button
-              type="button"
-              variant="secondary"
-              disabled={isMarkingContacted}
-              onClick={() => {
-                startMarkContacted(async () => {
-                  const res = await markLeadContactedAction(lead.id);
-                  if (res.ok) {
-                    toast.success(res.message);
-                    router.refresh();
-                  } else {
-                    toast.error(res.message);
-                  }
-                });
-              }}
+      {/* Header Eksekutif Prospek & Aksi Cepat */}
+      <div className="relative overflow-hidden rounded-2xl bg-aletra-header p-5 text-white shadow-lg shadow-teal-950/15 sm:px-6">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-14 -top-16 h-52 w-52 rounded-full bg-emerald-400/20 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-20 left-1/3 h-44 w-44 rounded-full bg-cyan-400/15 blur-3xl"
+        />
+        <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0 space-y-2">
+            <Link
+              href="/prospek"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-200 transition hover:text-white"
             >
-              {isMarkingContacted ? "Memproses..." : "Tandai Sudah Dihubungi"}
-            </Button>
-          )}
-          <a
-            href={toWhatsAppUrl(lead.phone_normalized)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 sm:flex-none"
-          >
-            <MessageCircle className="h-4 w-4" />
-            Hubungi via WhatsApp
-          </a>
-          <Button
-            type="button"
-            variant="outline"
-            disabled={isDoLockedForSales || isArchiving}
-            onClick={() => setArchiveConfirmOpen(true)}
-          >
-            {lead.is_archived ? (
-              <>
-                <ArchiveRestore className="h-4 w-4" />
-                Pulihkan
-              </>
-            ) : (
-              <>
-                <Archive className="h-4 w-4" />
-                Arsipkan
-              </>
+              <ArrowLeft className="h-3.5 w-3.5" />
+              Kembali ke Daftar Prospek
+            </Link>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h1 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
+                {lead.customer_name}
+              </h1>
+              <StageBadge stage={lead.stage} />
+              <OverdueBadge
+                stage={lead.stage}
+                firstContactedAt={lead.first_contacted_at}
+                createdAt={lead.created_at}
+                isArchived={lead.is_archived}
+              />
+              {lead.is_archived && (
+                <Badge
+                  variant="outline"
+                  className="gap-1 border-white/25 bg-white/10 text-white"
+                >
+                  <Archive className="h-3 w-3" /> Diarsipkan
+                </Badge>
+              )}
+            </div>
+            <p className="text-xs text-teal-100/85 sm:text-sm">
+              <span className="font-semibold text-white">{lead.phone_normalized}</span>{" "}
+              · Pemegang:{" "}
+              <strong className="text-white">
+                {lead.owner?.full_name ?? "-"}
+              </strong>
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            {lead.stage === "new_lead" && (
+              <button
+                type="button"
+                disabled={isMarkingContacted}
+                onClick={() => {
+                  startMarkContacted(async () => {
+                    const res = await markLeadContactedAction(lead.id);
+                    if (res.ok) {
+                      toast.success(res.message);
+                      router.refresh();
+                    } else {
+                      toast.error(res.message);
+                    }
+                  });
+                }}
+                className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/15 px-4 text-xs font-semibold text-white backdrop-blur-sm transition hover:bg-white/25 disabled:opacity-50"
+              >
+                {isMarkingContacted ? "Memproses..." : "Tandai Sudah Dihubungi"}
+              </button>
             )}
-          </Button>
+            <a
+              href={toWhatsAppUrl(lead.phone_normalized)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 text-xs font-bold text-white shadow-md shadow-emerald-950/20 transition hover:bg-emerald-400 sm:flex-none sm:text-sm"
+            >
+              <MessageCircle className="h-4 w-4" />
+              Hubungi via WhatsApp
+            </a>
+            <button
+              type="button"
+              disabled={isDoLockedForSales || isArchiving}
+              onClick={() => setArchiveConfirmOpen(true)}
+              className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-3.5 text-xs font-semibold text-white backdrop-blur-sm transition hover:bg-white/20 disabled:opacity-50"
+            >
+              {lead.is_archived ? (
+                <>
+                  <ArchiveRestore className="h-4 w-4" />
+                  Pulihkan
+                </>
+              ) : (
+                <>
+                  <Archive className="h-4 w-4" />
+                  Arsipkan
+                </>
+              )}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -341,7 +355,8 @@ export function LeadDetailClient({
       )}
 
       {/* 8 Tahapan Prospek */}
-      <Card>
+      <Card className="overflow-hidden">
+        <div className="h-1 w-full bg-gradient-to-r from-teal-700 via-teal-500 to-emerald-400" />
         <CardHeader className="pb-3">
           <CardTitle className="text-base">Tahap Prospek (8 Tahapan)</CardTitle>
           <CardDescription>

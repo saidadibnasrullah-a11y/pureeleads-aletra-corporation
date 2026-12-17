@@ -131,7 +131,8 @@ export function NewLeadForm({
   };
 
   return (
-    <Card className="mx-auto max-w-2xl">
+    <Card className="mx-auto max-w-2xl overflow-hidden">
+      <div className="h-1 w-full bg-gradient-to-r from-teal-700 via-teal-500 to-emerald-400" />
       <CardHeader>
         <CardTitle>Formulir Prospek Baru</CardTitle>
         <CardDescription>

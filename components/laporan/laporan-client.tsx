@@ -166,7 +166,8 @@ export function LaporanClient({
         </CardContent>
       </Card>
 
-      <Card className="border-teal-200 bg-teal-50/40">
+      <Card className="overflow-hidden border-teal-200/80 bg-gradient-to-br from-teal-50/60 via-white to-emerald-50/50">
+        <div className="h-1 w-full bg-gradient-to-r from-teal-700 via-teal-500 to-emerald-400" />
         <CardContent className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wide text-teal-700">

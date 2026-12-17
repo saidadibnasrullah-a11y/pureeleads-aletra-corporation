@@ -157,7 +157,8 @@ export function SettingsClient({
         ))}
       </div>
 
-      <Card>
+      <Card className="overflow-hidden">
+        <div className="h-1 w-full bg-gradient-to-r from-teal-700 via-teal-500 to-emerald-400" />
         <CardHeader>
           <CardTitle className="text-base">{currentSection.title}</CardTitle>
           <CardDescription>{currentSection.description}</CardDescription>

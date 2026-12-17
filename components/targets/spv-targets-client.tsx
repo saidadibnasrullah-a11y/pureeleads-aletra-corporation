@@ -186,7 +186,8 @@ export function SpvTargetsClient({
 
           {/* Tabel Laptop */}
           <Card className="hidden overflow-hidden md:block">
-            <CardHeader className="border-b border-border pb-3">
+            <div className="h-1 w-full bg-gradient-to-r from-teal-700 via-teal-500 to-emerald-400" />
+            <CardHeader className="border-b border-slate-200/70 pb-3">
               <div className="flex items-center gap-2 text-teal-700">
                 <Target className="h-5 w-5" />
                 <CardTitle className="text-base">Daftar Target per Sales</CardTitle>
@@ -197,7 +198,7 @@ export function SpvTargetsClient({
             </CardHeader>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className="border-b border-border bg-muted/50 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                <thead className="border-b border-slate-200/80 bg-slate-50/90 text-[11px] font-bold uppercase tracking-[0.06em] text-slate-500">
                   <tr>
                     <th className="px-4 py-3">Sales</th>
                     <th className="px-4 py-3">Target DO</th>

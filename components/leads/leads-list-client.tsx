@@ -509,7 +509,7 @@ export function LeadsListClient({
           <Card className="hidden overflow-hidden md:block">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className="border-b border-border bg-muted/50 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                <thead className="border-b border-slate-200/80 bg-slate-50/90 text-[11px] font-bold uppercase tracking-[0.06em] text-slate-500">
                   <tr>
                     {isManager && (
                       <th className="w-10 px-4 py-3">
@@ -530,9 +530,9 @@ export function LeadsListClient({
                     <th className="px-4 py-3 text-right">Aksi</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-border bg-white">
+                <tbody className="divide-y divide-slate-100 bg-white">
                   {leads.map((lead) => (
-                    <tr key={lead.id} className="hover:bg-muted/25">
+                    <tr key={lead.id} className="transition-colors hover:bg-teal-50/30">
                       {isManager && (
                         <td className="px-4 py-3">
                           <input

@@ -59,6 +59,13 @@ function getRoleBadgeClass(role: UserRole, jobTitle?: string | null): string {
   return "";
 }
 
+function getInitials(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "U";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+}
+
 export function TimClient({
   members,
   currentUserId,
@@ -323,9 +330,10 @@ export function TimClient({
 
       {/* Tabel Laptop */}
       <Card className="hidden overflow-hidden md:block">
+        <div className="h-1 w-full bg-gradient-to-r from-teal-700 via-teal-500 to-emerald-400" />
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-border bg-muted/50 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            <thead className="border-b border-slate-200/80 bg-slate-50/90 text-[11px] font-bold uppercase tracking-[0.06em] text-slate-500">
               <tr>
                 <th className="px-4 py-3">Nama</th>
                 <th className="px-4 py-3">Username</th>
@@ -335,14 +343,21 @@ export function TimClient({
                 <th className="px-4 py-3 text-right">Aksi</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-border bg-white">
+            <tbody className="divide-y divide-slate-100 bg-white">
               {members.map((m) => {
                 const manageable = canManageUser(currentUserRole, m.role);
                 const canChangeRole = isAdmin && m.id !== currentUserId;
                 return (
-                  <tr key={m.id} className="hover:bg-muted/25">
-                    <td className="px-4 py-3 font-semibold text-foreground">
-                      {m.full_name}
+                  <tr key={m.id} className="transition-colors hover:bg-teal-50/30">
+                    <td className="px-4 py-3">
+                      <div className="flex items-center gap-3">
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-xs font-bold text-teal-800 ring-1 ring-slate-200/80">
+                          {getInitials(m.full_name)}
+                        </span>
+                        <span className="font-semibold text-foreground">
+                          {m.full_name}
+                        </span>
+                      </div>
                     </td>
                     <td className="px-4 py-3 text-muted-foreground">
                       @{m.username}

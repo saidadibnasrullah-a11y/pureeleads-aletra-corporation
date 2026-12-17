@@ -1,3 +1,5 @@
+import { Award } from "lucide-react";
+import { PageHero } from "@/components/layout/page-hero";
 import { RaporListClient } from "@/components/rapor/rapor-list-client";
 import { MANAGER_ROLES } from "@/lib/auth/roles";
 import { requireProfile } from "@/lib/auth/session";
@@ -14,14 +16,12 @@ export default async function RaporSalesPage({
 
   return (
     <div className="space-y-5">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">
-          Rapor Kinerja Sales
-        </h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Bandingkan pencapaian target, kecepatan respon, keterlambatan, dan keaktifan antar Sales.
-        </p>
-      </div>
+      <PageHero
+        icon={<Award className="h-5 w-5" />}
+        title="Rapor Kinerja Sales"
+        badge={range.label}
+        description="Bandingkan pencapaian target, kecepatan respon, keterlambatan, dan keaktifan antar Sales."
+      />
 
       <RaporListClient
         month={range.month}

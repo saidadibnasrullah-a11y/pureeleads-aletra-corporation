@@ -18,6 +18,7 @@ import {
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { AutoRefresh } from "@/components/layout/auto-refresh";
+import { PageHero } from "@/components/layout/page-hero";
 import { OverdueBadge } from "@/components/leads/overdue-badge";
 import { StageBadge } from "@/components/leads/stage-badge";
 import { Badge } from "@/components/ui/badge";
@@ -164,52 +165,30 @@ export function DashboardSummaryDetailClient({
     <div className="space-y-5">
       <AutoRefresh intervalMs={60_000} />
 
-      {/* Header & Tombol Kembali */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-        <div className="space-y-1.5">
-          <Link
-            href={dashboardHref}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-700 hover:underline"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            Kembali ke Dashboard
-          </Link>
-
-          <div className="flex flex-wrap items-center gap-2.5">
-            <div
-              className={cn(
-                "flex h-10 w-10 items-center justify-center rounded-xl border",
-                meta.accentBg,
-                meta.accentText
-              )}
+      {/* Header Eksekutif & Tombol Kembali */}
+      <PageHero
+        backHref={dashboardHref}
+        backLabel="Kembali ke Dashboard"
+        icon={<HeaderIcon className="h-5 w-5" />}
+        title={meta.title}
+        badge={`${leads.length} Prospek`}
+        description={meta.description}
+        actions={
+          <>
+            <span className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/10 px-3 py-2 text-xs font-semibold text-teal-50 backdrop-blur-sm">
+              <Calendar className="h-3.5 w-3.5 text-emerald-300" />
+              <span>{filter.periodLabel}</span>
+            </span>
+            <Link
+              href="/prospek/baru"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-white/20 bg-white/15 px-3.5 text-xs font-semibold text-white backdrop-blur-sm transition hover:bg-white/25"
             >
-              <HeaderIcon className="h-5 w-5" />
-            </div>
-            <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-2xl font-bold tracking-tight text-foreground">
-                  {meta.title}
-                </h1>
-                <Badge>{leads.length} Prospek</Badge>
-              </div>
-              <p className="text-sm text-muted-foreground">{meta.description}</p>
-            </div>
-          </div>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-white px-3 py-2 text-xs font-semibold text-foreground">
-            <Calendar className="h-3.5 w-3.5 text-teal-600" />
-            <span>Periode: {filter.periodLabel}</span>
-          </div>
-          <Link href="/prospek/baru">
-            <Button size="sm" variant="secondary">
               <Plus className="h-4 w-4" />
               Tambah Prospek
-            </Button>
-          </Link>
-        </div>
-      </div>
+            </Link>
+          </>
+        }
+      />
 
       {/* Ringkasan Sebaran per Sales & per Tipe Mobil */}
       {leads.length > 0 && (

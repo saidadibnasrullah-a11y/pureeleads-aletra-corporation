@@ -1,3 +1,5 @@
+import { FileSpreadsheet } from "lucide-react";
+import { PageHero } from "@/components/layout/page-hero";
 import { LaporanClient } from "@/components/laporan/laporan-client";
 import { MANAGER_ROLES } from "@/lib/auth/roles";
 import { requireProfile } from "@/lib/auth/session";
@@ -50,14 +52,12 @@ export default async function LaporanPage({
 
   return (
     <div className="space-y-5">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">
-          Unduh Laporan
-        </h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Ekspor laporan prospek dan respon Sales dalam format Excel (.xlsx) atau CSV.
-        </p>
-      </div>
+      <PageHero
+        icon={<FileSpreadsheet className="h-5 w-5" />}
+        title="Unduh Laporan"
+        badge={`${preview.rows.length} Baris`}
+        description="Ekspor laporan prospek dan respon Sales dalam format Excel (.xlsx) atau CSV."
+      />
 
       <LaporanClient
         period={period}

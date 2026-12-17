@@ -80,7 +80,8 @@ export function SalesTargetClient({
 
       <div className="grid gap-4 md:grid-cols-2">
         {/* Target Utama DO */}
-        <Card>
+        <Card className="overflow-hidden">
+          <div className="h-1 w-full bg-gradient-to-r from-teal-700 via-teal-500 to-emerald-400" />
           <CardHeader className="pb-3">
             <div className="flex items-center gap-2 text-teal-700">
               <Target className="h-5 w-5" />
@@ -117,7 +118,8 @@ export function SalesTargetClient({
         </Card>
 
         {/* Target Pendamping SPK */}
-        <Card>
+        <Card className="overflow-hidden">
+          <div className="h-1 w-full bg-gradient-to-r from-slate-800 via-teal-700 to-cyan-600" />
           <CardHeader className="pb-3">
             <div className="flex items-center gap-2 text-emerald-700">
               <Flame className="h-5 w-5" />
