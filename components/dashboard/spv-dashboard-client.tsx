@@ -104,6 +104,15 @@ export function SpvDashboardClient({ data }: DashboardProps) {
     router.push(`/dashboard?${params.toString()}`);
   };
 
+  const buildProspekHref = (stage?: string) => {
+    const params = new URLSearchParams();
+    if (stage) params.set("stage", stage);
+    if (data.filter.dateFrom) params.set("dateFrom", data.filter.dateFrom);
+    if (data.filter.dateTo) params.set("dateTo", data.filter.dateTo);
+    const qs = params.toString();
+    return qs ? `/prospek?${qs}` : "/prospek";
+  };
+
   return (
     <div className="space-y-6">
       <AutoRefresh intervalMs={60_000} />
@@ -269,67 +278,107 @@ export function SpvDashboardClient({ data }: DashboardProps) {
         )}
       </Card>
 
-      {/* 5 Kartu Ringkasan */}
+      {/* 5 Kartu Ringkasan (Dapat Diklik ke Daftar Prospek Terfilter) */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-        <Card>
-          <CardContent className="p-4 sm:p-5">
-            <div className="flex items-center justify-between gap-2 text-muted-foreground">
-              <span className="text-xs font-medium">Total Prospek</span>
-              <Users className="h-4 w-4 shrink-0 text-teal-600" />
-            </div>
-            <p className="mt-2.5 text-3xl font-extrabold leading-none text-foreground">
-              {data.summary.totalLeads}
-            </p>
-          </CardContent>
-        </Card>
+        <Link
+          href={buildProspekHref()}
+          className="group block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+        >
+          <Card className="h-full cursor-pointer transition-all hover:-translate-y-0.5 hover:border-teal-400 hover:shadow-md active:translate-y-0">
+            <CardContent className="p-4 sm:p-5">
+              <div className="flex items-center justify-between gap-2 text-muted-foreground">
+                <span className="text-xs font-medium">Total Prospek</span>
+                <Users className="h-4 w-4 shrink-0 text-teal-600" />
+              </div>
+              <div className="mt-2.5 flex items-end justify-between gap-2">
+                <p className="text-3xl font-extrabold leading-none text-foreground">
+                  {data.summary.totalLeads}
+                </p>
+                <ChevronRight className="h-4 w-4 text-muted-foreground/60 transition-transform group-hover:translate-x-0.5 group-hover:text-teal-600" />
+              </div>
+            </CardContent>
+          </Card>
+        </Link>
 
-        <Card>
-          <CardContent className="p-4 sm:p-5">
-            <div className="flex items-center justify-between gap-2 text-muted-foreground">
-              <span className="text-xs font-medium">Test Drive</span>
-              <Car className="h-4 w-4 shrink-0 text-indigo-600" />
-            </div>
-            <p className="mt-2.5 text-3xl font-extrabold leading-none text-foreground">
-              {data.summary.testDrive}
-            </p>
-          </CardContent>
-        </Card>
+        <Link
+          href={buildProspekHref("test_drive")}
+          className="group block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+        >
+          <Card className="h-full cursor-pointer transition-all hover:-translate-y-0.5 hover:border-indigo-400 hover:shadow-md active:translate-y-0">
+            <CardContent className="p-4 sm:p-5">
+              <div className="flex items-center justify-between gap-2 text-muted-foreground">
+                <span className="text-xs font-medium">Test Drive</span>
+                <Car className="h-4 w-4 shrink-0 text-indigo-600" />
+              </div>
+              <div className="mt-2.5 flex items-end justify-between gap-2">
+                <p className="text-3xl font-extrabold leading-none text-foreground">
+                  {data.summary.testDrive}
+                </p>
+                <ChevronRight className="h-4 w-4 text-muted-foreground/60 transition-transform group-hover:translate-x-0.5 group-hover:text-indigo-600" />
+              </div>
+            </CardContent>
+          </Card>
+        </Link>
 
-        <Card>
-          <CardContent className="p-4 sm:p-5">
-            <div className="flex items-center justify-between gap-2 text-muted-foreground">
-              <span className="text-xs font-medium">SPK</span>
-              <Flame className="h-4 w-4 shrink-0 text-emerald-600" />
-            </div>
-            <p className="mt-2.5 text-3xl font-extrabold leading-none text-emerald-700">
-              {data.summary.spk}
-            </p>
-          </CardContent>
-        </Card>
+        <Link
+          href={buildProspekHref("spk")}
+          className="group block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+        >
+          <Card className="h-full cursor-pointer transition-all hover:-translate-y-0.5 hover:border-emerald-400 hover:shadow-md active:translate-y-0">
+            <CardContent className="p-4 sm:p-5">
+              <div className="flex items-center justify-between gap-2 text-muted-foreground">
+                <span className="text-xs font-medium">SPK</span>
+                <Flame className="h-4 w-4 shrink-0 text-emerald-600" />
+              </div>
+              <div className="mt-2.5 flex items-end justify-between gap-2">
+                <p className="text-3xl font-extrabold leading-none text-emerald-700">
+                  {data.summary.spk}
+                </p>
+                <ChevronRight className="h-4 w-4 text-muted-foreground/60 transition-transform group-hover:translate-x-0.5 group-hover:text-emerald-600" />
+              </div>
+            </CardContent>
+          </Card>
+        </Link>
 
-        <Card>
-          <CardContent className="p-4 sm:p-5">
-            <div className="flex items-center justify-between gap-2 text-muted-foreground">
-              <span className="text-xs font-medium">DO</span>
-              <TrendingUp className="h-4 w-4 shrink-0 text-green-700" />
-            </div>
-            <p className="mt-2.5 text-3xl font-extrabold leading-none text-green-700">
-              {data.summary.do}
-            </p>
-          </CardContent>
-        </Card>
+        <Link
+          href={buildProspekHref("do")}
+          className="group block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-600"
+        >
+          <Card className="h-full cursor-pointer transition-all hover:-translate-y-0.5 hover:border-green-500 hover:shadow-md active:translate-y-0">
+            <CardContent className="p-4 sm:p-5">
+              <div className="flex items-center justify-between gap-2 text-muted-foreground">
+                <span className="text-xs font-medium">DO</span>
+                <TrendingUp className="h-4 w-4 shrink-0 text-green-700" />
+              </div>
+              <div className="mt-2.5 flex items-end justify-between gap-2">
+                <p className="text-3xl font-extrabold leading-none text-green-700">
+                  {data.summary.do}
+                </p>
+                <ChevronRight className="h-4 w-4 text-muted-foreground/60 transition-transform group-hover:translate-x-0.5 group-hover:text-green-700" />
+              </div>
+            </CardContent>
+          </Card>
+        </Link>
 
-        <Card className="col-span-2 sm:col-span-1">
-          <CardContent className="p-4 sm:p-5">
-            <div className="flex items-center justify-between gap-2 text-muted-foreground">
-              <span className="text-xs font-medium">Lost</span>
-              <XCircle className="h-4 w-4 shrink-0 text-slate-500" />
-            </div>
-            <p className="mt-2.5 text-3xl font-extrabold leading-none text-slate-700">
-              {data.summary.lost}
-            </p>
-          </CardContent>
-        </Card>
+        <Link
+          href={buildProspekHref("lost")}
+          className="group col-span-2 block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-500 sm:col-span-1"
+        >
+          <Card className="h-full cursor-pointer transition-all hover:-translate-y-0.5 hover:border-slate-400 hover:shadow-md active:translate-y-0">
+            <CardContent className="p-4 sm:p-5">
+              <div className="flex items-center justify-between gap-2 text-muted-foreground">
+                <span className="text-xs font-medium">Lost</span>
+                <XCircle className="h-4 w-4 shrink-0 text-slate-500" />
+              </div>
+              <div className="mt-2.5 flex items-end justify-between gap-2">
+                <p className="text-3xl font-extrabold leading-none text-slate-700">
+                  {data.summary.lost}
+                </p>
+                <ChevronRight className="h-4 w-4 text-muted-foreground/60 transition-transform group-hover:translate-x-0.5 group-hover:text-slate-600" />
+              </div>
+            </CardContent>
+          </Card>
+        </Link>
       </div>
 
       {/* Pencapaian Tim vs Target Bulanan */}
