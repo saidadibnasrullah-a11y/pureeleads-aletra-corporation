@@ -27,28 +27,34 @@ import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import {
   canManageUser,
+  DEFAULT_SALES_JOB_TITLE,
+  getProfileRoleLabel,
   isAdminRole,
   ROLE_FULL_LABELS,
-  ROLE_LABELS,
+  SALES_JOB_TITLES,
 } from "@/lib/auth/roles";
 import { cn } from "@/lib/utils/cn";
-import type { UserRole } from "@/types/database";
+import type { SalesJobTitle, UserRole } from "@/types/database";
 
 export interface TeamMemberRow {
   id: string;
   full_name: string;
   username: string;
   role: UserRole;
+  job_title: string | null;
   is_active: boolean;
   activeLeadCount: number;
 }
 
-function getRoleBadgeClass(role: UserRole): string {
+function getRoleBadgeClass(role: UserRole, jobTitle?: string | null): string {
   if (role === "admin") {
     return "border-indigo-200 bg-indigo-50 text-indigo-800";
   }
   if (role === "spv") {
     return "border-teal-200 bg-teal-50 text-teal-800";
+  }
+  if (jobTitle === "Sales Counter") {
+    return "border-amber-200 bg-amber-50 text-amber-800";
   }
   return "";
 }
@@ -72,11 +78,17 @@ export function TimClient({
   const [newUsername, setNewUsername] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [newRole, setNewRole] = useState<UserRole>("sales");
+  const [newJobTitle, setNewJobTitle] = useState<SalesJobTitle>(
+    DEFAULT_SALES_JOB_TITLE
+  );
 
-  // Modal Ubah Nama / Peran
+  // Modal Ubah Nama / Peran / Jabatan
   const [editTarget, setEditTarget] = useState<TeamMemberRow | null>(null);
   const [editFullName, setEditFullName] = useState("");
   const [editRole, setEditRole] = useState<UserRole>("sales");
+  const [editJobTitle, setEditJobTitle] = useState<SalesJobTitle>(
+    DEFAULT_SALES_JOB_TITLE
+  );
 
   // Modal Reset Sandi
   const [resetTarget, setResetTarget] = useState<TeamMemberRow | null>(null);
@@ -96,16 +108,23 @@ export function TimClient({
     setEditTarget(member);
     setEditFullName(member.full_name);
     setEditRole(member.role);
+    setEditJobTitle(
+      member.job_title === "Sales Counter"
+        ? "Sales Counter"
+        : DEFAULT_SALES_JOB_TITLE
+    );
   };
 
   const handleCreate = (e: React.FormEvent) => {
     e.preventDefault();
     startTransition(async () => {
+      const targetRole: UserRole = isAdmin ? newRole : "sales";
       const res = await createTeamMemberAction({
         fullName: newFullName,
         username: newUsername,
         password: newPassword,
-        role: isAdmin ? newRole : "sales",
+        role: targetRole,
+        jobTitle: targetRole === "sales" ? newJobTitle : null,
       });
       if (res.ok) {
         toast.success(res.message);
@@ -114,6 +133,7 @@ export function TimClient({
         setNewUsername("");
         setNewPassword("");
         setNewRole("sales");
+        setNewJobTitle(DEFAULT_SALES_JOB_TITLE);
         router.refresh();
       } else {
         toast.error(res.message);
@@ -126,10 +146,12 @@ export function TimClient({
     if (!editTarget) return;
     startTransition(async () => {
       const canEditRole = isAdmin && editTarget.id !== currentUserId;
+      const effectiveRole: UserRole = canEditRole ? editRole : editTarget.role;
       const res = await updateTeamMemberAction({
         userId: editTarget.id,
         fullName: editFullName,
         role: canEditRole ? editRole : undefined,
+        jobTitle: effectiveRole === "sales" ? editJobTitle : null,
       });
       if (res.ok) {
         toast.success(res.message);
@@ -225,8 +247,11 @@ export function TimClient({
                     <p className="text-xs text-muted-foreground">@{m.username}</p>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <Badge variant="outline" className={cn(getRoleBadgeClass(m.role))}>
-                      {ROLE_LABELS[m.role]}
+                    <Badge
+                      variant="outline"
+                      className={cn(getRoleBadgeClass(m.role, m.job_title))}
+                    >
+                      {getProfileRoleLabel(m.role, m.job_title)}
                     </Badge>
                     <Badge variant={m.is_active ? "default" : "danger"}>
                       {m.is_active ? "Aktif" : "Nonaktif"}
@@ -247,7 +272,7 @@ export function TimClient({
                       onClick={() => openEditDialog(m)}
                     >
                       <Pencil className="h-3.5 w-3.5" />
-                      {canChangeRole ? "Ubah Akun" : "Ubah Nama"}
+                      {canChangeRole || m.role === "sales" ? "Ubah Akun" : "Ubah Nama"}
                     </Button>
                     <Button
                       size="sm"
@@ -303,7 +328,7 @@ export function TimClient({
               <tr>
                 <th className="px-4 py-3">Nama</th>
                 <th className="px-4 py-3">Username</th>
-                <th className="px-4 py-3">Peran</th>
+                <th className="px-4 py-3">Peran / Keterangan</th>
                 <th className="px-4 py-3">Status</th>
                 <th className="px-4 py-3 text-right">Prospek Aktif</th>
                 <th className="px-4 py-3 text-right">Aksi</th>
@@ -324,9 +349,9 @@ export function TimClient({
                     <td className="px-4 py-3">
                       <Badge
                         variant="outline"
-                        className={cn(getRoleBadgeClass(m.role))}
+                        className={cn(getRoleBadgeClass(m.role, m.job_title))}
                       >
-                        {ROLE_LABELS[m.role]}
+                        {getProfileRoleLabel(m.role, m.job_title)}
                       </Badge>
                     </td>
                     <td className="px-4 py-3">
@@ -345,7 +370,7 @@ export function TimClient({
                             variant="outline"
                             onClick={() => openEditDialog(m)}
                           >
-                            {canChangeRole ? "Ubah Akun" : "Ubah Nama"}
+                            {canChangeRole || m.role === "sales" ? "Ubah Akun" : "Ubah Nama"}
                           </Button>
                           <Button
                             size="sm"
@@ -439,6 +464,24 @@ export function TimClient({
               </Select>
             </div>
           )}
+          {(!isAdmin || newRole === "sales") && (
+            <div className="space-y-1.5">
+              <Label htmlFor="newJobTitle">Keterangan Sales *</Label>
+              <Select
+                id="newJobTitle"
+                value={newJobTitle}
+                onChange={(e) =>
+                  setNewJobTitle(e.target.value as SalesJobTitle)
+                }
+              >
+                {SALES_JOB_TITLES.map((title) => (
+                  <option key={title} value={title}>
+                    {title}
+                  </option>
+                ))}
+              </Select>
+            </div>
+          )}
           <div className="space-y-1.5">
             <Label htmlFor="newPass">Kata Sandi Awal *</Label>
             <Input
@@ -476,12 +519,13 @@ export function TimClient({
         </form>
       </ModalDialog>
 
-      {/* Modal Ubah Nama / Peran */}
+      {/* Modal Ubah Nama / Peran / Jabatan */}
       <ModalDialog
         open={Boolean(editTarget)}
         onClose={() => !isPending && setEditTarget(null)}
         title={
-          isAdmin && editTarget?.id !== currentUserId
+          (isAdmin && editTarget?.id !== currentUserId) ||
+          editTarget?.role === "sales"
             ? "Ubah Data Akun"
             : "Ubah Nama Akun"
         }
@@ -510,6 +554,27 @@ export function TimClient({
               </Select>
             </div>
           )}
+          {editTarget &&
+            ((isAdmin && editTarget.id !== currentUserId
+              ? editRole
+              : editTarget.role) === "sales") && (
+              <div className="space-y-1.5">
+                <Label htmlFor="editJobTitle">Keterangan Sales *</Label>
+                <Select
+                  id="editJobTitle"
+                  value={editJobTitle}
+                  onChange={(e) =>
+                    setEditJobTitle(e.target.value as SalesJobTitle)
+                  }
+                >
+                  {SALES_JOB_TITLES.map((title) => (
+                    <option key={title} value={title}>
+                      {title}
+                    </option>
+                  ))}
+                </Select>
+              </div>
+            )}
           <div className="flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end">
             <Button
               type="button"

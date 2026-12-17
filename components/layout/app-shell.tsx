@@ -18,7 +18,12 @@ import {
 } from "lucide-react";
 import { BrandLogo } from "./brand-logo";
 import { AppFooter } from "./app-footer";
-import { getRoleHomePath, isAdminRole, isManagerRole, ROLE_LABELS } from "@/lib/auth/roles";
+import {
+  getProfileRoleLabel,
+  getRoleHomePath,
+  isAdminRole,
+  isManagerRole,
+} from "@/lib/auth/roles";
 import { cn } from "@/lib/utils/cn";
 import type { Profile } from "@/types/database";
 
@@ -93,7 +98,7 @@ export function AppShell({
                 {profile.full_name}
               </span>
               <span className="rounded-full bg-white/25 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider">
-                {ROLE_LABELS[profile.role]}
+                {getProfileRoleLabel(profile.role, profile.job_title)}
               </span>
             </Link>
           </div>

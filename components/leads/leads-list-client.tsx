@@ -28,7 +28,7 @@ import { ModalDialog } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
-import { isManagerRole, ROLE_LABELS } from "@/lib/auth/roles";
+import { getProfileRoleLabel, isManagerRole } from "@/lib/auth/roles";
 import type { LeadFilters, LeadListItem } from "@/lib/queries/leads";
 import { formatWibDate, formatWibDateTime } from "@/lib/utils/date";
 import { toWhatsAppUrl } from "@/lib/utils/phone";
@@ -48,7 +48,12 @@ export function LeadsListClient({
   initialFilters: LeadFilters;
   carModels: Array<{ id: string; name: string }>;
   leadSources: Array<{ id: string; name: string }>;
-  activeTeam: Array<{ id: string; full_name: string; role: UserRole }>;
+  activeTeam: Array<{
+    id: string;
+    full_name: string;
+    role: UserRole;
+    job_title?: string | null;
+  }>;
 }) {
   const router = useRouter();
   const isManager = isManagerRole(userRole);
@@ -632,7 +637,7 @@ export function LeadsListClient({
             >
               {activeTeam.map((m) => (
                 <option key={m.id} value={m.id}>
-                  {m.full_name} ({ROLE_LABELS[m.role]})
+                  {m.full_name} ({getProfileRoleLabel(m.role, m.job_title)})
                 </option>
               ))}
             </Select>

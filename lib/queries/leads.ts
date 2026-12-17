@@ -72,7 +72,7 @@ export async function getActiveMasterOptions() {
       .order("name", { ascending: true }),
     supabase
       .from("profiles")
-      .select("id, full_name, username, role, is_active")
+      .select("id, full_name, username, role, job_title, is_active")
       .eq("is_active", true)
       .order("full_name", { ascending: true }),
   ]);
@@ -82,7 +82,7 @@ export async function getActiveMasterOptions() {
     leadSources: (sourcesRes.data ?? []) as Array<Pick<LeadSource, "id" | "name" | "sort_order">>,
     lostReasons: (reasonsRes.data ?? []) as Array<Pick<LostReason, "id" | "name" | "sort_order">>,
     activeTeam: (teamRes.data ?? []) as Array<
-      Pick<Profile, "id" | "full_name" | "username" | "role" | "is_active">
+      Pick<Profile, "id" | "full_name" | "username" | "role" | "job_title" | "is_active">
     >,
   };
 }

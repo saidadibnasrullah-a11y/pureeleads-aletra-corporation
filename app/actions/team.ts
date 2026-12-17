@@ -4,6 +4,8 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import {
   canManageUser,
+  DEFAULT_SALES_JOB_TITLE,
+  getProfileRoleLabel,
   MANAGER_ROLES,
   ROLE_LABELS,
 } from "@/lib/auth/roles";
@@ -14,6 +16,7 @@ import { usernameSchema, usernameToInternalEmail } from "@/lib/validators/auth";
 import type { UserRole } from "@/types/database";
 
 const userRoleSchema = z.enum(["admin", "spv", "sales"]);
+const salesJobTitleSchema = z.enum(["Sales Consultant", "Sales Counter"]);
 
 const createMemberSchema = z.object({
   fullName: z
@@ -27,6 +30,7 @@ const createMemberSchema = z.object({
     .min(8, "Kata sandi minimal 8 karakter.")
     .max(100, "Kata sandi terlalu panjang."),
   role: userRoleSchema.default("sales"),
+  jobTitle: salesJobTitleSchema.optional().nullable(),
 });
 
 const updateMemberSchema = z.object({
@@ -37,6 +41,7 @@ const updateMemberSchema = z.object({
     .min(2, "Nama lengkap minimal 2 karakter.")
     .max(80, "Nama terlalu panjang."),
   role: userRoleSchema.optional(),
+  jobTitle: salesJobTitleSchema.optional().nullable(),
 });
 
 const resetPasswordSchema = z.object({
@@ -52,12 +57,14 @@ export async function createTeamMemberAction(input: {
   username: string;
   password: string;
   role?: UserRole;
+  jobTitle?: string | null;
 }): Promise<{ ok: boolean; message: string }> {
   const actor = await requireProfile(MANAGER_ROLES);
 
   const parsed = createMemberSchema.safeParse({
     ...input,
     role: input.role ?? "sales",
+    jobTitle: input.jobTitle || undefined,
   });
   if (!parsed.success) {
     return {
@@ -73,6 +80,11 @@ export async function createTeamMemberAction(input: {
       message: "Hanya Admin yang dapat membuat akun Admin atau SPV.",
     };
   }
+
+  const targetJobTitle =
+    targetRole === "sales"
+      ? parsed.data.jobTitle ?? DEFAULT_SALES_JOB_TITLE
+      : null;
 
   const admin = createAdminClient();
 
@@ -97,6 +109,7 @@ export async function createTeamMemberAction(input: {
       full_name: parsed.data.fullName,
       username: parsed.data.username,
       role: targetRole,
+      job_title: targetJobTitle,
     },
   });
 
@@ -112,6 +125,7 @@ export async function createTeamMemberAction(input: {
     full_name: parsed.data.fullName,
     username: parsed.data.username,
     role: targetRole,
+    job_title: targetJobTitle,
     is_active: true,
   });
 
@@ -130,7 +144,7 @@ export async function createTeamMemberAction(input: {
 
   return {
     ok: true,
-    message: `Akun ${ROLE_LABELS[targetRole]} "${parsed.data.fullName}" berhasil dibuat.`,
+    message: `Akun ${getProfileRoleLabel(targetRole, targetJobTitle)} "${parsed.data.fullName}" berhasil dibuat.`,
   };
 }
 
@@ -138,10 +152,14 @@ export async function updateTeamMemberAction(input: {
   userId: string;
   fullName: string;
   role?: UserRole;
+  jobTitle?: string | null;
 }): Promise<{ ok: boolean; message: string }> {
   const actor = await requireProfile(MANAGER_ROLES);
 
-  const parsed = updateMemberSchema.safeParse(input);
+  const parsed = updateMemberSchema.safeParse({
+    ...input,
+    jobTitle: input.jobTitle || undefined,
+  });
   if (!parsed.success) {
     return {
       ok: false,
@@ -152,9 +170,14 @@ export async function updateTeamMemberAction(input: {
   const admin = createAdminClient();
   const { data: targetProfile } = await admin
     .from("profiles")
-    .select("id, username, role")
+    .select("id, username, role, job_title")
     .eq("id", parsed.data.userId)
-    .maybeSingle<{ id: string; username: string; role: UserRole }>();
+    .maybeSingle<{
+      id: string;
+      username: string;
+      role: UserRole;
+      job_title: string | null;
+    }>();
 
   if (!targetProfile) {
     return { ok: false, message: "Akun tidak ditemukan." };
@@ -185,9 +208,19 @@ export async function updateTeamMemberAction(input: {
     }
   }
 
+  const nextJobTitle =
+    nextRole === "sales"
+      ? parsed.data.jobTitle ?? targetProfile.job_title ?? DEFAULT_SALES_JOB_TITLE
+      : null;
+
   const supabase = await createClient();
-  const updatePayload: { full_name: string; role?: UserRole } = {
+  const updatePayload: {
+    full_name: string;
+    role?: UserRole;
+    job_title: string | null;
+  } = {
     full_name: parsed.data.fullName,
+    job_title: nextJobTitle,
   };
   if (roleChanged) {
     updatePayload.role = nextRole;
@@ -207,6 +240,7 @@ export async function updateTeamMemberAction(input: {
       full_name: parsed.data.fullName,
       username: targetProfile.username,
       role: nextRole,
+      job_title: nextJobTitle,
     },
   });
 
@@ -217,9 +251,7 @@ export async function updateTeamMemberAction(input: {
 
   return {
     ok: true,
-    message: roleChanged
-      ? `Akun diperbarui (${ROLE_LABELS[nextRole]}).`
-      : "Nama akun berhasil diperbarui.",
+    message: `Data akun (${getProfileRoleLabel(nextRole, nextJobTitle)}) berhasil diperbarui.`,
   };
 }
 

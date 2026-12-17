@@ -23,6 +23,7 @@ CREATE TABLE public.profiles (
   full_name text NOT NULL CHECK (char_length(btrim(full_name)) >= 2),
   username text NOT NULL UNIQUE CHECK (username ~ '^[a-z0-9._-]{3,32}$'),
   role public.user_role NOT NULL DEFAULT 'sales',
+  job_title text,
   is_active boolean NOT NULL DEFAULT true,
   created_at timestamptz NOT NULL DEFAULT now(),
   updated_at timestamptz NOT NULL DEFAULT now()
@@ -316,6 +317,7 @@ AS $$
 BEGIN
   NEW.username := lower(btrim(NEW.username));
   NEW.full_name := btrim(NEW.full_name);
+  NEW.job_title := NULLIF(btrim(COALESCE(NEW.job_title, '')), '');
 
   IF auth.uid() IS NOT NULL THEN
     IF public.is_admin() THEN
@@ -324,8 +326,10 @@ BEGIN
       END IF;
     ELSIF public.is_spv() THEN
       IF OLD.id = auth.uid() THEN
-        IF NEW.role IS DISTINCT FROM OLD.role OR NEW.is_active IS DISTINCT FROM OLD.is_active THEN
-          RAISE EXCEPTION 'Hanya Admin yang dapat mengubah peran atau status aktif akun ini.';
+        IF NEW.role IS DISTINCT FROM OLD.role
+          OR NEW.is_active IS DISTINCT FROM OLD.is_active
+          OR NEW.job_title IS DISTINCT FROM OLD.job_title THEN
+          RAISE EXCEPTION 'Hanya Admin yang dapat mengubah peran, jabatan, atau status aktif akun ini.';
         END IF;
       ELSE
         IF OLD.role <> 'sales' THEN
@@ -336,8 +340,10 @@ BEGIN
         END IF;
       END IF;
     ELSE
-      IF NEW.role IS DISTINCT FROM OLD.role OR NEW.is_active IS DISTINCT FROM OLD.is_active THEN
-        RAISE EXCEPTION 'Hanya Admin atau SPV yang dapat mengubah peran atau status aktif akun.';
+      IF NEW.role IS DISTINCT FROM OLD.role
+        OR NEW.is_active IS DISTINCT FROM OLD.is_active
+        OR NEW.job_title IS DISTINCT FROM OLD.job_title THEN
+        RAISE EXCEPTION 'Hanya Admin atau SPV yang dapat mengubah peran, jabatan, atau status aktif akun.';
       END IF;
     END IF;
   END IF;

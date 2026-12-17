@@ -29,7 +29,7 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { ROLE_FULL_LABELS } from "@/lib/auth/roles";
+import { getProfileFullRoleLabel } from "@/lib/auth/roles";
 import { changePasswordSchema, updateProfileSchema } from "@/lib/validators/auth";
 import type { Profile } from "@/types/database";
 
@@ -156,7 +156,7 @@ export function ProfileForms({ profile }: { profile: Profile }) {
             <div className="rounded-xl bg-muted/60 px-3.5 py-2.5 text-xs text-muted-foreground">
               Peran akun:{" "}
               <span className="font-semibold text-foreground">
-                {ROLE_FULL_LABELS[profile.role]}
+                {getProfileFullRoleLabel(profile.role, profile.job_title)}
               </span>
             </div>
 

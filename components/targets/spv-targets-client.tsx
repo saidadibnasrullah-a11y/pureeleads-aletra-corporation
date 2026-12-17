@@ -15,11 +15,13 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { getProfileRoleLabel } from "@/lib/auth/roles";
 
 interface TargetRow {
   salesId: string;
   fullName: string;
   username: string;
+  jobTitle?: string | null;
   isActive: boolean;
   targetDo: number;
   targetSpk: number;
@@ -127,7 +129,7 @@ export function SpvTargetsClient({
                           {row.fullName}
                         </p>
                         <p className="text-xs text-muted-foreground">
-                          @{row.username}
+                          @{row.username} · {getProfileRoleLabel("sales", row.jobTitle)}
                         </p>
                       </div>
                       <Badge>
@@ -218,7 +220,7 @@ export function SpvTargetsClient({
                             {row.fullName}
                           </div>
                           <div className="text-xs text-muted-foreground">
-                            @{row.username}
+                            @{row.username} · {getProfileRoleLabel("sales", row.jobTitle)}
                             {!row.isActive && " · Nonaktif"}
                           </div>
                         </td>

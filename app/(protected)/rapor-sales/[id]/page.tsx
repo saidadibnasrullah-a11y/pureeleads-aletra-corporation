@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { MANAGER_ROLES } from "@/lib/auth/roles";
+import { getProfileRoleLabel, MANAGER_ROLES } from "@/lib/auth/roles";
 import { requireProfile } from "@/lib/auth/session";
 import { getRaporSalesData } from "@/lib/queries/monitoring";
 import { LEAD_STAGES } from "@/lib/validators/leads";
@@ -43,7 +43,9 @@ export default async function RaporSalesDetailPage({
           </h1>
           <Badge>{range.label}</Badge>
         </div>
-        <p className="text-sm text-muted-foreground">@{sales.username}</p>
+        <p className="text-sm text-muted-foreground">
+          @{sales.username} · {getProfileRoleLabel("sales", sales.jobTitle)}
+        </p>
       </div>
 
       {/* Ringkasan Metrik Utama */}

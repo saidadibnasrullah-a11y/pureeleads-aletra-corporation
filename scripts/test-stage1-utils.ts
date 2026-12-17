@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import {
   canManageUser,
+  getProfileFullRoleLabel,
+  getProfileRoleLabel,
   getRoleHomePath,
   isAdminRole,
   isManagerRole,
@@ -76,5 +78,11 @@ assert.equal(canManageUser("spv", "sales"), true);
 assert.equal(canManageUser("spv", "spv"), false);
 assert.equal(canManageUser("spv", "admin"), false);
 assert.equal(canManageUser("sales", "sales"), false);
+
+assert.equal(getProfileRoleLabel("sales", null), "Sales Consultant");
+assert.equal(getProfileRoleLabel("sales", "Sales Counter"), "Sales Counter");
+assert.equal(getProfileRoleLabel("spv", null), "SPV");
+assert.equal(getProfileFullRoleLabel("spv", null), "Supervisor (SPV)");
+assert.equal(getProfileFullRoleLabel("sales", "Sales Counter"), "Sales Counter");
 
 console.log("Semua uji utilitas & validasi Tahap 1 BERHASIL!");

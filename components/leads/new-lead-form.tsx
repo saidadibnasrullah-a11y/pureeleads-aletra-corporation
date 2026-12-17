@@ -17,7 +17,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { isManagerRole, ROLE_LABELS } from "@/lib/auth/roles";
+import { getProfileRoleLabel, isManagerRole } from "@/lib/auth/roles";
 import { normalizePhone } from "@/lib/utils/phone";
 import { createLeadSchema } from "@/lib/validators/leads";
 import type { UserRole } from "@/types/database";
@@ -35,7 +35,12 @@ export function NewLeadForm({
   currentUserId: string;
   carModels: Array<{ id: string; name: string }>;
   leadSources: Array<{ id: string; name: string }>;
-  activeTeam: Array<{ id: string; full_name: string; role: UserRole }>;
+  activeTeam: Array<{
+    id: string;
+    full_name: string;
+    role: UserRole;
+    job_title?: string | null;
+  }>;
 }) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
@@ -223,7 +228,7 @@ export function NewLeadForm({
               <Select id="ownerId" disabled={isPending} {...register("ownerId")}>
                 {assignableMembers.map((m) => (
                   <option key={m.id} value={m.id}>
-                    {m.full_name} ({ROLE_LABELS[m.role]})
+                    {m.full_name} ({getProfileRoleLabel(m.role, m.job_title)})
                   </option>
                 ))}
               </Select>

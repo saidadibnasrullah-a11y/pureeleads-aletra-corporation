@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { getProfileRoleLabel } from "@/lib/auth/roles";
 import type { SalesRaporRow } from "@/lib/queries/monitoring";
 
 export function RaporListClient({
@@ -65,7 +66,7 @@ export function RaporListClient({
                     <div>
                       <p className="font-bold text-foreground">{r.fullName}</p>
                       <p className="text-xs text-muted-foreground">
-                        @{r.username}
+                        @{r.username} · {getProfileRoleLabel("sales", r.jobTitle)}
                       </p>
                     </div>
                     <Badge>{r.doAchievementPct}% Target DO</Badge>
@@ -151,7 +152,7 @@ export function RaporListClient({
                           {r.fullName}
                         </div>
                         <div className="text-xs text-muted-foreground">
-                          @{r.username}
+                          @{r.username} · {getProfileRoleLabel("sales", r.jobTitle)}
                         </div>
                       </td>
                       <td className="px-4 py-3 text-right font-semibold">

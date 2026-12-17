@@ -11,7 +11,7 @@ export default async function TimPage() {
   const [profilesRes, activeLeadsRes] = await Promise.all([
     supabase
       .from("profiles")
-      .select("id, full_name, username, role, is_active")
+      .select("id, full_name, username, role, job_title, is_active")
       .order("full_name", { ascending: true }),
     supabase
       .from("leads")
@@ -27,7 +27,7 @@ export default async function TimPage() {
 
   const members: TeamMemberRow[] = (
     (profilesRes.data ?? []) as Array<
-      Pick<Profile, "id" | "full_name" | "username" | "role" | "is_active">
+      Pick<Profile, "id" | "full_name" | "username" | "role" | "job_title" | "is_active">
     >
   )
     .map((p) => ({

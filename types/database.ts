@@ -1,5 +1,7 @@
 export type UserRole = "admin" | "spv" | "sales";
 
+export type SalesJobTitle = "Sales Consultant" | "Sales Counter";
+
 export type LeadStage =
   | "new_lead"
   | "contacted"
@@ -15,6 +17,7 @@ export interface Profile {
   full_name: string;
   username: string;
   role: UserRole;
+  job_title: string | null;
   is_active: boolean;
   created_at: string;
   updated_at: string;

@@ -24,6 +24,7 @@ export interface SalesRaporRow {
   salesId: string;
   fullName: string;
   username: string;
+  jobTitle: string | null;
   isActive: boolean;
   totalLeads: number;
   stageCounts: Record<LeadStage, number>;
@@ -292,7 +293,7 @@ export async function getMonthlyTargetsData(monthInput?: string) {
   const [salesRes, targetsRes, doRes, spkRes] = await Promise.all([
     supabase
       .from("profiles")
-      .select("id, full_name, username, role, is_active")
+      .select("id, full_name, username, role, job_title, is_active")
       .eq("role", "sales")
       .order("full_name", { ascending: true }),
     supabase
@@ -343,6 +344,7 @@ export async function getMonthlyTargetsData(monthInput?: string) {
         salesId: s.id,
         fullName: s.full_name,
         username: s.username,
+        jobTitle: s.job_title ?? null,
         isActive: s.is_active,
         targetDo: target.target_do,
         targetSpk: target.target_spk,
@@ -435,7 +437,7 @@ export async function getRaporSalesData(monthInput?: string) {
     await Promise.all([
       supabase
         .from("profiles")
-        .select("id, full_name, username, is_active")
+        .select("id, full_name, username, job_title, is_active")
         .eq("role", "sales")
         .order("full_name", { ascending: true }),
       supabase
@@ -573,6 +575,7 @@ export async function getRaporSalesData(monthInput?: string) {
       salesId: s.id,
       fullName: s.full_name,
       username: s.username,
+      jobTitle: s.job_title ?? null,
       isActive: s.is_active,
       totalLeads: ownedLeads.length,
       stageCounts,
