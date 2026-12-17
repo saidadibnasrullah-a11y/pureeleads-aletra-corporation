@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { isManagerRole, MANAGER_ROLES, ROLE_LABELS } from "@/lib/auth/roles";
 import { requireProfile } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
+import { getTodayWibIso } from "@/lib/utils/date";
 import { normalizePhone } from "@/lib/utils/phone";
 import {
   assignLeadSchema,
@@ -73,6 +74,7 @@ export async function createLeadAction(input: {
   sourceId: string;
   carModelId: string;
   ownerId?: string;
+  createdDate?: string | null;
   nextFollowupDate?: string | null;
   notes?: string;
 }): Promise<LeadActionResult> {
@@ -115,19 +117,40 @@ export async function createLeadAction(input: {
 
   const normalized = normalizePhone(parsed.data.phoneRaw);
 
+  let customCreatedAt: string | undefined;
+  const todayWib = getTodayWibIso();
+  if (parsed.data.createdDate && parsed.data.createdDate !== todayWib) {
+    const wibTime = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Jakarta",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false,
+    }).format(new Date());
+    const candidate = `${parsed.data.createdDate}T${wibTime}+07:00`;
+    if (Number.isFinite(Date.parse(candidate))) {
+      customCreatedAt = candidate;
+    }
+  }
+
+  const insertPayload: Record<string, unknown> = {
+    customer_name: parsed.data.customerName,
+    phone_raw: parsed.data.phoneRaw.trim(),
+    phone_normalized: normalized,
+    source_id: parsed.data.sourceId,
+    car_model_id: parsed.data.carModelId,
+    owner_id: targetOwnerId,
+    created_by: profile.id,
+    next_followup_date: parsed.data.nextFollowupDate || null,
+    notes: parsed.data.notes?.trim() || null,
+  };
+  if (customCreatedAt) {
+    insertPayload.created_at = customCreatedAt;
+  }
+
   const { data: inserted, error } = await supabase
     .from("leads")
-    .insert({
-      customer_name: parsed.data.customerName,
-      phone_raw: parsed.data.phoneRaw.trim(),
-      phone_normalized: normalized,
-      source_id: parsed.data.sourceId,
-      car_model_id: parsed.data.carModelId,
-      owner_id: targetOwnerId,
-      created_by: profile.id,
-      next_followup_date: parsed.data.nextFollowupDate || null,
-      notes: parsed.data.notes?.trim() || null,
-    })
+    .insert(insertPayload)
     .select("id")
     .single();
 

@@ -18,6 +18,7 @@ import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { getProfileRoleLabel, isManagerRole } from "@/lib/auth/roles";
+import { getTodayWibIso } from "@/lib/utils/date";
 import { normalizePhone } from "@/lib/utils/phone";
 import { createLeadSchema } from "@/lib/validators/leads";
 import type { UserRole } from "@/types/database";
@@ -48,6 +49,7 @@ export function NewLeadForm({
   const [dupMessage, setDupMessage] = useState<string | null>(null);
   const [phoneAvailable, setPhoneAvailable] = useState(false);
 
+  const todayWib = getTodayWibIso();
   const isManager = isManagerRole(userRole);
   const salesMembers = activeTeam.filter((m) => m.role === "sales");
   const assignableMembers = salesMembers.length > 0 ? activeTeam : activeTeam;
@@ -65,6 +67,7 @@ export function NewLeadForm({
       sourceId: leadSources[0]?.id ?? "",
       carModelId: carModels[0]?.id ?? "",
       ownerId: isManager ? salesMembers[0]?.id ?? currentUserId : currentUserId,
+      createdDate: todayWib,
       nextFollowupDate: "",
       notes: "",
     },
@@ -239,14 +242,32 @@ export function NewLeadForm({
             </div>
           )}
 
-          <div className="space-y-1.5">
-            <Label htmlFor="nextFollowupDate">Rencana Follow-up (Opsional)</Label>
-            <Input
-              id="nextFollowupDate"
-              type="date"
-              disabled={isPending}
-              {...register("nextFollowupDate")}
-            />
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="space-y-1.5">
+              <Label htmlFor="createdDate">Tanggal Penginputan *</Label>
+              <Input
+                id="createdDate"
+                type="date"
+                required
+                disabled={isPending}
+                {...register("createdDate")}
+              />
+              {errors.createdDate && (
+                <p className="text-xs text-red-600">
+                  {errors.createdDate.message}
+                </p>
+              )}
+            </div>
+
+            <div className="space-y-1.5">
+              <Label htmlFor="nextFollowupDate">Rencana Follow-up (Opsional)</Label>
+              <Input
+                id="nextFollowupDate"
+                type="date"
+                disabled={isPending}
+                {...register("nextFollowupDate")}
+              />
+            </div>
           </div>
 
           <div className="space-y-1.5">

@@ -47,6 +47,7 @@ export const createLeadSchema = z.object({
   sourceId: z.string().uuid("Pilih sumber prospek yang valid."),
   carModelId: z.string().uuid("Pilih tipe mobil yang valid."),
   ownerId: z.string().uuid("Pilih Sales pemegang.").optional().or(z.literal("")),
+  createdDate: isoDateOptional,
   nextFollowupDate: isoDateOptional,
   notes: z.string().trim().max(2000, "Catatan maksimal 2000 karakter.").optional(),
 });
