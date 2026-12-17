@@ -292,54 +292,58 @@ export function LeadDetailClient({
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-2">
-            {lead.stage === "new_lead" && (
-              <button
-                type="button"
-                disabled={isMarkingContacted}
-                onClick={() => {
-                  startMarkContacted(async () => {
-                    const res = await markLeadContactedAction(lead.id);
-                    if (res.ok) {
-                      toast.success(res.message);
-                      router.refresh();
-                    } else {
-                      toast.error(res.message);
-                    }
-                  });
-                }}
-                className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/15 px-4 text-xs font-semibold text-white backdrop-blur-sm transition hover:bg-white/25 disabled:opacity-50"
-              >
-                {isMarkingContacted ? "Memproses..." : "Tandai Sudah Dihubungi"}
-              </button>
-            )}
+          <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap">
             <a
               href={toWhatsAppUrl(lead.phone_normalized)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 text-xs font-bold text-white shadow-md shadow-emerald-950/20 transition hover:bg-emerald-400 sm:flex-none sm:text-sm"
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-white px-5 text-sm font-bold text-emerald-700 shadow-md transition hover:bg-emerald-50 sm:w-auto"
             >
               <MessageCircle className="h-4 w-4" />
               Hubungi via WhatsApp
             </a>
-            <button
-              type="button"
-              disabled={isDoLockedForSales || isArchiving}
-              onClick={() => setArchiveConfirmOpen(true)}
-              className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-3.5 text-xs font-semibold text-white backdrop-blur-sm transition hover:bg-white/20 disabled:opacity-50"
-            >
-              {lead.is_archived ? (
-                <>
-                  <ArchiveRestore className="h-4 w-4" />
-                  Pulihkan
-                </>
-              ) : (
-                <>
-                  <Archive className="h-4 w-4" />
-                  Arsipkan
-                </>
+            <div className="grid grid-cols-2 gap-2 sm:flex">
+              {lead.stage === "new_lead" && (
+                <button
+                  type="button"
+                  disabled={isMarkingContacted}
+                  onClick={() => {
+                    startMarkContacted(async () => {
+                      const res = await markLeadContactedAction(lead.id);
+                      if (res.ok) {
+                        toast.success(res.message);
+                        router.refresh();
+                      } else {
+                        toast.error(res.message);
+                      }
+                    });
+                  }}
+                  className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-white/30 bg-white/20 px-3 text-xs font-bold text-white backdrop-blur-sm transition hover:bg-white/30 disabled:opacity-50"
+                >
+                  {isMarkingContacted ? "Memproses..." : "Sudah Dihubungi"}
+                </button>
               )}
-            </button>
+              <button
+                type="button"
+                disabled={isDoLockedForSales || isArchiving}
+                onClick={() => setArchiveConfirmOpen(true)}
+                className={`inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-white/30 bg-white/15 px-3.5 text-xs font-bold text-white backdrop-blur-sm transition hover:bg-white/25 disabled:opacity-50 ${
+                  lead.stage !== "new_lead" ? "col-span-2 sm:col-span-1" : ""
+                }`}
+              >
+                {lead.is_archived ? (
+                  <>
+                    <ArchiveRestore className="h-4 w-4" />
+                    Pulihkan
+                  </>
+                ) : (
+                  <>
+                    <Archive className="h-4 w-4" />
+                    Arsipkan
+                  </>
+                )}
+              </button>
+            </div>
           </div>
         </div>
       </div>

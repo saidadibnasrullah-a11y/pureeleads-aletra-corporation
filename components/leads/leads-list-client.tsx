@@ -162,18 +162,21 @@ export function LeadsListClient({
                 onChange={(e) => setFilters({ ...filters, q: e.target.value })}
               />
             </div>
-            <div className="flex flex-wrap gap-2">
-              <Button type="submit">Cari</Button>
+            <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+              <Button type="submit" className="w-full sm:w-auto">
+                Cari
+              </Button>
               <Button
                 type="button"
                 variant="outline"
                 onClick={() => setShowFilters((v) => !v)}
+                className="w-full sm:w-auto"
               >
                 <SlidersHorizontal className="h-4 w-4" />
                 Filter
               </Button>
-              <Link href="/prospek/baru">
-                <Button type="button" variant="secondary">
+              <Link href="/prospek/baru" className="col-span-2 sm:col-span-1">
+                <Button type="button" variant="secondary" className="w-full sm:w-auto">
                   <Plus className="h-4 w-4" />
                   Tambah Prospek
                 </Button>

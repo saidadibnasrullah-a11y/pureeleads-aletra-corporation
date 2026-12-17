@@ -25,7 +25,7 @@ export function PageHero({
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-2xl bg-aletra-header p-5 text-white shadow-lg shadow-teal-950/15 sm:px-6 sm:py-5",
+        "relative overflow-hidden rounded-2xl bg-aletra-header p-4 text-white shadow-lg shadow-teal-900/15 sm:px-6 sm:py-5",
         className
       )}
     >
@@ -38,8 +38,8 @@ export function PageHero({
         className="pointer-events-none absolute -bottom-20 left-1/3 h-44 w-44 rounded-full bg-cyan-400/15 blur-3xl"
       />
 
-      <div className="relative flex flex-col gap-3.5 sm:flex-row sm:items-center sm:justify-between">
-        <div className="min-w-0 space-y-2">
+      <div className="relative flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0 space-y-1.5">
           {backHref && backLabel && (
             <Link
               href={backHref}
@@ -50,15 +50,15 @@ export function PageHero({
             </Link>
           )}
 
-          <div className="flex items-start gap-3.5 sm:items-center">
+          <div className="flex items-start gap-3 sm:items-center sm:gap-3.5">
             {icon && (
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/20 text-white shadow-sm ring-1 ring-white/30 backdrop-blur-md">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/20 text-white shadow-sm ring-1 ring-white/30 backdrop-blur-md sm:h-11 sm:w-11 sm:rounded-2xl">
                 {icon}
               </div>
             )}
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="truncate text-xl font-bold tracking-tight text-white sm:text-2xl">
+                <h1 className="text-lg font-bold leading-snug tracking-tight text-white sm:text-2xl">
                   {title}
                 </h1>
                 {badge && (
@@ -77,7 +77,7 @@ export function PageHero({
         </div>
 
         {actions && (
-          <div className="flex shrink-0 flex-wrap items-center gap-2">
+          <div className="flex shrink-0 flex-wrap items-center gap-2 sm:justify-end">
             {actions}
           </div>
         )}

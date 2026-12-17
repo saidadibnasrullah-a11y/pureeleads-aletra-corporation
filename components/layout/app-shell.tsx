@@ -92,28 +92,28 @@ export function AppShell({
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
-      {/* Header eksekutif deep slate-teal */}
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-aletra-header text-white shadow-md shadow-slate-950/10">
-        <div className="flex h-16 w-full items-center justify-between px-4 sm:px-6">
+      {/* Header cerah & tegas */}
+      <header className="sticky top-0 z-40 border-b border-white/15 bg-aletra-header text-white shadow-md shadow-teal-900/15">
+        <div className="flex h-14 w-full items-center justify-between gap-2 px-3.5 sm:h-16 sm:px-6">
           <Link
             href={homeHref}
-            className="flex items-center gap-3 transition-opacity hover:opacity-95 focus-visible:outline-none"
+            className="flex min-w-0 items-center gap-2 transition-opacity hover:opacity-95 focus-visible:outline-none"
           >
             <BrandLogo />
           </Link>
 
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center">
             <Link
               href="/profil"
-              className="flex min-h-[40px] items-center gap-2.5 rounded-full border border-white/25 bg-white/15 py-1 pl-1.5 pr-3 text-xs font-medium text-white backdrop-blur-sm transition hover:bg-white/25"
+              className="flex min-h-[38px] items-center gap-1.5 rounded-full border border-white/30 bg-white/15 py-1 pl-1 pr-2.5 text-xs font-medium text-white backdrop-blur-sm transition hover:bg-white/25 sm:min-h-[40px] sm:gap-2.5 sm:pl-1.5 sm:pr-3"
             >
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/25 text-[11px] font-bold tracking-wide text-white ring-1 ring-white/35">
                 {getInitials(profile.full_name)}
               </span>
-              <span className="hidden max-w-[160px] truncate font-semibold sm:inline">
+              <span className="hidden max-w-[150px] truncate font-semibold sm:inline">
                 {profile.full_name}
               </span>
-              <span className="rounded-full bg-white/25 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+              <span className="max-w-[92px] truncate rounded-full bg-white/25 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white sm:max-w-none">
                 {roleLabel}
               </span>
             </Link>
@@ -173,7 +173,7 @@ export function AppShell({
 
         {/* Konten Utama */}
         <div className="flex min-w-0 flex-1 flex-col">
-          <main className="mx-auto w-full max-w-[1360px] flex-1 px-4 py-6 pb-24 sm:px-7 sm:py-7 md:pb-10">
+          <main className="mx-auto w-full max-w-[1360px] flex-1 px-3.5 py-4 pb-24 sm:px-7 sm:py-7 md:pb-10">
             {children}
           </main>
           <AppFooter className="hidden md:block" />
@@ -181,7 +181,7 @@ export function AppShell({
       </div>
 
       {/* Footer di HP (di atas bottom nav) */}
-      <div className="pb-16 md:hidden">
+      <div className="pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:hidden">
         <AppFooter />
       </div>
 
@@ -231,9 +231,9 @@ export function AppShell({
       {/* Navigasi Bawah HP (< md) */}
       <nav
         aria-label="Navigasi Bawah"
-        className="fixed bottom-0 left-0 right-0 z-40 border-t border-slate-200/80 bg-white/95 shadow-[0_-4px_16px_rgba(15,23,42,0.05)] backdrop-blur-md md:hidden"
+        className="fixed bottom-0 left-0 right-0 z-40 border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-6px_20px_rgba(15,23,42,0.07)] backdrop-blur-md md:hidden"
       >
-        <div className="grid h-16 grid-cols-5 items-center px-1">
+        <div className="grid h-16 grid-cols-5 items-center gap-0.5 px-1.5">
           {(isManager ? managerMobilePrimary : SALES_NAV).map((item) => {
             const Icon = item.icon;
             const active = isActive(item.href);
@@ -242,14 +242,19 @@ export function AppShell({
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-xl px-1 text-[11px] font-medium transition-colors",
+                  "flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-xl px-1 text-[10px] font-semibold transition-all",
                   active
-                    ? "font-semibold text-teal-800"
-                    : "text-slate-500 hover:text-slate-900"
+                    ? "bg-teal-50 text-teal-800"
+                    : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
                 )}
               >
-                <Icon className={cn("h-5 w-5", active && "text-teal-700")} />
-                <span className="truncate">{item.label}</span>
+                <Icon
+                  className={cn(
+                    "h-5 w-5",
+                    active ? "text-teal-600" : "text-slate-500"
+                  )}
+                />
+                <span className="max-w-full truncate">{item.label}</span>
               </Link>
             );
           })}
@@ -259,13 +264,20 @@ export function AppShell({
               type="button"
               onClick={() => setMoreOpen(true)}
               className={cn(
-                "flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-xl px-1 text-[11px] font-medium transition-colors",
+                "flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-xl px-1 text-[10px] font-semibold transition-all",
                 managerMobileMore.some((i) => isActive(i.href))
-                  ? "font-semibold text-teal-800"
-                  : "text-slate-500 hover:text-slate-900"
+                  ? "bg-teal-50 text-teal-800"
+                  : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
               )}
             >
-              <Menu className="h-5 w-5" />
+              <Menu
+                className={cn(
+                  "h-5 w-5",
+                  managerMobileMore.some((i) => isActive(i.href))
+                    ? "text-teal-600"
+                    : "text-slate-500"
+                )}
+              />
               <span>Lainnya</span>
             </button>
           )}

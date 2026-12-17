@@ -96,7 +96,7 @@ export function LaporanClient({
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="flex flex-wrap gap-2">
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
             {PERIOD_OPTIONS.map((opt) => (
               <button
                 key={opt.value}
@@ -105,10 +105,12 @@ export function LaporanClient({
                   setSelectedPeriod(opt.value);
                   syncPreview(opt.value, selectedMonth, fromDate, toDate);
                 }}
-                className={`min-h-[44px] rounded-xl border px-4 text-sm font-semibold transition ${
+                className={`min-h-[42px] rounded-xl border px-3 text-xs font-semibold transition sm:px-4 sm:text-sm ${
+                  opt.value === "range" ? "col-span-2 sm:col-span-1" : ""
+                } ${
                   selectedPeriod === opt.value
                     ? "border-teal-600 bg-aletra-gradient text-white shadow-sm"
-                    : "border-border bg-white text-foreground hover:bg-muted"
+                    : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
                 }`}
               >
                 {opt.label}
@@ -117,7 +119,7 @@ export function LaporanClient({
           </div>
 
           {selectedPeriod === "monthly" && (
-            <div className="max-w-xs space-y-1.5">
+            <div className="w-full space-y-1.5 sm:max-w-xs">
               <Label htmlFor="reportMonth">Pilih Bulan</Label>
               <Input
                 id="reportMonth"
@@ -138,9 +140,9 @@ export function LaporanClient({
                 e.preventDefault();
                 syncPreview("range", selectedMonth, fromDate, toDate);
               }}
-              className="flex flex-wrap items-end gap-3"
+              className="grid w-full grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-end"
             >
-              <div className="space-y-1.5">
+              <div className="min-w-0 space-y-1.5">
                 <Label htmlFor="reportFrom">Dari Tanggal</Label>
                 <Input
                   id="reportFrom"
@@ -149,7 +151,7 @@ export function LaporanClient({
                   onChange={(e) => setFromDate(e.target.value)}
                 />
               </div>
-              <div className="space-y-1.5">
+              <div className="min-w-0 space-y-1.5">
                 <Label htmlFor="reportTo">Sampai Tanggal</Label>
                 <Input
                   id="reportTo"
@@ -158,7 +160,11 @@ export function LaporanClient({
                   onChange={(e) => setToDate(e.target.value)}
                 />
               </div>
-              <Button type="submit" variant="outline">
+              <Button
+                type="submit"
+                variant="outline"
+                className="col-span-2 w-full sm:w-auto"
+              >
                 Perbarui Pratinjau
               </Button>
             </form>

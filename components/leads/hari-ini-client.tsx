@@ -168,34 +168,49 @@ export function HariIniClient({ leads }: { leads: LeadListItem[] }) {
               href={toWhatsAppUrl(lead.phone_normalized)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-700"
+              className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-700 sm:flex-1"
             >
               <MessageCircle className="h-5 w-5" />
               Hubungi via WhatsApp
             </a>
 
-            {lead.stage === "new_lead" && (
-              <Button
-                type="button"
-                variant="secondary"
-                size="lg"
-                disabled={isPending && pendingId === lead.id}
-                onClick={() => handleMarkContacted(lead.id)}
-                className="sm:w-auto"
-              >
-                <PhoneCall className="h-4 w-4" />
-                {isPending && pendingId === lead.id
-                  ? "Menyimpan..."
-                  : "Sudah Dihubungi"}
-              </Button>
-            )}
+            <div
+              className={
+                lead.stage === "new_lead"
+                  ? "grid grid-cols-2 gap-2 sm:flex sm:shrink-0"
+                  : "flex sm:shrink-0"
+              }
+            >
+              {lead.stage === "new_lead" && (
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="default"
+                  disabled={isPending && pendingId === lead.id}
+                  onClick={() => handleMarkContacted(lead.id)}
+                  className="w-full sm:min-h-[46px] sm:w-auto"
+                >
+                  <PhoneCall className="h-4 w-4" />
+                  <span className="truncate">
+                    {isPending && pendingId === lead.id
+                      ? "Menyimpan..."
+                      : "Sudah Dihubungi"}
+                  </span>
+                </Button>
+              )}
 
-            <Link href={`/prospek/${lead.id}`} className="sm:w-auto">
-              <Button type="button" variant="outline" size="lg" className="w-full">
-                Detail
-                <ChevronRight className="h-4 w-4" />
-              </Button>
-            </Link>
+              <Link href={`/prospek/${lead.id}`} className="w-full sm:w-auto">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="default"
+                  className="w-full sm:min-h-[46px]"
+                >
+                  Detail
+                  <ChevronRight className="h-4 w-4" />
+                </Button>
+              </Link>
+            </div>
           </div>
         </CardContent>
       </Card>
@@ -210,30 +225,34 @@ export function HariIniClient({ leads }: { leads: LeadListItem[] }) {
       <AutoRefresh intervalMs={60_000} />
 
       {/* Ringkasan 3 Antrean Utama */}
-      <div className="grid grid-cols-3 gap-2 sm:gap-4">
+      <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
         <div
-          className={`rounded-2xl border p-2.5 sm:p-4 ${
+          className={`rounded-2xl border border-t-4 p-3 shadow-sm sm:p-4 ${
             overdueLeads.length > 0
-              ? "border-red-300 bg-red-50 text-red-900"
-              : "border-border bg-white text-foreground"
+              ? "border-red-200 border-t-red-500 bg-red-50/90 text-red-900"
+              : "border-slate-200 border-t-slate-400 bg-white text-slate-900"
           }`}
         >
-          <p className="truncate text-[10px] font-semibold uppercase tracking-normal opacity-80 sm:text-[11px] sm:tracking-wide">
+          <p className="truncate text-[10px] font-bold uppercase tracking-wide text-slate-600 sm:text-xs">
             Terlambat
           </p>
-          <p className="mt-1 text-2xl font-extrabold">{overdueLeads.length}</p>
+          <p className="mt-1 text-2xl font-extrabold tabular-nums sm:text-3xl">
+            {overdueLeads.length}
+          </p>
         </div>
-        <div className="rounded-2xl border border-teal-200 bg-teal-50/60 p-2.5 text-teal-950 sm:p-4">
-          <p className="truncate text-[10px] font-semibold uppercase tracking-normal text-teal-700 sm:text-[11px] sm:tracking-wide">
+        <div className="rounded-2xl border border-teal-200 border-t-4 border-t-teal-500 bg-white p-3 text-teal-950 shadow-sm sm:p-4">
+          <p className="truncate text-[10px] font-bold uppercase tracking-wide text-teal-700 sm:text-xs">
             Hari Ini
           </p>
-          <p className="mt-1 text-2xl font-extrabold">{dueTodayLeads.length}</p>
+          <p className="mt-1 text-2xl font-extrabold tabular-nums sm:text-3xl">
+            {dueTodayLeads.length}
+          </p>
         </div>
-        <div className="rounded-2xl border border-amber-200 bg-amber-50/60 p-2.5 text-amber-950 sm:p-4">
-          <p className="truncate text-[10px] font-semibold uppercase tracking-normal text-amber-700 sm:text-[11px] sm:tracking-wide">
+        <div className="rounded-2xl border border-amber-200 border-t-4 border-t-amber-500 bg-white p-3 text-amber-950 shadow-sm sm:p-4">
+          <p className="truncate text-[10px] font-bold uppercase tracking-wide text-amber-700 sm:text-xs">
             Terlewat
           </p>
-          <p className="mt-1 text-2xl font-extrabold">
+          <p className="mt-1 text-2xl font-extrabold tabular-nums sm:text-3xl">
             {missedFollowupLeads.length}
           </p>
         </div>

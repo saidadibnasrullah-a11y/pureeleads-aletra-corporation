@@ -90,8 +90,8 @@ export function SpvTargetsClient({
               <strong>{totalActualDo} DO</strong>
             </p>
           </div>
-          <div>
-            <label className="mb-1 block text-xs font-medium text-muted-foreground">
+          <div className="w-full sm:w-auto">
+            <label className="mb-1 block text-xs font-semibold text-slate-600">
               Pilih Bulan
             </label>
             <Input
@@ -102,7 +102,7 @@ export function SpvTargetsClient({
                   router.push(`/target?month=${e.target.value}`);
                 }
               }}
-              className="w-44"
+              className="w-full sm:w-44"
             />
           </div>
         </CardContent>
@@ -285,7 +285,12 @@ export function SpvTargetsClient({
           </Card>
 
           <div className="flex justify-end">
-            <Button type="submit" size="lg" disabled={isPending}>
+            <Button
+              type="submit"
+              size="lg"
+              disabled={isPending}
+              className="w-full sm:w-auto"
+            >
               {isPending ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" />

@@ -31,8 +31,8 @@ export function RaporListClient({
             </p>
             <p className="text-lg font-bold text-foreground">{monthLabel}</p>
           </div>
-          <div>
-            <label className="mb-1 block text-xs font-medium text-muted-foreground">
+          <div className="w-full sm:w-auto">
+            <label className="mb-1 block text-xs font-semibold text-slate-600">
               Pilih Bulan
             </label>
             <Input
@@ -43,7 +43,7 @@ export function RaporListClient({
                   router.push(`/rapor-sales?month=${e.target.value}`);
                 }
               }}
-              className="w-44"
+              className="w-full sm:w-44"
             />
           </div>
         </CardContent>

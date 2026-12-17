@@ -234,7 +234,7 @@ export function TimClient({
   return (
     <div className="space-y-4">
       <div className="flex justify-end">
-        <Button size="lg" onClick={() => setCreateOpen(true)}>
+        <Button size="lg" onClick={() => setCreateOpen(true)} className="w-full sm:w-auto">
           <UserPlus className="h-4 w-4" />
           {isAdmin ? "Tambah Akun Baru" : "Tambah Akun Sales"}
         </Button>
@@ -249,11 +249,20 @@ export function TimClient({
             <Card key={m.id}>
               <CardContent className="space-y-3 p-4">
                 <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <p className="font-bold text-foreground">{m.full_name}</p>
-                    <p className="text-xs text-muted-foreground">@{m.username}</p>
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-xs font-bold text-teal-800 ring-1 ring-teal-200/80">
+                      {getInitials(m.full_name)}
+                    </span>
+                    <div className="min-w-0">
+                      <p className="truncate font-bold text-foreground">
+                        {m.full_name}
+                      </p>
+                      <p className="truncate text-xs text-muted-foreground">
+                        @{m.username}
+                      </p>
+                    </div>
                   </div>
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex shrink-0 flex-wrap items-center justify-end gap-1">
                     <Badge
                       variant="outline"
                       className={cn(getRoleBadgeClass(m.role, m.job_title))}

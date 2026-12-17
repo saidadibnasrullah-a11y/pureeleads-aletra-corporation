@@ -126,7 +126,7 @@ export function SpvDashboardClient({ data }: DashboardProps) {
       <Card>
         <CardContent className="flex flex-col gap-3 p-4 sm:p-5 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-teal-700">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-teal-700">
               Periode Pemantauan
             </p>
             <p className="text-base font-bold text-foreground">
@@ -134,8 +134,8 @@ export function SpvDashboardClient({ data }: DashboardProps) {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-end gap-2.5">
-            <div className="inline-flex rounded-xl border border-border bg-muted/50 p-1">
+          <div className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:flex-wrap sm:items-end">
+            <div className="grid w-full grid-cols-2 rounded-xl border border-slate-200 bg-slate-100/90 p-1 sm:inline-flex sm:w-auto">
               <button
                 type="button"
                 onClick={() => {
@@ -145,7 +145,7 @@ export function SpvDashboardClient({ data }: DashboardProps) {
                 className={`min-h-[38px] rounded-lg px-3 text-xs font-semibold transition ${
                   mode === "month"
                     ? "bg-white text-teal-800 shadow-sm"
-                    : "text-muted-foreground hover:text-foreground"
+                    : "text-slate-600 hover:text-slate-900"
                 }`}
               >
                 Per Bulan
@@ -156,7 +156,7 @@ export function SpvDashboardClient({ data }: DashboardProps) {
                 className={`min-h-[38px] rounded-lg px-3 text-xs font-semibold transition ${
                   mode === "range"
                     ? "bg-white text-teal-800 shadow-sm"
-                    : "text-muted-foreground hover:text-foreground"
+                    : "text-slate-600 hover:text-slate-900"
                 }`}
               >
                 Rentang Tanggal
@@ -164,22 +164,20 @@ export function SpvDashboardClient({ data }: DashboardProps) {
             </div>
 
             {mode === "month" ? (
-              <div className="flex items-end gap-2">
-                <div>
-                  <label className="mb-1 block text-xs font-medium text-muted-foreground">
-                    Pilih Bulan
-                  </label>
-                  <Input
-                    type="month"
-                    value={month}
-                    onChange={(e) => {
-                      const val = e.target.value;
-                      setMonth(val);
-                      if (val) applyFilter("month", val, dateFrom, dateTo);
-                    }}
-                    className="w-44"
-                  />
-                </div>
+              <div className="w-full sm:w-auto">
+                <label className="mb-1 block text-xs font-semibold text-slate-600">
+                  Pilih Bulan
+                </label>
+                <Input
+                  type="month"
+                  value={month}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    setMonth(val);
+                    if (val) applyFilter("month", val, dateFrom, dateTo);
+                  }}
+                  className="w-full sm:w-44"
+                />
               </div>
             ) : (
               <form
@@ -187,31 +185,35 @@ export function SpvDashboardClient({ data }: DashboardProps) {
                   e.preventDefault();
                   applyFilter("range", month, dateFrom, dateTo);
                 }}
-                className="flex flex-wrap items-end gap-2"
+                className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-end"
               >
-                <div>
-                  <label className="mb-1 block text-xs font-medium text-muted-foreground">
+                <div className="min-w-0">
+                  <label className="mb-1 block text-xs font-semibold text-slate-600">
                     Dari
                   </label>
                   <Input
                     type="date"
                     value={dateFrom}
                     onChange={(e) => setDateFrom(e.target.value)}
-                    className="w-40"
+                    className="w-full sm:w-40"
                   />
                 </div>
-                <div>
-                  <label className="mb-1 block text-xs font-medium text-muted-foreground">
+                <div className="min-w-0">
+                  <label className="mb-1 block text-xs font-semibold text-slate-600">
                     Sampai
                   </label>
                   <Input
                     type="date"
                     value={dateTo}
                     onChange={(e) => setDateTo(e.target.value)}
-                    className="w-40"
+                    className="w-full sm:w-40"
                   />
                 </div>
-                <Button type="submit" size="default">
+                <Button
+                  type="submit"
+                  size="default"
+                  className="col-span-2 w-full sm:w-auto"
+                >
                   <Calendar className="h-4 w-4" />
                   Terapkan
                 </Button>
@@ -294,13 +296,13 @@ export function SpvDashboardClient({ data }: DashboardProps) {
       </Card>
 
       {/* 5 Kartu Ringkasan (Dapat Diklik ke Halaman Detail Khusus) */}
-      <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-5">
+      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3.5 lg:grid-cols-5">
         <Link
           href={buildSummaryHref("total-prospek")}
           className="group block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
         >
           <Card className="h-full cursor-pointer border-t-4 border-t-teal-500 transition-all duration-200 hover:-translate-y-0.5 hover:border-teal-400 hover:shadow-lg hover:shadow-teal-600/10 active:translate-y-0">
-            <CardContent className="p-4 sm:p-5">
+            <CardContent className="p-3.5 sm:p-5">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-bold tracking-wide text-slate-700">
                   Total Prospek
@@ -325,7 +327,7 @@ export function SpvDashboardClient({ data }: DashboardProps) {
           className="group block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
         >
           <Card className="h-full cursor-pointer border-t-4 border-t-indigo-500 transition-all duration-200 hover:-translate-y-0.5 hover:border-indigo-400 hover:shadow-lg hover:shadow-indigo-600/10 active:translate-y-0">
-            <CardContent className="p-4 sm:p-5">
+            <CardContent className="p-3.5 sm:p-5">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-bold tracking-wide text-slate-700">
                   Test Drive
@@ -350,7 +352,7 @@ export function SpvDashboardClient({ data }: DashboardProps) {
           className="group block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
         >
           <Card className="h-full cursor-pointer border-t-4 border-t-emerald-500 transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-400 hover:shadow-lg hover:shadow-emerald-600/10 active:translate-y-0">
-            <CardContent className="p-4 sm:p-5">
+            <CardContent className="p-3.5 sm:p-5">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-bold tracking-wide text-slate-700">
                   SPK
@@ -375,7 +377,7 @@ export function SpvDashboardClient({ data }: DashboardProps) {
           className="group block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-600"
         >
           <Card className="h-full cursor-pointer border-t-4 border-t-green-600 transition-all duration-200 hover:-translate-y-0.5 hover:border-green-500 hover:shadow-lg hover:shadow-green-600/10 active:translate-y-0">
-            <CardContent className="p-4 sm:p-5">
+            <CardContent className="p-3.5 sm:p-5">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-bold tracking-wide text-slate-700">
                   DO
@@ -400,7 +402,7 @@ export function SpvDashboardClient({ data }: DashboardProps) {
           className="group col-span-2 block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 sm:col-span-1"
         >
           <Card className="h-full cursor-pointer border-t-4 border-t-rose-500 transition-all duration-200 hover:-translate-y-0.5 hover:border-rose-400 hover:shadow-lg hover:shadow-rose-600/10 active:translate-y-0">
-            <CardContent className="p-4 sm:p-5">
+            <CardContent className="p-3.5 sm:p-5">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-bold tracking-wide text-slate-700">
                   Lost
@@ -490,7 +492,7 @@ export function SpvDashboardClient({ data }: DashboardProps) {
               Sebaran prospek masuk pada periode {data.filter.periodLabel}.
             </CardDescription>
           </CardHeader>
-          <CardContent className="h-72">
+          <CardContent className="h-60 sm:h-72">
             {data.summary.totalLeads === 0 ? (
               <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
                 Belum ada prospek pada periode ini.
@@ -537,7 +539,7 @@ export function SpvDashboardClient({ data }: DashboardProps) {
               Jumlah prospek baru berdasarkan tanggal masuk (WIB).
             </CardDescription>
           </CardHeader>
-          <CardContent className="h-72">
+          <CardContent className="h-60 sm:h-72">
             {data.summary.totalLeads === 0 ? (
               <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
                 Belum ada data tren pada periode ini.
@@ -590,7 +592,7 @@ export function SpvDashboardClient({ data }: DashboardProps) {
               Kontribusi masing-masing saluran prospek.
             </CardDescription>
           </CardHeader>
-          <CardContent className="h-72">
+          <CardContent className="h-60 sm:h-72">
             {data.charts.bySource.length === 0 ? (
               <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
                 Belum ada data sumber pada periode ini.
@@ -637,7 +639,7 @@ export function SpvDashboardClient({ data }: DashboardProps) {
               Penyebab prospek gagal closing pada periode terpilih.
             </CardDescription>
           </CardHeader>
-          <CardContent className="h-72">
+          <CardContent className="h-60 sm:h-72">
             {data.charts.lostReasons.length === 0 ? (
               <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
                 Belum ada prospek berstatus Lost pada periode ini.

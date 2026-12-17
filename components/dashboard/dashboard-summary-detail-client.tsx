@@ -175,13 +175,13 @@ export function DashboardSummaryDetailClient({
         description={meta.description}
         actions={
           <>
-            <span className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/10 px-3 py-2 text-xs font-semibold text-teal-50 backdrop-blur-sm">
-              <Calendar className="h-3.5 w-3.5 text-emerald-300" />
+            <span className="inline-flex items-center gap-1.5 rounded-xl border border-white/25 bg-white/15 px-3 py-2 text-xs font-semibold text-white backdrop-blur-sm">
+              <Calendar className="h-3.5 w-3.5 text-white" />
               <span>{filter.periodLabel}</span>
             </span>
             <Link
               href="/prospek/baru"
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-white/20 bg-white/15 px-3.5 text-xs font-semibold text-white backdrop-blur-sm transition hover:bg-white/25"
+              className="inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-white/25 bg-white/20 px-3.5 text-xs font-semibold text-white backdrop-blur-sm transition hover:bg-white/30 sm:flex-none"
             >
               <Plus className="h-4 w-4" />
               Tambah Prospek
