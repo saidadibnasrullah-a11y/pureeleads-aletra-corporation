@@ -1,4 +1,5 @@
 import { RaporListClient } from "@/components/rapor/rapor-list-client";
+import { MANAGER_ROLES } from "@/lib/auth/roles";
 import { requireProfile } from "@/lib/auth/session";
 import { getRaporSalesData } from "@/lib/queries/monitoring";
 
@@ -7,7 +8,7 @@ export default async function RaporSalesPage({
 }: {
   searchParams: Promise<{ month?: string }>;
 }) {
-  await requireProfile(["spv"]);
+  await requireProfile(MANAGER_ROLES);
   const { month } = await searchParams;
   const { range, rows } = await getRaporSalesData(month);
 

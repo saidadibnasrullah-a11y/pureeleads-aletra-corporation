@@ -1,4 +1,5 @@
 import { LeadsListClient } from "@/components/leads/leads-list-client";
+import { isManagerRole } from "@/lib/auth/roles";
 import { requireProfile } from "@/lib/auth/session";
 import {
   getActiveMasterOptions,
@@ -19,14 +20,16 @@ export default async function ProspekPage({
     getActiveMasterOptions(),
   ]);
 
+  const isManager = isManagerRole(profile.role);
+
   return (
     <div className="space-y-5">
       <div>
         <h1 className="text-2xl font-bold tracking-tight text-foreground">
-          {profile.role === "spv" ? "Semua Prospek Tim" : "Prospek Saya"}
+          {isManager ? "Semua Prospek Tim" : "Prospek Saya"}
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          {profile.role === "spv"
+          {isManager
             ? "Pantau seluruh prospek tim, saring per Sales atau tahap, dan buka detail untuk membagikan."
             : "Kelola seluruh calon pelanggan yang Anda tangani."}
         </p>

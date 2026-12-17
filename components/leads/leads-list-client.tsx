@@ -28,6 +28,7 @@ import { ModalDialog } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
+import { isManagerRole, ROLE_LABELS } from "@/lib/auth/roles";
 import type { LeadFilters, LeadListItem } from "@/lib/queries/leads";
 import { formatWibDate, formatWibDateTime } from "@/lib/utils/date";
 import { toWhatsAppUrl } from "@/lib/utils/phone";
@@ -50,6 +51,7 @@ export function LeadsListClient({
   activeTeam: Array<{ id: string; full_name: string; role: UserRole }>;
 }) {
   const router = useRouter();
+  const isManager = isManagerRole(userRole);
   const [filters, setFilters] = useState<LeadFilters>(initialFilters);
   const [showFilters, setShowFilters] = useState(
     Boolean(
@@ -218,7 +220,7 @@ export function LeadsListClient({
                 </Select>
               </div>
 
-              {userRole === "spv" && (
+              {isManager && (
                 <>
                   <div>
                     <label className="mb-1 block text-xs font-medium text-muted-foreground">
@@ -340,8 +342,8 @@ export function LeadsListClient({
         </CardContent>
       </Card>
 
-      {/* Bar Aksi Pemindahan Massal SPV */}
-      {userRole === "spv" && leads.length > 0 && (
+      {/* Bar Aksi Pemindahan Massal Admin/SPV */}
+      {isManager && leads.length > 0 && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-teal-200 bg-teal-50/70 px-4 py-3">
           <label className="flex min-h-[36px] cursor-pointer items-center gap-2.5 text-sm font-medium text-teal-950">
             <input
@@ -414,7 +416,7 @@ export function LeadsListClient({
                 <CardContent className="space-y-3 p-4">
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex min-w-0 items-start gap-2.5">
-                      {userRole === "spv" && (
+                      {isManager && (
                         <input
                           type="checkbox"
                           checked={selectedIds.includes(lead.id)}
@@ -459,7 +461,7 @@ export function LeadsListClient({
                     <div className="truncate text-right">
                       {lead.source?.name ?? "-"}
                     </div>
-                    {userRole === "spv" && (
+                    {isManager && (
                       <div className="col-span-2 flex items-center gap-1.5 border-t border-border/60 pt-1.5 text-foreground">
                         <User className="h-3.5 w-3.5 shrink-0 text-teal-700" />
                         <span className="truncate">
@@ -504,7 +506,7 @@ export function LeadsListClient({
               <table className="w-full text-left text-sm">
                 <thead className="border-b border-border bg-muted/50 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                   <tr>
-                    {userRole === "spv" && (
+                    {isManager && (
                       <th className="w-10 px-4 py-3">
                         <input
                           type="checkbox"
@@ -517,7 +519,7 @@ export function LeadsListClient({
                     )}
                     <th className="px-4 py-3">Pelanggan</th>
                     <th className="px-4 py-3">Tipe & Sumber</th>
-                    {userRole === "spv" && <th className="px-4 py-3">Sales</th>}
+                    {isManager && <th className="px-4 py-3">Sales</th>}
                     <th className="px-4 py-3">Tahap & Respon</th>
                     <th className="px-4 py-3">Masuk (WIB)</th>
                     <th className="px-4 py-3 text-right">Aksi</th>
@@ -526,7 +528,7 @@ export function LeadsListClient({
                 <tbody className="divide-y divide-border bg-white">
                   {leads.map((lead) => (
                     <tr key={lead.id} className="hover:bg-muted/25">
-                      {userRole === "spv" && (
+                      {isManager && (
                         <td className="px-4 py-3">
                           <input
                             type="checkbox"
@@ -556,7 +558,7 @@ export function LeadsListClient({
                           {lead.source?.name ?? "-"}
                         </div>
                       </td>
-                      {userRole === "spv" && (
+                      {isManager && (
                         <td className="px-4 py-3 text-foreground">
                           {lead.owner?.full_name ?? "-"}
                         </td>
@@ -630,7 +632,7 @@ export function LeadsListClient({
             >
               {activeTeam.map((m) => (
                 <option key={m.id} value={m.id}>
-                  {m.full_name} ({m.role === "spv" ? "SPV" : "Sales"})
+                  {m.full_name} ({ROLE_LABELS[m.role]})
                 </option>
               ))}
             </Select>

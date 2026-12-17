@@ -17,6 +17,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { isManagerRole, ROLE_LABELS } from "@/lib/auth/roles";
 import { normalizePhone } from "@/lib/utils/phone";
 import { createLeadSchema } from "@/lib/validators/leads";
 import type { UserRole } from "@/types/database";
@@ -42,6 +43,7 @@ export function NewLeadForm({
   const [dupMessage, setDupMessage] = useState<string | null>(null);
   const [phoneAvailable, setPhoneAvailable] = useState(false);
 
+  const isManager = isManagerRole(userRole);
   const salesMembers = activeTeam.filter((m) => m.role === "sales");
   const assignableMembers = salesMembers.length > 0 ? activeTeam : activeTeam;
 
@@ -57,10 +59,7 @@ export function NewLeadForm({
       phoneRaw: "",
       sourceId: leadSources[0]?.id ?? "",
       carModelId: carModels[0]?.id ?? "",
-      ownerId:
-        userRole === "spv"
-          ? salesMembers[0]?.id ?? currentUserId
-          : currentUserId,
+      ownerId: isManager ? salesMembers[0]?.id ?? currentUserId : currentUserId,
       nextFollowupDate: "",
       notes: "",
     },
@@ -218,13 +217,13 @@ export function NewLeadForm({
             </div>
           </div>
 
-          {userRole === "spv" && (
+          {isManager && (
             <div className="space-y-1.5">
               <Label htmlFor="ownerId">Bagikan ke Sales *</Label>
               <Select id="ownerId" disabled={isPending} {...register("ownerId")}>
                 {assignableMembers.map((m) => (
                   <option key={m.id} value={m.id}>
-                    {m.full_name} ({m.role === "spv" ? "SPV" : "Sales"})
+                    {m.full_name} ({ROLE_LABELS[m.role]})
                   </option>
                 ))}
               </Select>

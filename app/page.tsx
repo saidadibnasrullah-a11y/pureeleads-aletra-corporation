@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { getRoleHomePath } from "@/lib/auth/roles";
 import { getCurrentProfile } from "@/lib/auth/session";
 
 export default async function HomePage() {
@@ -6,5 +7,5 @@ export default async function HomePage() {
   if (!profile) {
     redirect("/login");
   }
-  redirect(profile.role === "spv" ? "/dashboard" : "/hari-ini");
+  redirect(getRoleHomePath(profile.role));
 }

@@ -41,6 +41,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { isManagerRole, ROLE_LABELS } from "@/lib/auth/roles";
 import type { LeadDetailData } from "@/lib/queries/leads";
 import {
   formatWibDate,
@@ -70,7 +71,8 @@ export function LeadDetailClient({
   const router = useRouter();
   const { lead, history, transfers } = detail;
 
-  const isDoLockedForSales = lead.stage === "do" && userRole !== "spv";
+  const isManager = isManagerRole(userRole);
+  const isDoLockedForSales = lead.stage === "do" && !isManager;
   const todayWib = getTodayWibIso();
 
   // State edit detail
@@ -328,7 +330,7 @@ export function LeadDetailClient({
           <Lock className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
           <span>
             Prospek ini sudah berstatus <strong>DO</strong>. Perubahan atau
-            koreksi hanya dapat dilakukan oleh Supervisor (SPV).
+            koreksi hanya dapat dilakukan oleh Admin atau Supervisor (SPV).
           </span>
         </div>
       )}
@@ -516,9 +518,9 @@ export function LeadDetailClient({
           </CardContent>
         </Card>
 
-        {/* Kolom Kanan: Bagikan (SPV) + Riwayat */}
+        {/* Kolom Kanan: Bagikan (Admin/SPV) + Riwayat */}
         <div className="space-y-5">
-          {userRole === "spv" && (
+          {isManager && (
             <Card>
               <CardHeader>
                 <div className="flex items-center gap-2 text-teal-700">
@@ -543,7 +545,7 @@ export function LeadDetailClient({
                     >
                       {activeTeam.map((m) => (
                         <option key={m.id} value={m.id}>
-                          {m.full_name} ({m.role === "spv" ? "SPV" : "Sales"})
+                          {m.full_name} ({ROLE_LABELS[m.role]})
                         </option>
                       ))}
                     </Select>

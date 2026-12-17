@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { BrandLogo } from "./brand-logo";
 import { AppFooter } from "./app-footer";
+import { getRoleHomePath, isAdminRole, isManagerRole, ROLE_LABELS } from "@/lib/auth/roles";
 import { cn } from "@/lib/utils/cn";
 import type { Profile } from "@/types/database";
 
@@ -35,19 +36,18 @@ const SALES_NAV: NavItem[] = [
   { href: "/profil", label: "Profil", icon: UserCircle },
 ];
 
-const SPV_NAV: NavItem[] = [
-  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/prospek", label: "Prospek", icon: Users },
-  { href: "/rapor-sales", label: "Rapor Sales", icon: Award },
-  { href: "/tim", label: "Tim Sales", icon: Users },
-  { href: "/target", label: "Target", icon: Target },
-  { href: "/laporan", label: "Laporan", icon: FileSpreadsheet },
-  { href: "/pengaturan", label: "Pengaturan", icon: Settings },
-  { href: "/profil", label: "Profil", icon: UserCircle },
-];
-
-const SPV_MOBILE_PRIMARY = SPV_NAV.slice(0, 4);
-const SPV_MOBILE_MORE = SPV_NAV.slice(4);
+function getManagerNav(isAdmin: boolean): NavItem[] {
+  return [
+    { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+    { href: "/prospek", label: "Prospek", icon: Users },
+    { href: "/rapor-sales", label: "Rapor Sales", icon: Award },
+    { href: "/tim", label: isAdmin ? "Tim & Akun" : "Tim Sales", icon: Users },
+    { href: "/target", label: "Target", icon: Target },
+    { href: "/laporan", label: "Laporan", icon: FileSpreadsheet },
+    { href: "/pengaturan", label: "Pengaturan", icon: Settings },
+    { href: "/profil", label: "Profil", icon: UserCircle },
+  ];
+}
 
 export function AppShell({
   profile,
@@ -59,8 +59,13 @@ export function AppShell({
   const pathname = usePathname();
   const [moreOpen, setMoreOpen] = useState(false);
 
-  const navItems = profile.role === "spv" ? SPV_NAV : SALES_NAV;
-  const homeHref = profile.role === "spv" ? "/dashboard" : "/hari-ini";
+  const isManager = isManagerRole(profile.role);
+  const managerNav = getManagerNav(isAdminRole(profile.role));
+  const managerMobilePrimary = managerNav.slice(0, 4);
+  const managerMobileMore = managerNav.slice(4);
+
+  const navItems = isManager ? managerNav : SALES_NAV;
+  const homeHref = getRoleHomePath(profile.role);
 
   const isActive = (href: string) => {
     if (href === "/prospek") {
@@ -88,7 +93,7 @@ export function AppShell({
                 {profile.full_name}
               </span>
               <span className="rounded-full bg-white/25 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider">
-                {profile.role === "spv" ? "SPV" : "Sales"}
+                {ROLE_LABELS[profile.role]}
               </span>
             </Link>
           </div>
@@ -135,8 +140,8 @@ export function AppShell({
         <AppFooter />
       </div>
 
-      {/* Menu Bawah Lainnya untuk SPV di HP */}
-      {profile.role === "spv" && moreOpen && (
+      {/* Menu Bawah Lainnya untuk Admin/SPV di HP */}
+      {isManager && moreOpen && (
         <div className="fixed inset-0 z-50 flex flex-col justify-end bg-slate-900/40 backdrop-blur-[1px] md:hidden">
           <div className="rounded-t-2xl border-t border-border bg-white p-4 pb-6 shadow-xl">
             <div className="mb-3 flex items-center justify-between">
@@ -153,7 +158,7 @@ export function AppShell({
               </button>
             </div>
             <div className="grid grid-cols-2 gap-2.5">
-              {SPV_MOBILE_MORE.map((item) => {
+              {managerMobileMore.map((item) => {
                 const Icon = item.icon;
                 const active = isActive(item.href);
                 return (
@@ -184,7 +189,7 @@ export function AppShell({
         className="fixed bottom-0 left-0 right-0 z-40 border-t border-border bg-white/95 backdrop-blur-md md:hidden"
       >
         <div className="grid h-16 grid-cols-5 items-center px-1">
-          {(profile.role === "spv" ? SPV_MOBILE_PRIMARY : SALES_NAV).map((item) => {
+          {(isManager ? managerMobilePrimary : SALES_NAV).map((item) => {
             const Icon = item.icon;
             const active = isActive(item.href);
             return (
@@ -202,13 +207,13 @@ export function AppShell({
             );
           })}
 
-          {profile.role === "spv" && (
+          {isManager && (
             <button
               type="button"
               onClick={() => setMoreOpen(true)}
               className={cn(
                 "flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-lg px-1 text-[11px] font-medium transition-colors",
-                SPV_MOBILE_MORE.some((i) => isActive(i.href))
+                managerMobileMore.some((i) => isActive(i.href))
                   ? "text-teal-700"
                   : "text-muted-foreground hover:text-foreground"
               )}

@@ -54,7 +54,7 @@ const SECTIONS: Array<{
     table: "lost_reasons",
     title: "Alasan Lost",
     description:
-      "Pilihan wajib ketika Sales atau SPV menandai prospek menjadi Lost.",
+      "Pilihan wajib ketika Sales, SPV, atau Admin menandai prospek menjadi Lost.",
     placeholder: "Contoh: Jarak dealer jauh",
   },
 ];

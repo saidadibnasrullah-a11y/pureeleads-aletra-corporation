@@ -4,7 +4,7 @@
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
 -- 1. Enum
-CREATE TYPE public.user_role AS ENUM ('spv', 'sales');
+CREATE TYPE public.user_role AS ENUM ('admin', 'spv', 'sales');
 
 CREATE TYPE public.lead_stage AS ENUM (
   'new_lead',
@@ -148,6 +148,22 @@ AS $$
   );
 $$;
 
+CREATE OR REPLACE FUNCTION public.is_admin()
+RETURNS boolean
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = public
+AS $$
+  SELECT EXISTS (
+    SELECT 1
+    FROM public.profiles
+    WHERE id = auth.uid()
+      AND role = 'admin'
+      AND is_active = true
+  );
+$$;
+
 CREATE OR REPLACE FUNCTION public.is_spv()
 RETURNS boolean
 LANGUAGE sql
@@ -160,6 +176,22 @@ AS $$
     FROM public.profiles
     WHERE id = auth.uid()
       AND role = 'spv'
+      AND is_active = true
+  );
+$$;
+
+CREATE OR REPLACE FUNCTION public.is_admin_or_spv()
+RETURNS boolean
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = public
+AS $$
+  SELECT EXISTS (
+    SELECT 1
+    FROM public.profiles
+    WHERE id = auth.uid()
+      AND role IN ('admin', 'spv')
       AND is_active = true
   );
 $$;
@@ -285,9 +317,28 @@ BEGIN
   NEW.username := lower(btrim(NEW.username));
   NEW.full_name := btrim(NEW.full_name);
 
-  IF auth.uid() IS NOT NULL AND NOT public.is_spv() THEN
-    IF NEW.role IS DISTINCT FROM OLD.role OR NEW.is_active IS DISTINCT FROM OLD.is_active THEN
-      RAISE EXCEPTION 'Hanya SPV yang dapat mengubah peran atau status aktif akun.';
+  IF auth.uid() IS NOT NULL THEN
+    IF public.is_admin() THEN
+      IF OLD.id = auth.uid() AND (NEW.role IS DISTINCT FROM OLD.role OR NEW.is_active = false) THEN
+        RAISE EXCEPTION 'Admin tidak dapat mengubah peran atau menonaktifkan akun sendiri.';
+      END IF;
+    ELSIF public.is_spv() THEN
+      IF OLD.id = auth.uid() THEN
+        IF NEW.role IS DISTINCT FROM OLD.role OR NEW.is_active IS DISTINCT FROM OLD.is_active THEN
+          RAISE EXCEPTION 'Hanya Admin yang dapat mengubah peran atau status aktif akun ini.';
+        END IF;
+      ELSE
+        IF OLD.role <> 'sales' THEN
+          RAISE EXCEPTION 'SPV tidak dapat mengubah akun Admin atau SPV lain.';
+        END IF;
+        IF NEW.role IS DISTINCT FROM OLD.role THEN
+          RAISE EXCEPTION 'Hanya Admin yang dapat mengubah peran akun.';
+        END IF;
+      END IF;
+    ELSE
+      IF NEW.role IS DISTINCT FROM OLD.role OR NEW.is_active IS DISTINCT FROM OLD.is_active THEN
+        RAISE EXCEPTION 'Hanya Admin atau SPV yang dapat mengubah peran atau status aktif akun.';
+      END IF;
     END IF;
   END IF;
 
@@ -315,13 +366,13 @@ BEGIN
   END IF;
 
   -- UPDATE guards
-  IF auth.uid() IS NOT NULL AND NOT public.is_spv() THEN
+  IF auth.uid() IS NOT NULL AND NOT public.is_admin_or_spv() THEN
     IF OLD.stage = 'do' THEN
-      RAISE EXCEPTION 'Prospek yang sudah berstatus DO hanya dapat dikoreksi oleh SPV.';
+      RAISE EXCEPTION 'Prospek yang sudah berstatus DO hanya dapat dikoreksi oleh Admin atau SPV.';
     END IF;
 
     IF NEW.owner_id IS DISTINCT FROM OLD.owner_id THEN
-      RAISE EXCEPTION 'Hanya SPV yang dapat memindahkan prospek ke Sales lain.';
+      RAISE EXCEPTION 'Hanya Admin atau SPV yang dapat memindahkan prospek ke Sales lain.';
     END IF;
   END IF;
 
@@ -442,7 +493,7 @@ CREATE TRIGGER trg_leads_after_update
   AFTER UPDATE ON public.leads
   FOR EACH ROW EXECUTE FUNCTION public.handle_lead_after_update();
 
--- 6. Fungsi Bantu Transfer Massal (untuk SPV)
+-- 6. Fungsi Bantu Transfer Massal (untuk Admin & SPV)
 CREATE OR REPLACE FUNCTION public.transfer_leads_bulk(
   p_lead_ids uuid[],
   p_to_owner_id uuid,
@@ -456,8 +507,8 @@ AS $$
 DECLARE
   affected_count integer;
 BEGIN
-  IF NOT public.is_spv() THEN
-    RAISE EXCEPTION 'Hanya SPV yang dapat memindahkan prospek.';
+  IF NOT public.is_admin_or_spv() THEN
+    RAISE EXCEPTION 'Hanya Admin atau SPV yang dapat memindahkan prospek.';
   END IF;
 
   IF NOT EXISTS (
@@ -518,75 +569,80 @@ CREATE POLICY profiles_update_self
     AND is_active = public.current_profile_active()
   );
 
-CREATE POLICY profiles_update_spv
+CREATE POLICY profiles_update_admin
   ON public.profiles FOR UPDATE TO authenticated
-  USING (public.is_spv())
-  WITH CHECK (public.is_spv());
+  USING (public.is_admin())
+  WITH CHECK (public.is_admin());
+
+CREATE POLICY profiles_update_spv_sales
+  ON public.profiles FOR UPDATE TO authenticated
+  USING (public.is_spv() AND role = 'sales')
+  WITH CHECK (public.is_spv() AND role = 'sales');
 
 -- Policies: car_models
 CREATE POLICY car_models_select_active_user
   ON public.car_models FOR SELECT TO authenticated
   USING (public.is_active_user());
 
-CREATE POLICY car_models_insert_spv
+CREATE POLICY car_models_insert_manager
   ON public.car_models FOR INSERT TO authenticated
-  WITH CHECK (public.is_spv());
+  WITH CHECK (public.is_admin_or_spv());
 
-CREATE POLICY car_models_update_spv
+CREATE POLICY car_models_update_manager
   ON public.car_models FOR UPDATE TO authenticated
-  USING (public.is_spv())
-  WITH CHECK (public.is_spv());
+  USING (public.is_admin_or_spv())
+  WITH CHECK (public.is_admin_or_spv());
 
 -- Policies: lead_sources
 CREATE POLICY lead_sources_select_active_user
   ON public.lead_sources FOR SELECT TO authenticated
   USING (public.is_active_user());
 
-CREATE POLICY lead_sources_insert_spv
+CREATE POLICY lead_sources_insert_manager
   ON public.lead_sources FOR INSERT TO authenticated
-  WITH CHECK (public.is_spv());
+  WITH CHECK (public.is_admin_or_spv());
 
-CREATE POLICY lead_sources_update_spv
+CREATE POLICY lead_sources_update_manager
   ON public.lead_sources FOR UPDATE TO authenticated
-  USING (public.is_spv())
-  WITH CHECK (public.is_spv());
+  USING (public.is_admin_or_spv())
+  WITH CHECK (public.is_admin_or_spv());
 
 -- Policies: lost_reasons
 CREATE POLICY lost_reasons_select_active_user
   ON public.lost_reasons FOR SELECT TO authenticated
   USING (public.is_active_user());
 
-CREATE POLICY lost_reasons_insert_spv
+CREATE POLICY lost_reasons_insert_manager
   ON public.lost_reasons FOR INSERT TO authenticated
-  WITH CHECK (public.is_spv());
+  WITH CHECK (public.is_admin_or_spv());
 
-CREATE POLICY lost_reasons_update_spv
+CREATE POLICY lost_reasons_update_manager
   ON public.lost_reasons FOR UPDATE TO authenticated
-  USING (public.is_spv())
-  WITH CHECK (public.is_spv());
+  USING (public.is_admin_or_spv())
+  WITH CHECK (public.is_admin_or_spv());
 
 -- Policies: leads
-CREATE POLICY leads_select_spv_or_owner
+CREATE POLICY leads_select_manager_or_owner
   ON public.leads FOR SELECT TO authenticated
   USING (
     public.is_active_user()
-    AND (public.is_spv() OR owner_id = auth.uid())
+    AND (public.is_admin_or_spv() OR owner_id = auth.uid())
   );
 
-CREATE POLICY leads_insert_spv_or_self
+CREATE POLICY leads_insert_manager_or_self
   ON public.leads FOR INSERT TO authenticated
   WITH CHECK (
     public.is_active_user()
     AND (
-      public.is_spv()
+      public.is_admin_or_spv()
       OR (owner_id = auth.uid() AND created_by = auth.uid())
     )
   );
 
-CREATE POLICY leads_update_spv
+CREATE POLICY leads_update_manager
   ON public.leads FOR UPDATE TO authenticated
-  USING (public.is_spv())
-  WITH CHECK (public.is_spv());
+  USING (public.is_admin_or_spv())
+  WITH CHECK (public.is_admin_or_spv());
 
 CREATE POLICY leads_update_sales_own
   ON public.leads FOR UPDATE TO authenticated
@@ -599,7 +655,7 @@ CREATE POLICY stage_history_select_following_lead
   USING (
     public.is_active_user()
     AND (
-      public.is_spv()
+      public.is_admin_or_spv()
       OR EXISTS (
         SELECT 1 FROM public.leads l
         WHERE l.id = lead_id AND l.owner_id = auth.uid()
@@ -613,7 +669,7 @@ CREATE POLICY transfers_select_following_lead
   USING (
     public.is_active_user()
     AND (
-      public.is_spv()
+      public.is_admin_or_spv()
       OR EXISTS (
         SELECT 1 FROM public.leads l
         WHERE l.id = lead_id AND l.owner_id = auth.uid()
@@ -622,25 +678,25 @@ CREATE POLICY transfers_select_following_lead
   );
 
 -- Policies: monthly_targets
-CREATE POLICY monthly_targets_select_spv_or_own
+CREATE POLICY monthly_targets_select_manager_or_own
   ON public.monthly_targets FOR SELECT TO authenticated
   USING (
     public.is_active_user()
-    AND (public.is_spv() OR sales_id = auth.uid())
+    AND (public.is_admin_or_spv() OR sales_id = auth.uid())
   );
 
-CREATE POLICY monthly_targets_insert_spv
+CREATE POLICY monthly_targets_insert_manager
   ON public.monthly_targets FOR INSERT TO authenticated
-  WITH CHECK (public.is_spv());
+  WITH CHECK (public.is_admin_or_spv());
 
-CREATE POLICY monthly_targets_update_spv
+CREATE POLICY monthly_targets_update_manager
   ON public.monthly_targets FOR UPDATE TO authenticated
-  USING (public.is_spv())
-  WITH CHECK (public.is_spv());
+  USING (public.is_admin_or_spv())
+  WITH CHECK (public.is_admin_or_spv());
 
-CREATE POLICY monthly_targets_delete_spv
+CREATE POLICY monthly_targets_delete_manager
   ON public.monthly_targets FOR DELETE TO authenticated
-  USING (public.is_spv());
+  USING (public.is_admin_or_spv());
 
 -- 8. Seed Data Awal
 INSERT INTO public.car_models (name, sort_order) VALUES

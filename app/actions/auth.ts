@@ -8,6 +8,7 @@ import {
   clearFailedLogins,
   recordFailedLogin,
 } from "@/lib/auth/rate-limit";
+import { getRoleHomePath } from "@/lib/auth/roles";
 import { requireProfile } from "@/lib/auth/session";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { hasSupabaseEnv } from "@/lib/supabase/env";
@@ -86,12 +87,12 @@ export async function loginAction(input: {
     await supabase.auth.signOut();
     return {
       ok: false,
-      message: "Akun Anda sedang dinonaktifkan. Hubungi Supervisor.",
+      message: "Akun Anda sedang dinonaktifkan. Hubungi Admin atau Supervisor.",
     };
   }
 
   clearFailedLogins(rateKey);
-  redirect(profile.role === "spv" ? "/dashboard" : "/hari-ini");
+  redirect(getRoleHomePath(profile.role));
 }
 
 export async function logoutAction(): Promise<void> {

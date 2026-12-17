@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
+import { MANAGER_ROLES } from "@/lib/auth/roles";
 import { requireProfile } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
 
@@ -20,7 +21,7 @@ export async function saveMonthlyTargetsAction(input: {
   month: string;
   items: Array<{ salesId: string; targetDo: number; targetSpk: number }>;
 }): Promise<{ ok: boolean; message: string }> {
-  await requireProfile(["spv"]);
+  await requireProfile(MANAGER_ROLES);
 
   const parsed = saveTargetsSchema.safeParse(input);
   if (!parsed.success) {

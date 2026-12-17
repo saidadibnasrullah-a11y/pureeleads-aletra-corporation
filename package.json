@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "seed:spv": "tsx scripts/create-first-spv.ts"
+    "seed:admin": "tsx scripts/create-first-admin.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.0.1",

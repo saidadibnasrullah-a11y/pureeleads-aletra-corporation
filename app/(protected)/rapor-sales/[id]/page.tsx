@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { MANAGER_ROLES } from "@/lib/auth/roles";
 import { requireProfile } from "@/lib/auth/session";
 import { getRaporSalesData } from "@/lib/queries/monitoring";
 import { LEAD_STAGES } from "@/lib/validators/leads";
@@ -15,7 +16,7 @@ export default async function RaporSalesDetailPage({
   params: Promise<{ id: string }>;
   searchParams: Promise<{ month?: string }>;
 }) {
-  await requireProfile(["spv"]);
+  await requireProfile(MANAGER_ROLES);
   const { id } = await params;
   const { month } = await searchParams;
 

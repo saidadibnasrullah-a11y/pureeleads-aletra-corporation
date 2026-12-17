@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
+import { MANAGER_ROLES } from "@/lib/auth/roles";
 import { requireProfile } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
 
@@ -25,7 +26,7 @@ export async function addMasterItemAction(input: {
   table: MasterTable;
   name: string;
 }): Promise<{ ok: boolean; message: string }> {
-  await requireProfile(["spv"]);
+  await requireProfile(MANAGER_ROLES);
 
   const tableParsed = masterTableSchema.safeParse(input.table);
   const nameParsed = nameSchema.safeParse(input.name);
@@ -68,7 +69,7 @@ export async function renameMasterItemAction(input: {
   id: string;
   name: string;
 }): Promise<{ ok: boolean; message: string }> {
-  await requireProfile(["spv"]);
+  await requireProfile(MANAGER_ROLES);
 
   const tableParsed = masterTableSchema.safeParse(input.table);
   const nameParsed = nameSchema.safeParse(input.name);
@@ -101,7 +102,7 @@ export async function toggleMasterItemAction(input: {
   id: string;
   isActive: boolean;
 }): Promise<{ ok: boolean; message: string }> {
-  await requireProfile(["spv"]);
+  await requireProfile(MANAGER_ROLES);
 
   const tableParsed = masterTableSchema.safeParse(input.table);
   if (!tableParsed.success) {

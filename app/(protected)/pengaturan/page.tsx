@@ -1,9 +1,10 @@
 import { SettingsClient, type MasterRow } from "@/components/settings/settings-client";
+import { MANAGER_ROLES } from "@/lib/auth/roles";
 import { requireProfile } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
 
 export default async function PengaturanPage() {
-  await requireProfile(["spv"]);
+  await requireProfile(MANAGER_ROLES);
   const supabase = await createClient();
 
   const [carsRes, sourcesRes, reasonsRes] = await Promise.all([

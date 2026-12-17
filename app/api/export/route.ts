@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { isManagerRole } from "@/lib/auth/roles";
 import { getCurrentProfile } from "@/lib/auth/session";
 import {
   buildLeadsCsvBuffer,
@@ -23,9 +24,9 @@ export async function GET(request: NextRequest) {
       { status: 401 }
     );
   }
-  if (profile.role !== "spv") {
+  if (!isManagerRole(profile.role)) {
     return NextResponse.json(
-      { error: "Hanya Supervisor (SPV) yang dapat mengunduh laporan." },
+      { error: "Hanya Admin atau Supervisor (SPV) yang dapat mengunduh laporan." },
       { status: 403 }
     );
   }

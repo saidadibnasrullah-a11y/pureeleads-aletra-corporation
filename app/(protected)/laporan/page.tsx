@@ -1,4 +1,5 @@
 import { LaporanClient } from "@/components/laporan/laporan-client";
+import { MANAGER_ROLES } from "@/lib/auth/roles";
 import { requireProfile } from "@/lib/auth/session";
 import {
   fetchExportRows,
@@ -25,7 +26,7 @@ export default async function LaporanPage({
     dateTo?: string;
   }>;
 }) {
-  await requireProfile(["spv"]);
+  await requireProfile(MANAGER_ROLES);
   const sp = await searchParams;
 
   const period: ExportPeriodType =

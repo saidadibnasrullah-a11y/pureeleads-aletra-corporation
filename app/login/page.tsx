@@ -4,6 +4,7 @@ import { BrandLogo } from "@/components/layout/brand-logo";
 import { AppFooter } from "@/components/layout/app-footer";
 import { LoginForm } from "@/components/auth/login-form";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { getRoleHomePath } from "@/lib/auth/roles";
 import { getCurrentProfile } from "@/lib/auth/session";
 import { hasSupabaseEnv } from "@/lib/supabase/env";
 
@@ -14,14 +15,14 @@ export default async function LoginPage({
 }) {
   const profile = await getCurrentProfile();
   if (profile) {
-    redirect(profile.role === "spv" ? "/dashboard" : "/hari-ini");
+    redirect(getRoleHomePath(profile.role));
   }
 
   const params = await searchParams;
   const supabaseReady = hasSupabaseEnv();
   const initialNotice =
     params.status === "nonaktif"
-      ? "Akun Anda sedang dinonaktifkan. Hubungi Supervisor."
+      ? "Akun Anda sedang dinonaktifkan. Hubungi Admin atau Supervisor."
       : params.status === "env_error" || params.status === "conn_error"
         ? "Koneksi ke server Supabase gagal. Periksa kembali Environment Variables di Vercel (pastikan NEXT_PUBLIC_SUPABASE_URL diawali https:// tanpa /rest/v1/ dan ANON_KEY sesuai)."
         : undefined;

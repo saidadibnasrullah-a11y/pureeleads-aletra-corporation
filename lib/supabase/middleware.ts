@@ -1,9 +1,10 @@
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { getSupabasePublicEnv, hasSupabaseEnv } from "./env";
+import { getRoleHomePath, isManagerRole } from "@/lib/auth/roles";
 import type { UserRole } from "@/types/database";
 
-const SPV_ONLY_PREFIXES = [
+const MANAGER_ONLY_PREFIXES = [
   "/dashboard",
   "/tim",
   "/target",
@@ -96,7 +97,7 @@ export async function updateSession(request: NextRequest) {
       return redirectResponse;
     }
 
-    const homePath = profile.role === "spv" ? "/dashboard" : "/hari-ini";
+    const homePath = getRoleHomePath(profile.role);
 
     if (isLoginPage || pathname === "/") {
       const targetUrl = request.nextUrl.clone();
@@ -107,7 +108,7 @@ export async function updateSession(request: NextRequest) {
 
     if (
       profile.role === "sales" &&
-      matchesPrefix(pathname, SPV_ONLY_PREFIXES) &&
+      matchesPrefix(pathname, MANAGER_ONLY_PREFIXES) &&
       !isDeniedPage
     ) {
       const deniedUrl = request.nextUrl.clone();
@@ -117,7 +118,7 @@ export async function updateSession(request: NextRequest) {
     }
 
     if (
-      profile.role === "spv" &&
+      isManagerRole(profile.role) &&
       matchesPrefix(pathname, SALES_ONLY_PREFIXES) &&
       !isDeniedPage
     ) {

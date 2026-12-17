@@ -4,15 +4,12 @@ import { BrandLogo } from "@/components/layout/brand-logo";
 import { AppFooter } from "@/components/layout/app-footer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { getRoleHomePath } from "@/lib/auth/roles";
 import { getCurrentProfile } from "@/lib/auth/session";
 
 export default async function AccessDeniedPage() {
   const profile = await getCurrentProfile();
-  const homeHref = !profile
-    ? "/login"
-    : profile.role === "spv"
-      ? "/dashboard"
-      : "/hari-ini";
+  const homeHref = !profile ? "/login" : getRoleHomePath(profile.role);
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
@@ -32,7 +29,7 @@ export default async function AccessDeniedPage() {
           </CardHeader>
           <CardContent className="space-y-4">
             <p className="text-sm text-muted-foreground">
-              Maaf, halaman ini hanya dapat diakses oleh Supervisor (SPV).
+              Maaf, halaman ini hanya dapat diakses oleh Admin atau Supervisor (SPV).
             </p>
             <Link href={homeHref} className="block">
               <Button className="w-full">Kembali ke Beranda</Button>

@@ -1,4 +1,10 @@
 import assert from "node:assert/strict";
+import {
+  canManageUser,
+  getRoleHomePath,
+  isAdminRole,
+  isManagerRole,
+} from "../lib/auth/roles";
 import { normalizePhone, toWhatsAppUrl } from "../lib/utils/phone";
 import { formatWibDate, formatWibDateTime, getTodayWibIso } from "../lib/utils/date";
 import {
@@ -49,5 +55,26 @@ assert.equal(
   }).success,
   true
 );
+
+// 4. Uji helper peran (admin, spv, sales)
+assert.equal(isAdminRole("admin"), true);
+assert.equal(isAdminRole("spv"), false);
+assert.equal(isAdminRole("sales"), false);
+
+assert.equal(isManagerRole("admin"), true);
+assert.equal(isManagerRole("spv"), true);
+assert.equal(isManagerRole("sales"), false);
+
+assert.equal(getRoleHomePath("admin"), "/dashboard");
+assert.equal(getRoleHomePath("spv"), "/dashboard");
+assert.equal(getRoleHomePath("sales"), "/hari-ini");
+
+assert.equal(canManageUser("admin", "admin"), true);
+assert.equal(canManageUser("admin", "spv"), true);
+assert.equal(canManageUser("admin", "sales"), true);
+assert.equal(canManageUser("spv", "sales"), true);
+assert.equal(canManageUser("spv", "spv"), false);
+assert.equal(canManageUser("spv", "admin"), false);
+assert.equal(canManageUser("sales", "sales"), false);
 
 console.log("Semua uji utilitas & validasi Tahap 1 BERHASIL!");

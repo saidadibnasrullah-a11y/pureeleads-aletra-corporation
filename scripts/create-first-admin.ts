@@ -1,14 +1,14 @@
 /**
- * Skrip sekali jalan untuk membuat akun SPV pertama di Supabase.
+ * Skrip sekali jalan untuk membuat akun Admin pertama di Supabase.
  * Jalankan dari root proyek:
- *   npm run seed:spv
+ *   npm run seed:admin
  *
  * Pastikan file .env.local sudah berisi:
  *   NEXT_PUBLIC_SUPABASE_URL
  *   SUPABASE_SERVICE_ROLE_KEY
- *   FIRST_SPV_USERNAME
- *   FIRST_SPV_PASSWORD (min 8 karakter)
- *   FIRST_SPV_FULL_NAME
+ *   FIRST_ADMIN_USERNAME
+ *   FIRST_ADMIN_PASSWORD (min 8 karakter)
+ *   FIRST_ADMIN_FULL_NAME
  */
 
 import { existsSync, readFileSync } from "node:fs";
@@ -44,9 +44,11 @@ async function main() {
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  const username = (process.env.FIRST_SPV_USERNAME || "").trim().toLowerCase();
-  const password = process.env.FIRST_SPV_PASSWORD || "";
-  const fullName = (process.env.FIRST_SPV_FULL_NAME || "Supervisor Aletra Puri").trim();
+  const username = (process.env.FIRST_ADMIN_USERNAME || "").trim().toLowerCase();
+  const password = process.env.FIRST_ADMIN_PASSWORD || "";
+  const fullName = (
+    process.env.FIRST_ADMIN_FULL_NAME || "Admin Aletra Puri"
+  ).trim();
 
   if (!supabaseUrl || !serviceRoleKey) {
     console.error(
@@ -57,13 +59,13 @@ async function main() {
 
   if (!/^[a-z0-9._-]{3,32}$/.test(username)) {
     console.error(
-      "Error: FIRST_SPV_USERNAME harus 3–32 karakter (huruf kecil, angka, titik, _ atau -)."
+      "Error: FIRST_ADMIN_USERNAME harus 3–32 karakter (huruf kecil, angka, titik, _ atau -)."
     );
     process.exit(1);
   }
 
   if (password.length < 8) {
-    console.error("Error: FIRST_SPV_PASSWORD minimal 8 karakter.");
+    console.error("Error: FIRST_ADMIN_PASSWORD minimal 8 karakter.");
     process.exit(1);
   }
 
@@ -94,7 +96,7 @@ async function main() {
       user_metadata: {
         full_name: fullName,
         username,
-        role: "spv",
+        role: "admin",
       },
     });
 
@@ -107,17 +109,17 @@ async function main() {
     id: createdAuth.user.id,
     full_name: fullName,
     username,
-    role: "spv",
+    role: "admin",
     is_active: true,
   });
 
   if (profileError) {
     await supabase.auth.admin.deleteUser(createdAuth.user.id);
-    console.error("Gagal membuat profil SPV:", profileError.message);
+    console.error("Gagal membuat profil Admin:", profileError.message);
     process.exit(1);
   }
 
-  console.log("Berhasil membuat akun SPV pertama!");
+  console.log("Berhasil membuat akun Admin pertama!");
   console.log(`- Nama     : ${fullName}`);
   console.log(`- Username : ${username}`);
   console.log("Penting: segera ganti kata sandi setelah login pertama melalui menu Profil.");

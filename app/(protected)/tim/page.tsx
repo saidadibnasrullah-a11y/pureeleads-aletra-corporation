@@ -1,17 +1,17 @@
 import { TimClient, type TeamMemberRow } from "@/components/team/tim-client";
+import { isAdminRole, MANAGER_ROLES, ROLE_ORDER } from "@/lib/auth/roles";
 import { requireProfile } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
 import type { Profile } from "@/types/database";
 
 export default async function TimPage() {
-  const currentProfile = await requireProfile(["spv"]);
+  const currentProfile = await requireProfile(MANAGER_ROLES);
   const supabase = await createClient();
 
   const [profilesRes, activeLeadsRes] = await Promise.all([
     supabase
       .from("profiles")
       .select("id, full_name, username, role, is_active")
-      .order("role", { ascending: true })
       .order("full_name", { ascending: true }),
     supabase
       .from("leads")
@@ -29,23 +29,37 @@ export default async function TimPage() {
     (profilesRes.data ?? []) as Array<
       Pick<Profile, "id" | "full_name" | "username" | "role" | "is_active">
     >
-  ).map((p) => ({
-    ...p,
-    activeLeadCount: countMap.get(p.id) ?? 0,
-  }));
+  )
+    .map((p) => ({
+      ...p,
+      activeLeadCount: countMap.get(p.id) ?? 0,
+    }))
+    .sort((a, b) => {
+      const roleDiff = ROLE_ORDER[a.role] - ROLE_ORDER[b.role];
+      if (roleDiff !== 0) return roleDiff;
+      return a.full_name.localeCompare(b.full_name, "id-ID");
+    });
+
+  const isAdmin = isAdminRole(currentProfile.role);
 
   return (
     <div className="space-y-5">
       <div>
         <h1 className="text-2xl font-bold tracking-tight text-foreground">
-          Kelola Tim Sales
+          {isAdmin ? "Kelola Tim & Akun" : "Kelola Tim Sales"}
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Buat akun Sales baru, ubah nama, atur ulang kata sandi, atau nonaktifkan akun.
+          {isAdmin
+            ? "Buat akun Admin, SPV, atau Sales, ubah nama dan peran, atur ulang kata sandi, atau nonaktifkan akun."
+            : "Buat akun Sales baru, ubah nama, atur ulang kata sandi, atau nonaktifkan akun Sales."}
         </p>
       </div>
 
-      <TimClient members={members} currentUserId={currentProfile.id} />
+      <TimClient
+        members={members}
+        currentUserId={currentProfile.id}
+        currentUserRole={currentProfile.role}
+      />
     </div>
   );
 }

@@ -6,8 +6,9 @@ Sistem pemantauan prospek (*leads*) dan kinerja Sales untuk dealer mobil listrik
 
 ## Ringkasan Fitur
 
-- **Dua Peran Terpisah:**
-  - **SPV (Supervisor / Pimpinan Cabang):** Dashboard cabang & peringatan respon 30 menit, lihat & bagikan seluruh prospek, pindah prospek satuan/massal dengan riwayat, atur target bulanan, rapor perbandingan Sales, unduh laporan Excel/CSV, kelola tim Sales, dan pengaturan master data.
+- **Tiga Peran Terpisah:**
+  - **Admin (Super Admin):** Akses penuh ke seluruh fitur cabang (dashboard, seluruh prospek, pemindahan prospek, rapor, target, laporan Excel/CSV, pengaturan master data) serta pengelolaan penuh akun **Admin, SPV, dan Sales** (buat akun, ubah nama & peran, reset sandi, aktif/nonaktif).
+  - **SPV (Supervisor / Pimpinan Cabang):** Dashboard cabang & peringatan respon 30 menit, lihat & bagikan seluruh prospek, pindah prospek satuan/massal dengan riwayat, atur target bulanan, rapor perbandingan Sales, unduh laporan Excel/CSV, kelola akun **Sales**, dan pengaturan master data.
   - **Sales:** Halaman **Hari Ini** (urutan Terlambat merah > 30 menit, follow-up hari ini, follow-up terlewat) + tombol WhatsApp cepat, catat prospek baru dengan penolakan nomor HP ganda, update 8 tahap prospek, serta halaman **Target Saya**.
 - **Keamanan & Aturan Bisnis:**
   - Login **Username + Kata Sandi** (tanpa pendaftaran mandiri).
@@ -45,14 +46,14 @@ Buka `http://localhost:3000`.
    - Matikan **Allow new users to sign up** (agar publik tidak bisa mendaftar sendiri).
    - Buka **Email** → matikan **Confirm email**.
 
-### 2. Buat Akun SPV Pertama
-Di komputer lokal dengan `.env.local` terisi (`NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `FIRST_SPV_USERNAME`, `FIRST_SPV_PASSWORD`, `FIRST_SPV_FULL_NAME`), jalankan sekali:
+### 2. Buat Akun Admin Pertama
+Di komputer lokal dengan `.env.local` terisi (`NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `FIRST_ADMIN_USERNAME`, `FIRST_ADMIN_PASSWORD`, `FIRST_ADMIN_FULL_NAME`), jalankan sekali:
 
 ```bash
-npm run seed:spv
+npm run seed:admin
 ```
 
-> **Penting:** Setelah berhasil login pertama kali, segera buka menu **Profil → Ganti Kata Sandi** untuk mengganti sandi awal, dan hapus baris `FIRST_SPV_PASSWORD` dari `.env.local`.
+> **Penting:** Setelah berhasil login pertama kali, segera buka menu **Profil → Ganti Kata Sandi** untuk mengganti sandi awal, dan hapus baris `FIRST_ADMIN_PASSWORD` dari `.env.local`.
 
 ### 3. Simpan Kode ke GitHub & Deploy ke Vercel
 1. Buat repositori baru di GitHub (disarankan **Private**), lalu unggah folder proyek ini (`git init`, `git add .`, `git commit -m "ALETRA PureEleads v1"`, `git push`). Pastikan file `.env.local` **tidak** ikut ter-upload (sudah diblokir di `.gitignore`).
@@ -73,8 +74,8 @@ npm run seed:spv
 
 ## Daftar Periksa Uji Akhir Setelah Online
 
-- [ ] **Login SPV:** Masuk sebagai SPV di URL Vercel → masuk ke `/dashboard`, lalu ganti sandi awal lewat menu **Profil**.
-- [ ] **Buat Sales & Login Sales:** Di `/tim`, buat 2 akun Sales → coba login Sales di browser lain/mode Incognito dan pastikan Sales ditolak saat membuka `/dashboard` atau `/tim`.
+- [ ] **Login Admin:** Masuk sebagai Admin di URL Vercel → masuk ke `/dashboard`, lalu ganti sandi awal lewat menu **Profil**.
+- [ ] **Buat SPV & Sales:** Di `/tim`, buat akun SPV dan 2 akun Sales → pastikan SPV hanya bisa mengelola akun Sales (tidak bisa mengubah Admin/SPV lain) dan Sales ditolak saat membuka `/dashboard` atau `/tim`.
 - [ ] **Uji Nomor HP Ganda:** Sales A input `0812-3456-7890`, lalu Sales B mengetik `+62 812 3456 7890` → harus ditolak dan menampilkan nama pemegang + tahapnya.
 - [ ] **Uji Peringatan 30 Menit:** Biarkan 1 prospek uji di tahap `New Lead` selama > 30 menit → pastikan muncul badge merah **Terlambat** di `/hari-ini` Sales dan panel peringatan SPV `/dashboard`, lalu hilang setelah ditekan **Sudah Dihubungi**.
 - [ ] **Uji Ekspor Excel & CSV:** Di `/laporan`, unduh `.xlsx` dan `.csv`, buka di Microsoft Excel → pastikan nomor HP `08...` dan nomor SPK tetap utuh sebagai teks dan teks Bahasa Indonesia terbaca rapi.

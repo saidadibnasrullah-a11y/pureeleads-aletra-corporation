@@ -1,4 +1,5 @@
 import { SpvDashboardClient } from "@/components/dashboard/spv-dashboard-client";
+import { MANAGER_ROLES } from "@/lib/auth/roles";
 import { requireProfile } from "@/lib/auth/session";
 import {
   getSpvDashboardData,
@@ -10,7 +11,7 @@ export default async function DashboardSpvPage({
 }: {
   searchParams: Promise<DashboardFilterInput>;
 }) {
-  await requireProfile(["spv"]);
+  await requireProfile(MANAGER_ROLES);
   const filters = await searchParams;
   const data = await getSpvDashboardData(filters);
 

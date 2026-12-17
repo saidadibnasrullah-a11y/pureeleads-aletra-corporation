@@ -14,9 +14,9 @@ import { useState, useTransition } from "react";
 import { toast } from "sonner";
 import {
   createTeamMemberAction,
-  renameTeamMemberAction,
   resetTeamPasswordAction,
   toggleTeamActiveAction,
+  updateTeamMemberAction,
 } from "@/app/actions/team";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -25,6 +25,13 @@ import { ModalDialog } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
+import {
+  canManageUser,
+  isAdminRole,
+  ROLE_FULL_LABELS,
+  ROLE_LABELS,
+} from "@/lib/auth/roles";
+import { cn } from "@/lib/utils/cn";
 import type { UserRole } from "@/types/database";
 
 export interface TeamMemberRow {
@@ -36,25 +43,40 @@ export interface TeamMemberRow {
   activeLeadCount: number;
 }
 
+function getRoleBadgeClass(role: UserRole): string {
+  if (role === "admin") {
+    return "border-indigo-200 bg-indigo-50 text-indigo-800";
+  }
+  if (role === "spv") {
+    return "border-teal-200 bg-teal-50 text-teal-800";
+  }
+  return "";
+}
+
 export function TimClient({
   members,
   currentUserId,
+  currentUserRole,
 }: {
   members: TeamMemberRow[];
   currentUserId: string;
+  currentUserRole: UserRole;
 }) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
+  const isAdmin = isAdminRole(currentUserRole);
 
-  // Modal Tambah Sales
+  // Modal Tambah Akun
   const [createOpen, setCreateOpen] = useState(false);
   const [newFullName, setNewFullName] = useState("");
   const [newUsername, setNewUsername] = useState("");
   const [newPassword, setNewPassword] = useState("");
+  const [newRole, setNewRole] = useState<UserRole>("sales");
 
-  // Modal Ubah Nama
-  const [renameTarget, setRenameTarget] = useState<TeamMemberRow | null>(null);
+  // Modal Ubah Nama / Peran
+  const [editTarget, setEditTarget] = useState<TeamMemberRow | null>(null);
   const [editFullName, setEditFullName] = useState("");
+  const [editRole, setEditRole] = useState<UserRole>("sales");
 
   // Modal Reset Sandi
   const [resetTarget, setResetTarget] = useState<TeamMemberRow | null>(null);
@@ -70,6 +92,12 @@ export function TimClient({
       (m) => m.is_active && m.id !== excludeId && m.role === "sales"
     );
 
+  const openEditDialog = (member: TeamMemberRow) => {
+    setEditTarget(member);
+    setEditFullName(member.full_name);
+    setEditRole(member.role);
+  };
+
   const handleCreate = (e: React.FormEvent) => {
     e.preventDefault();
     startTransition(async () => {
@@ -77,6 +105,7 @@ export function TimClient({
         fullName: newFullName,
         username: newUsername,
         password: newPassword,
+        role: isAdmin ? newRole : "sales",
       });
       if (res.ok) {
         toast.success(res.message);
@@ -84,6 +113,7 @@ export function TimClient({
         setNewFullName("");
         setNewUsername("");
         setNewPassword("");
+        setNewRole("sales");
         router.refresh();
       } else {
         toast.error(res.message);
@@ -91,17 +121,19 @@ export function TimClient({
     });
   };
 
-  const handleRename = (e: React.FormEvent) => {
+  const handleUpdateMember = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!renameTarget) return;
+    if (!editTarget) return;
     startTransition(async () => {
-      const res = await renameTeamMemberAction({
-        userId: renameTarget.id,
+      const canEditRole = isAdmin && editTarget.id !== currentUserId;
+      const res = await updateTeamMemberAction({
+        userId: editTarget.id,
         fullName: editFullName,
+        role: canEditRole ? editRole : undefined,
       });
       if (res.ok) {
         toast.success(res.message);
-        setRenameTarget(null);
+        setEditTarget(null);
         router.refresh();
       } else {
         toast.error(res.message);
@@ -175,83 +207,92 @@ export function TimClient({
       <div className="flex justify-end">
         <Button size="lg" onClick={() => setCreateOpen(true)}>
           <UserPlus className="h-4 w-4" />
-          Tambah Akun Sales
+          {isAdmin ? "Tambah Akun Baru" : "Tambah Akun Sales"}
         </Button>
       </div>
 
       {/* Kartu Mobile */}
       <div className="space-y-3 md:hidden">
-        {members.map((m) => (
-          <Card key={m.id}>
-            <CardContent className="space-y-3 p-4">
-              <div className="flex items-start justify-between gap-2">
-                <div>
-                  <p className="font-bold text-foreground">{m.full_name}</p>
-                  <p className="text-xs text-muted-foreground">@{m.username}</p>
+        {members.map((m) => {
+          const manageable = canManageUser(currentUserRole, m.role);
+          const canChangeRole = isAdmin && m.id !== currentUserId;
+          return (
+            <Card key={m.id}>
+              <CardContent className="space-y-3 p-4">
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <p className="font-bold text-foreground">{m.full_name}</p>
+                    <p className="text-xs text-muted-foreground">@{m.username}</p>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <Badge variant="outline" className={cn(getRoleBadgeClass(m.role))}>
+                      {ROLE_LABELS[m.role]}
+                    </Badge>
+                    <Badge variant={m.is_active ? "default" : "danger"}>
+                      {m.is_active ? "Aktif" : "Nonaktif"}
+                    </Badge>
+                  </div>
                 </div>
-                <div className="flex items-center gap-1.5">
-                  <Badge variant="outline">
-                    {m.role === "spv" ? "SPV" : "Sales"}
-                  </Badge>
-                  <Badge variant={m.is_active ? "default" : "danger"}>
-                    {m.is_active ? "Aktif" : "Nonaktif"}
-                  </Badge>
-                </div>
-              </div>
 
-              <p className="text-xs text-muted-foreground">
-                Prospek aktif dipegang:{" "}
-                <strong className="text-foreground">{m.activeLeadCount}</strong>
-              </p>
+                <p className="text-xs text-muted-foreground">
+                  Prospek aktif dipegang:{" "}
+                  <strong className="text-foreground">{m.activeLeadCount}</strong>
+                </p>
 
-              <div className="flex flex-wrap gap-2">
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() => {
-                    setRenameTarget(m);
-                    setEditFullName(m.full_name);
-                  }}
-                >
-                  <Pencil className="h-3.5 w-3.5" />
-                  Ubah Nama
-                </Button>
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() => {
-                    setResetTarget(m);
-                    setResetPassword("");
-                  }}
-                >
-                  <KeyRound className="h-3.5 w-3.5" />
-                  Reset Sandi
-                </Button>
-                {m.id !== currentUserId &&
-                  (m.is_active ? (
+                {manageable ? (
+                  <div className="flex flex-wrap gap-2">
                     <Button
                       size="sm"
-                      variant="destructive"
-                      onClick={() => openDeactivateDialog(m)}
+                      variant="outline"
+                      onClick={() => openEditDialog(m)}
                     >
-                      <UserX className="h-3.5 w-3.5" />
-                      Nonaktifkan
+                      <Pencil className="h-3.5 w-3.5" />
+                      {canChangeRole ? "Ubah Akun" : "Ubah Nama"}
                     </Button>
-                  ) : (
                     <Button
                       size="sm"
-                      variant="secondary"
-                      disabled={isPending}
-                      onClick={() => handleReactivate(m)}
+                      variant="outline"
+                      onClick={() => {
+                        setResetTarget(m);
+                        setResetPassword("");
+                      }}
                     >
-                      <UserCheck className="h-3.5 w-3.5" />
-                      Aktifkan
+                      <KeyRound className="h-3.5 w-3.5" />
+                      Reset Sandi
                     </Button>
-                  ))}
-              </div>
-            </CardContent>
-          </Card>
-        ))}
+                    {m.id !== currentUserId &&
+                      (m.is_active ? (
+                        <Button
+                          size="sm"
+                          variant="destructive"
+                          onClick={() => openDeactivateDialog(m)}
+                        >
+                          <UserX className="h-3.5 w-3.5" />
+                          Nonaktifkan
+                        </Button>
+                      ) : (
+                        <Button
+                          size="sm"
+                          variant="secondary"
+                          disabled={isPending}
+                          onClick={() => handleReactivate(m)}
+                        >
+                          <UserCheck className="h-3.5 w-3.5" />
+                          Aktifkan
+                        </Button>
+                      ))}
+                  </div>
+                ) : (
+                  <p className="text-xs text-muted-foreground">
+                    {m.id === currentUserId
+                      ? "Akun Anda (kelola di menu Profil)"
+                      : "Dikelola oleh Admin"}
+                  </p>
+                )}
+              </CardContent>
+            </Card>
+          );
+        })}
       </div>
 
       {/* Tabel Laptop */}
@@ -269,83 +310,95 @@ export function TimClient({
               </tr>
             </thead>
             <tbody className="divide-y divide-border bg-white">
-              {members.map((m) => (
-                <tr key={m.id} className="hover:bg-muted/25">
-                  <td className="px-4 py-3 font-semibold text-foreground">
-                    {m.full_name}
-                  </td>
-                  <td className="px-4 py-3 text-muted-foreground">
-                    @{m.username}
-                  </td>
-                  <td className="px-4 py-3">
-                    <Badge variant="outline">
-                      {m.role === "spv" ? "SPV" : "Sales"}
-                    </Badge>
-                  </td>
-                  <td className="px-4 py-3">
-                    <Badge variant={m.is_active ? "default" : "danger"}>
-                      {m.is_active ? "Aktif" : "Nonaktif"}
-                    </Badge>
-                  </td>
-                  <td className="px-4 py-3 text-right font-semibold">
-                    {m.activeLeadCount}
-                  </td>
-                  <td className="px-4 py-3 text-right">
-                    <div className="inline-flex items-center gap-1.5">
-                      <Button
-                        size="sm"
+              {members.map((m) => {
+                const manageable = canManageUser(currentUserRole, m.role);
+                const canChangeRole = isAdmin && m.id !== currentUserId;
+                return (
+                  <tr key={m.id} className="hover:bg-muted/25">
+                    <td className="px-4 py-3 font-semibold text-foreground">
+                      {m.full_name}
+                    </td>
+                    <td className="px-4 py-3 text-muted-foreground">
+                      @{m.username}
+                    </td>
+                    <td className="px-4 py-3">
+                      <Badge
                         variant="outline"
-                        onClick={() => {
-                          setRenameTarget(m);
-                          setEditFullName(m.full_name);
-                        }}
+                        className={cn(getRoleBadgeClass(m.role))}
                       >
-                        Ubah Nama
-                      </Button>
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        onClick={() => {
-                          setResetTarget(m);
-                          setResetPassword("");
-                        }}
-                      >
-                        Reset Sandi
-                      </Button>
-                      {m.id !== currentUserId &&
-                        (m.is_active ? (
+                        {ROLE_LABELS[m.role]}
+                      </Badge>
+                    </td>
+                    <td className="px-4 py-3">
+                      <Badge variant={m.is_active ? "default" : "danger"}>
+                        {m.is_active ? "Aktif" : "Nonaktif"}
+                      </Badge>
+                    </td>
+                    <td className="px-4 py-3 text-right font-semibold">
+                      {m.activeLeadCount}
+                    </td>
+                    <td className="px-4 py-3 text-right">
+                      {manageable ? (
+                        <div className="inline-flex items-center gap-1.5">
                           <Button
                             size="sm"
-                            variant="destructive"
-                            onClick={() => openDeactivateDialog(m)}
+                            variant="outline"
+                            onClick={() => openEditDialog(m)}
                           >
-                            Nonaktifkan
+                            {canChangeRole ? "Ubah Akun" : "Ubah Nama"}
                           </Button>
-                        ) : (
                           <Button
                             size="sm"
-                            variant="secondary"
-                            disabled={isPending}
-                            onClick={() => handleReactivate(m)}
+                            variant="outline"
+                            onClick={() => {
+                              setResetTarget(m);
+                              setResetPassword("");
+                            }}
                           >
-                            Aktifkan
+                            Reset Sandi
                           </Button>
-                        ))}
-                    </div>
-                  </td>
-                </tr>
-              ))}
+                          {m.id !== currentUserId &&
+                            (m.is_active ? (
+                              <Button
+                                size="sm"
+                                variant="destructive"
+                                onClick={() => openDeactivateDialog(m)}
+                              >
+                                Nonaktifkan
+                              </Button>
+                            ) : (
+                              <Button
+                                size="sm"
+                                variant="secondary"
+                                disabled={isPending}
+                                onClick={() => handleReactivate(m)}
+                              >
+                                Aktifkan
+                              </Button>
+                            ))}
+                        </div>
+                      ) : (
+                        <span className="text-xs text-muted-foreground">
+                          {m.id === currentUserId
+                            ? "Akun Anda"
+                            : "Dikelola Admin"}
+                        </span>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
       </Card>
 
-      {/* Modal Tambah Sales */}
+      {/* Modal Tambah Akun */}
       <ModalDialog
         open={createOpen}
         onClose={() => !isPending && setCreateOpen(false)}
-        title="Tambah Akun Sales Baru"
-        description="Sales baru dapat langsung masuk menggunakan username dan kata sandi ini."
+        title={isAdmin ? "Tambah Akun Pengguna Baru" : "Tambah Akun Sales Baru"}
+        description="Pengguna baru dapat langsung masuk menggunakan username dan kata sandi ini."
       >
         <form onSubmit={handleCreate} className="space-y-4">
           <div className="space-y-1.5">
@@ -372,6 +425,20 @@ export function TimClient({
               Minimal 3 karakter huruf kecil/angka tanpa spasi.
             </p>
           </div>
+          {isAdmin && (
+            <div className="space-y-1.5">
+              <Label htmlFor="newRole">Peran Akun *</Label>
+              <Select
+                id="newRole"
+                value={newRole}
+                onChange={(e) => setNewRole(e.target.value as UserRole)}
+              >
+                <option value="sales">{ROLE_FULL_LABELS.sales}</option>
+                <option value="spv">{ROLE_FULL_LABELS.spv}</option>
+                <option value="admin">{ROLE_FULL_LABELS.admin}</option>
+              </Select>
+            </div>
+          )}
           <div className="space-y-1.5">
             <Label htmlFor="newPass">Kata Sandi Awal *</Label>
             <Input
@@ -399,6 +466,8 @@ export function TimClient({
                   <Loader2 className="h-4 w-4 animate-spin" />
                   Membuat Akun...
                 </>
+              ) : isAdmin ? (
+                "Buat Akun"
               ) : (
                 "Buat Akun Sales"
               )}
@@ -407,13 +476,17 @@ export function TimClient({
         </form>
       </ModalDialog>
 
-      {/* Modal Ubah Nama */}
+      {/* Modal Ubah Nama / Peran */}
       <ModalDialog
-        open={Boolean(renameTarget)}
-        onClose={() => !isPending && setRenameTarget(null)}
-        title="Ubah Nama Akun"
+        open={Boolean(editTarget)}
+        onClose={() => !isPending && setEditTarget(null)}
+        title={
+          isAdmin && editTarget?.id !== currentUserId
+            ? "Ubah Data Akun"
+            : "Ubah Nama Akun"
+        }
       >
-        <form onSubmit={handleRename} className="space-y-4">
+        <form onSubmit={handleUpdateMember} className="space-y-4">
           <div className="space-y-1.5">
             <Label htmlFor="editFullName">Nama Lengkap *</Label>
             <Input
@@ -423,17 +496,31 @@ export function TimClient({
               onChange={(e) => setEditFullName(e.target.value)}
             />
           </div>
+          {isAdmin && editTarget && editTarget.id !== currentUserId && (
+            <div className="space-y-1.5">
+              <Label htmlFor="editRole">Peran Akun *</Label>
+              <Select
+                id="editRole"
+                value={editRole}
+                onChange={(e) => setEditRole(e.target.value as UserRole)}
+              >
+                <option value="sales">{ROLE_FULL_LABELS.sales}</option>
+                <option value="spv">{ROLE_FULL_LABELS.spv}</option>
+                <option value="admin">{ROLE_FULL_LABELS.admin}</option>
+              </Select>
+            </div>
+          )}
           <div className="flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end">
             <Button
               type="button"
               variant="outline"
               disabled={isPending}
-              onClick={() => setRenameTarget(null)}
+              onClick={() => setEditTarget(null)}
             >
               Batal
             </Button>
             <Button type="submit" disabled={isPending}>
-              {isPending ? "Menyimpan..." : "Simpan Nama"}
+              {isPending ? "Menyimpan..." : "Simpan Perubahan"}
             </Button>
           </div>
         </form>
@@ -474,7 +561,7 @@ export function TimClient({
         </form>
       </ModalDialog>
 
-      {/* Modal Peringatan & Pemindahan saat Nonaktifkan Sales */}
+      {/* Modal Peringatan & Pemindahan saat Nonaktifkan Akun */}
       <ModalDialog
         open={Boolean(deactivateTarget)}
         onClose={() => !isPending && setDeactivateTarget(null)}

@@ -1,4 +1,5 @@
 import { NewLeadForm } from "@/components/leads/new-lead-form";
+import { isManagerRole } from "@/lib/auth/roles";
 import { requireProfile } from "@/lib/auth/session";
 import { getActiveMasterOptions } from "@/lib/queries/leads";
 
@@ -13,7 +14,7 @@ export default async function ProspekBaruPage() {
           Tambah Prospek Baru
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          {profile.role === "spv"
+          {isManagerRole(profile.role)
             ? "Catat prospek masuk dan bagikan langsung ke Sales yang bertugas."
             : "Prospek baru akan tercatat otomatis atas nama Anda."}
         </p>

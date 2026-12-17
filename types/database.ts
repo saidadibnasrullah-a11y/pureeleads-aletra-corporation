@@ -1,4 +1,4 @@
-export type UserRole = "spv" | "sales";
+export type UserRole = "admin" | "spv" | "sales";
 
 export type LeadStage =
   | "new_lead"

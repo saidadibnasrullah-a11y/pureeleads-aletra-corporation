@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { isManagerRole, MANAGER_ROLES, ROLE_LABELS } from "@/lib/auth/roles";
 import { requireProfile } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
 import { normalizePhone } from "@/lib/utils/phone";
@@ -96,7 +97,7 @@ export async function createLeadAction(input: {
   const supabase = await createClient();
   let targetOwnerId = profile.id;
 
-  if (profile.role === "spv" && parsed.data.ownerId) {
+  if (isManagerRole(profile.role) && parsed.data.ownerId) {
     const { data: targetProfile } = await supabase
       .from("profiles")
       .select("id, is_active")
@@ -191,10 +192,11 @@ export async function updateLeadDetailsAction(input: {
     };
   }
 
-  if (existing.stage === "do" && profile.role !== "spv") {
+  if (existing.stage === "do" && !isManagerRole(profile.role)) {
     return {
       ok: false,
-      message: "Prospek yang sudah berstatus DO hanya dapat dikoreksi oleh SPV.",
+      message:
+        "Prospek yang sudah berstatus DO hanya dapat dikoreksi oleh Admin atau SPV.",
     };
   }
 
@@ -255,10 +257,11 @@ export async function changeLeadStageAction(input: {
     };
   }
 
-  if (existing.stage === "do" && profile.role !== "spv") {
+  if (existing.stage === "do" && !isManagerRole(profile.role)) {
     return {
       ok: false,
-      message: "Prospek yang sudah berstatus DO hanya dapat dikoreksi oleh SPV.",
+      message:
+        "Prospek yang sudah berstatus DO hanya dapat dikoreksi oleh Admin atau SPV.",
     };
   }
 
@@ -320,7 +323,7 @@ export async function assignLeadAction(input: {
   toOwnerId: string;
   reason?: string;
 }): Promise<LeadActionResult> {
-  await requireProfile(["spv"]);
+  const actor = await requireProfile(MANAGER_ROLES);
 
   const parsed = assignLeadSchema.safeParse(input);
   if (!parsed.success) {
@@ -334,7 +337,9 @@ export async function assignLeadAction(input: {
   const { data, error } = await supabase.rpc("transfer_leads_bulk", {
     p_lead_ids: [parsed.data.leadId],
     p_to_owner_id: parsed.data.toOwnerId,
-    p_reason: parsed.data.reason?.trim() || "Dibagikan / dipindahkan oleh SPV",
+    p_reason:
+      parsed.data.reason?.trim() ||
+      `Dibagikan / dipindahkan oleh ${ROLE_LABELS[actor.role]}`,
   });
 
   if (error) {
@@ -379,10 +384,10 @@ export async function toggleArchiveLeadAction(
     };
   }
 
-  if (existing.stage === "do" && profile.role !== "spv") {
+  if (existing.stage === "do" && !isManagerRole(profile.role)) {
     return {
       ok: false,
-      message: "Prospek yang sudah DO hanya dapat dikoreksi oleh SPV.",
+      message: "Prospek yang sudah DO hanya dapat dikoreksi oleh Admin atau SPV.",
     };
   }
 
@@ -458,7 +463,7 @@ export async function transferLeadsBulkAction(input: {
   toOwnerId: string;
   reason?: string;
 }): Promise<LeadActionResult> {
-  await requireProfile(["spv"]);
+  const actor = await requireProfile(MANAGER_ROLES);
 
   if (!input.leadIds.length) {
     return { ok: false, message: "Pilih minimal satu prospek untuk dipindahkan." };
@@ -472,7 +477,9 @@ export async function transferLeadsBulkAction(input: {
   const { data, error } = await supabase.rpc("transfer_leads_bulk", {
     p_lead_ids: input.leadIds,
     p_to_owner_id: input.toOwnerId,
-    p_reason: input.reason?.trim() || "Pemindahan massal oleh SPV",
+    p_reason:
+      input.reason?.trim() ||
+      `Pemindahan massal oleh ${ROLE_LABELS[actor.role]}`,
   });
 
   if (error) {
