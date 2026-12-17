@@ -109,42 +109,42 @@ export const LEAD_STAGE_META: Record<
 > = {
   new_lead: {
     label: "New Lead",
-    badgeClass: "bg-sky-50 text-sky-700 border-sky-200",
+    badgeClass: "bg-sky-100 text-sky-900 border-sky-300",
     order: 1,
   },
   contacted: {
     label: "Contacted",
-    badgeClass: "bg-cyan-50 text-cyan-700 border-cyan-200",
+    badgeClass: "bg-cyan-100 text-cyan-900 border-cyan-300",
     order: 2,
   },
   prospect: {
     label: "Prospect",
-    badgeClass: "bg-teal-50 text-teal-700 border-teal-200",
+    badgeClass: "bg-teal-100 text-teal-900 border-teal-300",
     order: 3,
   },
   test_drive: {
     label: "Test Drive",
-    badgeClass: "bg-indigo-50 text-indigo-700 border-indigo-200",
+    badgeClass: "bg-indigo-100 text-indigo-900 border-indigo-300",
     order: 4,
   },
   hot_prospect: {
     label: "Hot Prospect",
-    badgeClass: "bg-amber-50 text-amber-800 border-amber-200",
+    badgeClass: "bg-amber-100 text-amber-900 border-amber-300",
     order: 5,
   },
   spk: {
     label: "SPK",
-    badgeClass: "bg-emerald-50 text-emerald-700 border-emerald-200",
+    badgeClass: "bg-emerald-100 text-emerald-900 border-emerald-400",
     order: 6,
   },
   do: {
     label: "DO",
-    badgeClass: "bg-green-100 text-green-800 border-green-300",
+    badgeClass: "bg-green-100 text-green-900 border-green-400",
     order: 7,
   },
   lost: {
     label: "Lost",
-    badgeClass: "bg-slate-100 text-slate-600 border-slate-300",
+    badgeClass: "bg-rose-100 text-rose-900 border-rose-300",
     order: 8,
   },
 };

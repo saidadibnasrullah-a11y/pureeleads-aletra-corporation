@@ -43,7 +43,7 @@ export function PageHero({
           {backHref && backLabel && (
             <Link
               href={backHref}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-200 transition hover:text-white"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-white/90 transition hover:text-white"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               {backLabel}
@@ -52,7 +52,7 @@ export function PageHero({
 
           <div className="flex items-start gap-3.5 sm:items-center">
             {icon && (
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-400/25 via-teal-400/20 to-cyan-400/25 text-emerald-100 shadow-inner ring-1 ring-white/25 backdrop-blur-md">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/20 text-white shadow-sm ring-1 ring-white/30 backdrop-blur-md">
                 {icon}
               </div>
             )}
@@ -62,13 +62,13 @@ export function PageHero({
                   {title}
                 </h1>
                 {badge && (
-                  <span className="inline-flex items-center rounded-full border border-emerald-300/30 bg-emerald-400/15 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-emerald-100 backdrop-blur-sm">
+                  <span className="inline-flex items-center rounded-full border border-white/35 bg-white/20 px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-white backdrop-blur-sm">
                     {badge}
                   </span>
                 )}
               </div>
               {description && (
-                <p className="mt-0.5 text-xs leading-relaxed text-teal-100/80 sm:text-sm">
+                <p className="mt-0.5 text-xs font-medium leading-relaxed text-white/90 sm:text-sm">
                   {description}
                 </p>
               )}

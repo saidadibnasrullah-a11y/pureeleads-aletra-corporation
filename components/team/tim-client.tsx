@@ -48,15 +48,15 @@ export interface TeamMemberRow {
 
 function getRoleBadgeClass(role: UserRole, jobTitle?: string | null): string {
   if (role === "admin") {
-    return "border-indigo-200 bg-indigo-50 text-indigo-800";
+    return "border-indigo-300 bg-indigo-100 text-indigo-900";
   }
   if (role === "spv") {
-    return "border-teal-200 bg-teal-50 text-teal-800";
+    return "border-teal-300 bg-teal-100 text-teal-900";
   }
   if (jobTitle === "Sales Counter") {
-    return "border-amber-200 bg-amber-50 text-amber-800";
+    return "border-amber-300 bg-amber-100 text-amber-900";
   }
-  return "";
+  return "border-sky-300 bg-sky-100 text-sky-900";
 }
 
 function getInitials(name: string): string {

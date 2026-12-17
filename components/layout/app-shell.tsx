@@ -105,15 +105,15 @@ export function AppShell({
           <div className="flex items-center gap-3">
             <Link
               href="/profil"
-              className="flex min-h-[40px] items-center gap-2.5 rounded-full border border-white/15 bg-white/10 py-1 pl-1.5 pr-3 text-xs font-medium text-white backdrop-blur-sm transition hover:bg-white/15"
+              className="flex min-h-[40px] items-center gap-2.5 rounded-full border border-white/25 bg-white/15 py-1 pl-1.5 pr-3 text-xs font-medium text-white backdrop-blur-sm transition hover:bg-white/25"
             >
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-400/20 text-[11px] font-bold tracking-wide text-emerald-100 ring-1 ring-white/20">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/25 text-[11px] font-bold tracking-wide text-white ring-1 ring-white/35">
                 {getInitials(profile.full_name)}
               </span>
               <span className="hidden max-w-[160px] truncate font-semibold sm:inline">
                 {profile.full_name}
               </span>
-              <span className="rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-teal-50">
+              <span className="rounded-full bg-white/25 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
                 {roleLabel}
               </span>
             </Link>
@@ -123,9 +123,9 @@ export function AppShell({
 
       <div className="flex w-full flex-1">
         {/* Menu Samping Desktop (md ke atas) */}
-        <aside className="hidden w-64 shrink-0 border-r border-slate-200/80 bg-white/95 px-3.5 py-6 md:flex md:flex-col md:justify-between">
+        <aside className="hidden w-64 shrink-0 border-r border-slate-200 bg-white px-3.5 py-6 md:flex md:flex-col md:justify-between">
           <div>
-            <p className="mb-2.5 px-3 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">
+            <p className="mb-2.5 px-3 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-500">
               Menu Utama
             </p>
             <nav aria-label="Menu Utama" className="space-y-1">
@@ -137,18 +137,18 @@ export function AppShell({
                     key={item.href}
                     href={item.href}
                     className={cn(
-                      "group flex min-h-[42px] items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all duration-150",
+                      "group flex min-h-[42px] items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-all duration-150",
                       active
-                        ? "bg-aletra-gradient font-semibold text-white shadow-sm shadow-teal-950/15"
-                        : "text-slate-600 hover:bg-slate-100/85 hover:text-slate-950"
+                        ? "bg-aletra-gradient text-white shadow-md shadow-teal-600/20"
+                        : "text-slate-700 hover:bg-teal-50/80 hover:text-teal-900"
                     )}
                   >
                     <Icon
                       className={cn(
                         "h-4 w-4 shrink-0 transition-colors",
                         active
-                          ? "text-emerald-200"
-                          : "text-slate-400 group-hover:text-teal-700"
+                          ? "text-white"
+                          : "text-slate-500 group-hover:text-teal-700"
                       )}
                     />
                     <span>{item.label}</span>
@@ -158,14 +158,14 @@ export function AppShell({
             </nav>
           </div>
 
-          <div className="mt-6 rounded-2xl border border-slate-200/80 bg-slate-50/80 p-3.5">
+          <div className="mt-6 rounded-2xl border border-teal-200/80 bg-teal-50/60 p-3.5">
             <div className="flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-emerald-500 ring-4 ring-emerald-500/15" />
-              <span className="text-xs font-bold tracking-tight text-slate-800">
+              <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 ring-4 ring-emerald-500/20" />
+              <span className="text-xs font-bold tracking-tight text-slate-900">
                 Dealer Aletra Puri
               </span>
             </div>
-            <p className="mt-1 text-[11px] leading-relaxed text-slate-500">
+            <p className="mt-1 text-[11px] font-medium leading-relaxed text-slate-600">
               Sistem pemantauan prospek &amp; kinerja cabang real-time.
             </p>
           </div>

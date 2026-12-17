@@ -3,37 +3,36 @@
 @tailwind utilities;
 
 :root {
-  /* Design tokens ALETRA PureEleads — Executive Light Theme */
-  --brand-deep: #0b292c;
-  --brand-emerald: #0f766e;
-  --brand-teal: #0d5e63;
-  --brand-cyan: #0e7490;
+  /* Design tokens ALETRA PureEleads — Bright, Fresh & High-Contrast Theme */
+  --brand-emerald: #10b981;
+  --brand-teal: #0d9488;
+  --brand-cyan: #06b6d4;
   --brand-accent: #10b981;
 
-  --background: 210 28% 97%;
-  --foreground: 218 32% 14%;
+  --background: 204 38% 97%;
+  --foreground: 222 47% 11%;
 
   --card: 0 0% 100%;
-  --card-foreground: 218 32% 14%;
+  --card-foreground: 222 47% 11%;
 
-  --primary: 176 74% 26%;
+  --primary: 174 84% 32%;
   --primary-foreground: 0 0% 100%;
 
-  --secondary: 172 34% 94%;
-  --secondary-foreground: 178 65% 22%;
+  --secondary: 168 55% 92%;
+  --secondary-foreground: 175 80% 22%;
 
-  --muted: 212 24% 94%;
-  --muted-foreground: 215 16% 44%;
+  --muted: 210 30% 94%;
+  --muted-foreground: 215 25% 32%;
 
-  --accent: 174 42% 92%;
-  --accent-foreground: 178 68% 20%;
+  --accent: 174 58% 90%;
+  --accent-foreground: 175 80% 20%;
 
-  --destructive: 0 74% 52%;
+  --destructive: 0 78% 50%;
   --destructive-foreground: 0 0% 100%;
 
-  --border: 214 22% 89%;
-  --input: 214 22% 85%;
-  --ring: 176 74% 28%;
+  --border: 214 25% 84%;
+  --input: 214 24% 78%;
+  --ring: 174 84% 32%;
 
   --radius: 0.875rem;
 }
@@ -49,11 +48,11 @@
   }
 
   body {
-    @apply bg-background text-foreground antialiased selection:bg-teal-100 selection:text-teal-950;
+    @apply bg-background text-foreground antialiased selection:bg-emerald-100 selection:text-teal-950;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     background-image: radial-gradient(
-      ellipse 80% 40% at 50% -10%,
-      rgba(15, 118, 110, 0.055),
+      ellipse 85% 45% at 50% -10%,
+      rgba(16, 185, 129, 0.08),
       transparent 70%
     );
     background-attachment: fixed;
@@ -63,25 +62,25 @@
 .bg-aletra-gradient {
   background-image: linear-gradient(
     135deg,
-    #0c3b3e 0%,
-    #0f6b69 52%,
-    #0e7490 100%
+    #10b981 0%,
+    #0d9488 52%,
+    #06b6d4 100%
   );
 }
 
 .bg-aletra-header {
   background-image: linear-gradient(
     135deg,
-    #092124 0%,
-    #0d3b3f 55%,
-    #0f5a5c 100%
+    #059669 0%,
+    #0d9488 52%,
+    #0891b2 100%
   );
 }
 
 .surface-elevated {
   box-shadow:
-    0 1px 2px rgba(15, 23, 42, 0.04),
-    0 8px 24px -10px rgba(15, 23, 42, 0.07);
+    0 1px 3px rgba(15, 23, 42, 0.06),
+    0 8px 24px -10px rgba(15, 23, 42, 0.08);
 }
 
 @keyframes aletra-shake {

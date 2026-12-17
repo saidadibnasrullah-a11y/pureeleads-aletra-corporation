@@ -191,18 +191,18 @@ export function ProfileForms({ profile }: { profile: Profile }) {
                 <h1 className="truncate text-lg font-bold tracking-tight text-white sm:text-xl">
                   {profile.full_name}
                 </h1>
-                <span className="inline-flex items-center gap-1 rounded-full border border-emerald-300/30 bg-emerald-400/15 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-emerald-100 backdrop-blur-sm">
-                  <Sparkles className="h-3 w-3 text-emerald-300" />
+                <span className="inline-flex items-center gap-1 rounded-full border border-white/35 bg-white/20 px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-white backdrop-blur-sm">
+                  <Sparkles className="h-3 w-3 text-amber-200" />
                   {roleLabel}
                 </span>
               </div>
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-teal-100/80">
-                <span className="font-medium text-white/90">@{profile.username}</span>
-                <span aria-hidden="true" className="text-white/30">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-white/90">
+                <span className="font-bold text-white">@{profile.username}</span>
+                <span aria-hidden="true" className="text-white/50">
                   •
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-emerald-400 ring-4 ring-emerald-400/20" />
+                  <span className="h-2 w-2 rounded-full bg-emerald-200 ring-4 ring-white/20" />
                   Akun Aktif · Aletra Puri
                 </span>
               </div>
@@ -217,7 +217,7 @@ export function ProfileForms({ profile }: { profile: Profile }) {
                 await logoutAction();
               });
             }}
-            className="inline-flex min-h-[40px] w-full shrink-0 items-center justify-center gap-2 rounded-xl border border-red-300/30 bg-red-500/20 px-4 text-xs font-semibold text-red-50 backdrop-blur-sm transition-all hover:border-red-300/50 hover:bg-red-500/35 hover:text-white disabled:opacity-60 sm:w-auto"
+            className="inline-flex min-h-[40px] w-full shrink-0 items-center justify-center gap-2 rounded-xl border border-red-200/70 bg-red-600/90 px-4 text-xs font-bold text-white shadow-sm transition-all hover:bg-red-700 disabled:opacity-60 sm:w-auto"
           >
             {isLoggingOut ? (
               <>
@@ -260,7 +260,7 @@ export function ProfileForms({ profile }: { profile: Profile }) {
             >
               <div className="space-y-3">
                 <div className="space-y-1">
-                  <Label htmlFor="fullName" className="text-xs font-semibold text-slate-600">
+                  <Label htmlFor="fullName" className="text-xs font-bold text-slate-700">
                     Nama Tampilan
                   </Label>
                   <div className="relative">
@@ -282,7 +282,7 @@ export function ProfileForms({ profile }: { profile: Profile }) {
                 <div className="space-y-1">
                   <Label
                     htmlFor="profileUsername"
-                    className="text-xs font-semibold text-slate-600"
+                    className="text-xs font-bold text-slate-700"
                   >
                     Username
                   </Label>
@@ -302,7 +302,7 @@ export function ProfileForms({ profile }: { profile: Profile }) {
                       {profileForm.formState.errors.username.message}
                     </p>
                   ) : (
-                    <p className="text-[11px] text-slate-400">
+                    <p className="text-[11px] text-slate-500">
                       Huruf kecil, angka, titik, underscore, atau strip tanpa spasi.
                     </p>
                   )}
@@ -361,7 +361,7 @@ export function ProfileForms({ profile }: { profile: Profile }) {
                 <div className="space-y-1">
                   <Label
                     htmlFor="currentPassword"
-                    className="text-xs font-semibold text-slate-600"
+                    className="text-xs font-bold text-slate-700"
                   >
                     Kata Sandi Lama
                   </Label>
@@ -401,7 +401,7 @@ export function ProfileForms({ profile }: { profile: Profile }) {
                   <div className="space-y-1">
                     <Label
                       htmlFor="newPassword"
-                      className="text-xs font-semibold text-slate-600"
+                      className="text-xs font-bold text-slate-700"
                     >
                       Kata Sandi Baru
                     </Label>
@@ -440,7 +440,7 @@ export function ProfileForms({ profile }: { profile: Profile }) {
                   <div className="space-y-1">
                     <Label
                       htmlFor="confirmPassword"
-                      className="text-xs font-semibold text-slate-600"
+                      className="text-xs font-bold text-slate-700"
                     >
                       Konfirmasi Sandi Baru
                     </Label>
