@@ -211,29 +211,6 @@ export function DashboardSummaryDetailClient({
         </div>
       </div>
 
-      {/* Tab Pindah Cepat Antar 5 Kategori Ringkasan */}
-      <div className="flex flex-wrap gap-2">
-        {CATEGORY_LIST.map((item) => {
-          const Icon = item.icon;
-          const active = item.slug === category;
-          return (
-            <Link
-              key={item.slug}
-              href={`/dashboard/ringkasan/${item.slug}?${periodQueryString}`}
-              className={cn(
-                "inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border px-3.5 text-xs font-semibold transition sm:text-sm",
-                active
-                  ? "border-teal-600 bg-aletra-gradient text-white shadow-sm"
-                  : "border-border bg-white text-foreground hover:bg-muted"
-              )}
-            >
-              <Icon className="h-4 w-4" />
-              <span>{item.shortLabel}</span>
-            </Link>
-          );
-        })}
-      </div>
-
       {/* Ringkasan Sebaran per Sales & per Tipe Mobil */}
       {leads.length > 0 && (
         <div className="grid gap-3 md:grid-cols-2">
