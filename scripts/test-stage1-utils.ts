@@ -10,6 +10,12 @@ import {
 import { normalizePhone, toWhatsAppUrl } from "../lib/utils/phone";
 import { formatWibDate, formatWibDateTime, getTodayWibIso } from "../lib/utils/date";
 import {
+  formatOverdueLabel,
+  formatRemainingSlaLabel,
+  isLeadOverdue,
+  SLA_LIMIT_MINUTES,
+} from "../lib/utils/sla";
+import {
   changePasswordSchema,
   loginSchema,
   updateProfileSchema,
@@ -84,5 +90,25 @@ assert.equal(getProfileRoleLabel("sales", "Sales Counter"), "Sales Counter");
 assert.equal(getProfileRoleLabel("spv", null), "SPV");
 assert.equal(getProfileFullRoleLabel("spv", null), "Supervisor (SPV)");
 assert.equal(getProfileFullRoleLabel("sales", "Sales Counter"), "Sales Counter");
+
+// 5. Uji SLA 1 hari (1440 menit)
+assert.equal(SLA_LIMIT_MINUTES, 1440);
+const baseNow = new Date("2026-12-17T12:00:00Z").getTime();
+assert.equal(
+  isLeadOverdue(
+    { stage: "new_lead", first_contacted_at: null, created_at: "2026-12-17T00:00:00Z" },
+    baseNow
+  ),
+  false
+);
+assert.equal(
+  isLeadOverdue(
+    { stage: "new_lead", first_contacted_at: null, created_at: "2026-12-16T10:00:00Z" },
+    baseNow
+  ),
+  true
+);
+assert.equal(formatOverdueLabel("2026-12-16T10:00:00Z", baseNow), "Terlambat 1 hari 2 jam");
+assert.equal(formatRemainingSlaLabel("2026-12-17T00:00:00Z", baseNow), "12 jam");
 
 console.log("Semua uji utilitas & validasi Tahap 1 BERHASIL!");

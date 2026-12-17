@@ -221,7 +221,7 @@ export function SpvDashboardClient({ data }: DashboardProps) {
         </CardContent>
       </Card>
 
-      {/* Panel Peringatan Real-Time "Terlambat" 30 Menit */}
+      {/* Panel Peringatan Real-Time "Terlambat" 1 Hari */}
       <Card
         className={
           data.overdueLeads.length > 0
@@ -239,7 +239,7 @@ export function SpvDashboardClient({ data }: DashboardProps) {
               )}
               <CardTitle className="text-base">
                 {data.overdueLeads.length > 0
-                  ? `Peringatan Respon > 30 Menit (${data.overdueLeads.length} Prospek Terlambat)`
+                  ? `Peringatan Respon > 1 Hari (${data.overdueLeads.length} Prospek Terlambat)`
                   : "Respon Tim Aman — Tidak Ada Prospek Terlambat"}
               </CardTitle>
             </div>
@@ -248,7 +248,7 @@ export function SpvDashboardClient({ data }: DashboardProps) {
             </Badge>
           </div>
           <CardDescription>
-            Prospek berstatus New Lead yang belum dihubungi melewati 30 menit sejak masuk.
+            Prospek berstatus New Lead yang belum dihubungi melewati 1 hari (24 jam) sejak masuk.
           </CardDescription>
         </CardHeader>
         {data.overdueLeads.length > 0 && (

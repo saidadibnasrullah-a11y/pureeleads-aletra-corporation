@@ -8,8 +8,8 @@ Sistem pemantauan prospek (*leads*) dan kinerja Sales untuk dealer mobil listrik
 
 - **Tiga Peran Terpisah:**
   - **Admin (Super Admin):** Akses penuh ke seluruh fitur cabang (dashboard, seluruh prospek, pemindahan prospek, rapor, target, laporan Excel/CSV, pengaturan master data) serta pengelolaan penuh akun **Admin, SPV, dan Sales** (buat akun, ubah nama & peran, reset sandi, aktif/nonaktif).
-  - **SPV (Supervisor / Pimpinan Cabang):** Dashboard cabang & peringatan respon 30 menit, lihat & bagikan seluruh prospek, pindah prospek satuan/massal dengan riwayat, atur target bulanan, rapor perbandingan Sales, unduh laporan Excel/CSV, kelola akun **Sales**, dan pengaturan master data.
-  - **Sales:** Halaman **Hari Ini** (urutan Terlambat merah > 30 menit, follow-up hari ini, follow-up terlewat) + tombol WhatsApp cepat, catat prospek baru dengan penolakan nomor HP ganda, update 8 tahap prospek, serta halaman **Target Saya**.
+  - **SPV (Supervisor / Pimpinan Cabang):** Dashboard cabang & peringatan respon 1 hari, lihat & bagikan seluruh prospek, pindah prospek satuan/massal dengan riwayat, atur target bulanan, rapor perbandingan Sales, unduh laporan Excel/CSV, kelola akun **Sales**, dan pengaturan master data.
+  - **Sales:** Halaman **Hari Ini** (urutan Terlambat merah > 1 hari, follow-up hari ini, follow-up terlewat) + tombol WhatsApp cepat, catat prospek baru dengan penolakan nomor HP ganda, update 8 tahap prospek, serta halaman **Target Saya**.
 - **Keamanan & Aturan Bisnis:**
   - Login **Username + Kata Sandi** (tanpa pendaftaran mandiri).
   - Isolasi data Sales via **Row Level Security (RLS)** di PostgreSQL.
@@ -77,7 +77,7 @@ npm run seed:admin
 - [ ] **Login Admin:** Masuk sebagai Admin di URL Vercel → masuk ke `/dashboard`, lalu ganti sandi awal lewat menu **Profil**.
 - [ ] **Buat SPV & Sales:** Di `/tim`, buat akun SPV dan 2 akun Sales → pastikan SPV hanya bisa mengelola akun Sales (tidak bisa mengubah Admin/SPV lain) dan Sales ditolak saat membuka `/dashboard` atau `/tim`.
 - [ ] **Uji Nomor HP Ganda:** Sales A input `0812-3456-7890`, lalu Sales B mengetik `+62 812 3456 7890` → harus ditolak dan menampilkan nama pemegang + tahapnya.
-- [ ] **Uji Peringatan 30 Menit:** Biarkan 1 prospek uji di tahap `New Lead` selama > 30 menit → pastikan muncul badge merah **Terlambat** di `/hari-ini` Sales dan panel peringatan SPV `/dashboard`, lalu hilang setelah ditekan **Sudah Dihubungi**.
+- [ ] **Uji Peringatan 1 Hari:** Biarkan 1 prospek uji di tahap `New Lead` selama > 1 hari (24 jam) → pastikan muncul badge merah **Terlambat** di `/hari-ini` Sales dan panel peringatan SPV `/dashboard`, lalu hilang setelah ditekan **Sudah Dihubungi**.
 - [ ] **Uji Ekspor Excel & CSV:** Di `/laporan`, unduh `.xlsx` dan `.csv`, buka di Microsoft Excel → pastikan nomor HP `08...` dan nomor SPK tetap utuh sebagai teks dan teks Bahasa Indonesia terbaca rapi.
 - [ ] **Uji di HP (PWA):** Buka aplikasi di browser HP (Chrome/Safari) → periksa navigasi bawah, tombol WhatsApp (`wa.me/628...`), dan gunakan **Add to Home Screen / Tambahkan ke Layar Utama** untuk memasang ikon **PureEleads**.
 

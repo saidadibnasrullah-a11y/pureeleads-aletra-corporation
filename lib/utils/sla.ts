@@ -1,6 +1,7 @@
 import type { LeadStage } from "@/types/database";
 
-export const SLA_LIMIT_MINUTES = 30;
+export const SLA_LIMIT_MINUTES = 24 * 60; // 1 hari (24 jam)
+export const SLA_LIMIT_LABEL = "1 Hari";
 
 export function isLeadOverdue(
   lead: {
@@ -32,6 +33,13 @@ export function formatOverdueLabel(
   nowMs: number = Date.now()
 ): string {
   const totalMinutes = getElapsedMinutes(createdAt, nowMs);
+  if (totalMinutes >= 1440) {
+    const days = Math.floor(totalMinutes / 1440);
+    const hours = Math.floor((totalMinutes % 1440) / 60);
+    return hours > 0
+      ? `Terlambat ${days} hari ${hours} jam`
+      : `Terlambat ${days} hari`;
+  }
   if (totalMinutes < 120) {
     return `Terlambat ${totalMinutes} menit`;
   }
@@ -40,6 +48,20 @@ export function formatOverdueLabel(
   return mins > 0
     ? `Terlambat ${hours} jam ${mins} menit`
     : `Terlambat ${hours} jam`;
+}
+
+export function formatRemainingSlaLabel(
+  createdAt: string,
+  nowMs: number = Date.now()
+): string {
+  const elapsed = getElapsedMinutes(createdAt, nowMs);
+  const remaining = Math.max(0, SLA_LIMIT_MINUTES - elapsed);
+  if (remaining >= 60) {
+    const hours = Math.floor(remaining / 60);
+    const mins = remaining % 60;
+    return mins > 0 ? `${hours} jam ${mins} mnt` : `${hours} jam`;
+  }
+  return `${remaining} mnt`;
 }
 
 export function getCurrentWibMonth(): string {

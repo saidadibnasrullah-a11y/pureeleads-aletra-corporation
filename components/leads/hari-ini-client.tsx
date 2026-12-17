@@ -25,9 +25,8 @@ import { formatWibDate, formatWibDateTime, getTodayWibIso } from "@/lib/utils/da
 import { toWhatsAppUrl } from "@/lib/utils/phone";
 import {
   formatOverdueLabel,
-  getElapsedMinutes,
+  formatRemainingSlaLabel,
   isLeadOverdue,
-  SLA_LIMIT_MINUTES,
 } from "@/lib/utils/sla";
 
 export function HariIniClient({ leads }: { leads: LeadListItem[] }) {
@@ -43,7 +42,7 @@ export function HariIniClient({ leads }: { leads: LeadListItem[] }) {
 
   const todayWib = getTodayWibIso();
 
-  // (a) Terlambat merah (> 30 menit belum dihubungi), urut terlama dahulu
+  // (a) Terlambat merah (> 1 hari belum dihubungi), urut terlama dahulu
   const overdueLeads = leads
     .filter((l) => isLeadOverdue(l, nowMs))
     .sort(
@@ -53,7 +52,7 @@ export function HariIniClient({ leads }: { leads: LeadListItem[] }) {
 
   const overdueIdSet = new Set(overdueLeads.map((l) => l.id));
 
-  // New lead yang masih <= 30 menit (info pengingat cepat agar tidak sampai terlambat)
+  // New lead yang masih <= 1 hari (info pengingat cepat agar tidak sampai terlambat)
   const freshNewLeads = leads.filter(
     (l) =>
       l.stage === "new_lead" &&
@@ -99,9 +98,6 @@ export function HariIniClient({ leads }: { leads: LeadListItem[] }) {
     lead: LeadListItem,
     variant: "overdue" | "today" | "missed" | "fresh"
   ) => {
-    const elapsed = getElapsedMinutes(lead.created_at, nowMs);
-    const remaining = Math.max(0, SLA_LIMIT_MINUTES - elapsed);
-
     return (
       <Card
         key={lead.id}
@@ -138,7 +134,7 @@ export function HariIniClient({ leads }: { leads: LeadListItem[] }) {
               )}
               {variant === "fresh" && (
                 <Badge className="border-sky-300 bg-sky-100 text-sky-900">
-                  Baru · sisa {remaining} mnt
+                  Baru · sisa {formatRemainingSlaLabel(lead.created_at, nowMs)}
                 </Badge>
               )}
               <StageBadge stage={lead.stage} />
@@ -243,12 +239,12 @@ export function HariIniClient({ leads }: { leads: LeadListItem[] }) {
         </div>
       </div>
 
-      {/* Bagian (a): Terlambat Merah (> 30 menit) */}
+      {/* Bagian (a): Terlambat Merah (> 1 hari) */}
       <section className="space-y-3">
         <div className="flex items-center gap-2">
           <AlertCircle className="h-5 w-5 text-red-600" />
           <h2 className="text-lg font-bold text-red-700">
-            1. Terlambat (&gt; 30 Menit Belum Dihubungi)
+            1. Terlambat (&gt; 1 Hari Belum Dihubungi)
           </h2>
         </div>
         {overdueLeads.length === 0 ? (
@@ -307,13 +303,13 @@ export function HariIniClient({ leads }: { leads: LeadListItem[] }) {
         )}
       </section>
 
-      {/* Info New Lead baru (< 30 menit) jika ada */}
+      {/* Info New Lead baru (<= 1 hari) jika ada */}
       {freshNewLeads.length > 0 && (
         <section className="space-y-3 border-t border-border pt-4">
           <div className="flex items-center gap-2">
             <Clock className="h-5 w-5 text-sky-700" />
             <h2 className="text-base font-bold text-foreground">
-              Prospek Baru Menunggu Kontak Pertama (&le; 30 Menit)
+              Prospek Baru Menunggu Kontak Pertama (&le; 1 Hari)
             </h2>
           </div>
           <div className="space-y-3">
