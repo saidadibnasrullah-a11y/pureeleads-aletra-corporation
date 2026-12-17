@@ -104,13 +104,18 @@ export function SpvDashboardClient({ data }: DashboardProps) {
     router.push(`/dashboard?${params.toString()}`);
   };
 
-  const buildProspekHref = (stage?: string) => {
+  const buildSummaryHref = (
+    kategori: "total-prospek" | "test-drive" | "spk" | "do" | "lost"
+  ) => {
     const params = new URLSearchParams();
-    if (stage) params.set("stage", stage);
-    if (data.filter.dateFrom) params.set("dateFrom", data.filter.dateFrom);
-    if (data.filter.dateTo) params.set("dateTo", data.filter.dateTo);
-    const qs = params.toString();
-    return qs ? `/prospek?${qs}` : "/prospek";
+    params.set("mode", data.filter.mode);
+    if (data.filter.mode === "month") {
+      params.set("month", data.filter.month);
+    } else {
+      params.set("dateFrom", data.filter.dateFrom);
+      params.set("dateTo", data.filter.dateTo);
+    }
+    return `/dashboard/ringkasan/${kategori}?${params.toString()}`;
   };
 
   return (
@@ -278,10 +283,10 @@ export function SpvDashboardClient({ data }: DashboardProps) {
         )}
       </Card>
 
-      {/* 5 Kartu Ringkasan (Dapat Diklik ke Daftar Prospek Terfilter) */}
+      {/* 5 Kartu Ringkasan (Dapat Diklik ke Halaman Detail Khusus) */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         <Link
-          href={buildProspekHref()}
+          href={buildSummaryHref("total-prospek")}
           className="group block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
         >
           <Card className="h-full cursor-pointer transition-all hover:-translate-y-0.5 hover:border-teal-400 hover:shadow-md active:translate-y-0">
@@ -301,7 +306,7 @@ export function SpvDashboardClient({ data }: DashboardProps) {
         </Link>
 
         <Link
-          href={buildProspekHref("test_drive")}
+          href={buildSummaryHref("test-drive")}
           className="group block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
         >
           <Card className="h-full cursor-pointer transition-all hover:-translate-y-0.5 hover:border-indigo-400 hover:shadow-md active:translate-y-0">
@@ -321,7 +326,7 @@ export function SpvDashboardClient({ data }: DashboardProps) {
         </Link>
 
         <Link
-          href={buildProspekHref("spk")}
+          href={buildSummaryHref("spk")}
           className="group block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
         >
           <Card className="h-full cursor-pointer transition-all hover:-translate-y-0.5 hover:border-emerald-400 hover:shadow-md active:translate-y-0">
@@ -341,7 +346,7 @@ export function SpvDashboardClient({ data }: DashboardProps) {
         </Link>
 
         <Link
-          href={buildProspekHref("do")}
+          href={buildSummaryHref("do")}
           className="group block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-600"
         >
           <Card className="h-full cursor-pointer transition-all hover:-translate-y-0.5 hover:border-green-500 hover:shadow-md active:translate-y-0">
@@ -361,7 +366,7 @@ export function SpvDashboardClient({ data }: DashboardProps) {
         </Link>
 
         <Link
-          href={buildProspekHref("lost")}
+          href={buildSummaryHref("lost")}
           className="group col-span-2 block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-500 sm:col-span-1"
         >
           <Card className="h-full cursor-pointer transition-all hover:-translate-y-0.5 hover:border-slate-400 hover:shadow-md active:translate-y-0">

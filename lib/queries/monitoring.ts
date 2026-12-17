@@ -11,6 +11,47 @@ export interface DashboardFilterInput {
   dateTo?: string;
 }
 
+export type DashboardSummaryCategory =
+  | "total-prospek"
+  | "test-drive"
+  | "spk"
+  | "do"
+  | "lost";
+
+export const DASHBOARD_SUMMARY_CATEGORY_STAGE: Record<
+  DashboardSummaryCategory,
+  LeadStage | null
+> = {
+  "total-prospek": null,
+  "test-drive": "test_drive",
+  spk: "spk",
+  do: "do",
+  lost: "lost",
+};
+
+export interface DashboardSummaryLeadItem {
+  id: string;
+  customer_name: string;
+  phone_normalized: string;
+  stage: LeadStage;
+  created_at: string;
+  first_contacted_at: string | null;
+  next_followup_date: string | null;
+  test_drive_date: string | null;
+  spk_number: string | null;
+  spk_date: string | null;
+  do_date: string | null;
+  lost_note: string | null;
+  notes: string | null;
+  source_name: string;
+  car_model_name: string;
+  owner_id: string;
+  owner_name: string;
+  owner_role: "admin" | "spv" | "sales";
+  owner_job_title: string | null;
+  lost_reason_name: string | null;
+}
+
 export interface OverdueLeadItem {
   id: string;
   customer_name: string;
@@ -57,8 +98,7 @@ function formatShortWibDay(ymd: string): string {
   }).format(new Date(`${ymd}T00:00:00+07:00`));
 }
 
-export async function getSpvDashboardData(input: DashboardFilterInput) {
-  const supabase = await createClient();
+function resolveDashboardPeriod(input: DashboardFilterInput) {
   const mode: "month" | "range" = input.mode === "range" ? "range" : "month";
   const currentMonth = getCurrentWibMonth();
   const selectedMonth =
@@ -84,8 +124,158 @@ export async function getSpvDashboardData(input: DashboardFilterInput) {
     periodLabel = `${formatShortWibDay(startDate)} – ${formatShortWibDay(endDate)}`;
   }
 
-  const startIso = `${startDate}T00:00:00+07:00`;
-  const endIso = `${endDate}T23:59:59.999+07:00`;
+  return {
+    mode,
+    month: selectedMonth,
+    dateFrom: startDate,
+    dateTo: endDate,
+    periodLabel,
+    startIso: `${startDate}T00:00:00+07:00`,
+    endIso: `${endDate}T23:59:59.999+07:00`,
+  };
+}
+
+export async function getDashboardSummaryCategoryData(
+  category: DashboardSummaryCategory,
+  input: DashboardFilterInput
+) {
+  const supabase = await createClient();
+  const period = resolveDashboardPeriod(input);
+  const stageFilter = DASHBOARD_SUMMARY_CATEGORY_STAGE[category];
+
+  let query = supabase
+    .from("leads")
+    .select(
+      `
+      id,
+      customer_name,
+      phone_normalized,
+      stage,
+      created_at,
+      first_contacted_at,
+      next_followup_date,
+      test_drive_date,
+      spk_number,
+      spk_date,
+      do_date,
+      lost_note,
+      notes,
+      owner_id,
+      source:lead_sources!leads_source_id_fkey(name),
+      car_model:car_models!leads_car_model_id_fkey(name),
+      owner:profiles!leads_owner_id_fkey(id, full_name, role, job_title),
+      lost_reason:lost_reasons!leads_lost_reason_id_fkey(name)
+    `
+    )
+    .eq("is_archived", false)
+    .gte("created_at", period.startIso)
+    .lte("created_at", period.endIso)
+    .order("created_at", { ascending: false });
+
+  if (stageFilter) {
+    query = query.eq("stage", stageFilter);
+  }
+
+  const { data, error } = await query;
+  if (error) {
+    throw new Error(`Gagal memuat ringkasan prospek: ${error.message}`);
+  }
+
+  const rawLeads = (data ?? []) as unknown as Array<{
+    id: string;
+    customer_name: string;
+    phone_normalized: string;
+    stage: LeadStage;
+    created_at: string;
+    first_contacted_at: string | null;
+    next_followup_date: string | null;
+    test_drive_date: string | null;
+    spk_number: string | null;
+    spk_date: string | null;
+    do_date: string | null;
+    lost_note: string | null;
+    notes: string | null;
+    owner_id: string;
+    source: { name: string } | null;
+    car_model: { name: string } | null;
+    owner: {
+      id: string;
+      full_name: string;
+      role: "admin" | "spv" | "sales";
+      job_title: string | null;
+    } | null;
+    lost_reason: { name: string } | null;
+  }>;
+
+  const salesCountMap = new Map<string, { id: string; name: string; count: number }>();
+  const modelCountMap = new Map<string, number>();
+
+  const leads: DashboardSummaryLeadItem[] = rawLeads.map((item) => {
+    const ownerName = item.owner?.full_name ?? "-";
+    const carModelName = item.car_model?.name ?? "-";
+
+    const prevSales = salesCountMap.get(item.owner_id);
+    if (prevSales) {
+      prevSales.count += 1;
+    } else {
+      salesCountMap.set(item.owner_id, {
+        id: item.owner_id,
+        name: ownerName,
+        count: 1,
+      });
+    }
+
+    modelCountMap.set(carModelName, (modelCountMap.get(carModelName) ?? 0) + 1);
+
+    return {
+      id: item.id,
+      customer_name: item.customer_name,
+      phone_normalized: item.phone_normalized,
+      stage: item.stage,
+      created_at: item.created_at,
+      first_contacted_at: item.first_contacted_at,
+      next_followup_date: item.next_followup_date,
+      test_drive_date: item.test_drive_date,
+      spk_number: item.spk_number,
+      spk_date: item.spk_date,
+      do_date: item.do_date,
+      lost_note: item.lost_note,
+      notes: item.notes,
+      source_name: item.source?.name ?? "-",
+      car_model_name: carModelName,
+      owner_id: item.owner_id,
+      owner_name: ownerName,
+      owner_role: item.owner?.role ?? "sales",
+      owner_job_title: item.owner?.job_title ?? null,
+      lost_reason_name: item.lost_reason?.name ?? null,
+    };
+  });
+
+  const salesBreakdown = Array.from(salesCountMap.values()).sort(
+    (a, b) => b.count - a.count
+  );
+  const modelBreakdown = Array.from(modelCountMap.entries())
+    .map(([name, count]) => ({ name, count }))
+    .sort((a, b) => b.count - a.count);
+
+  return {
+    filter: {
+      mode: period.mode,
+      month: period.month,
+      dateFrom: period.dateFrom,
+      dateTo: period.dateTo,
+      periodLabel: period.periodLabel,
+    },
+    leads,
+    salesBreakdown,
+    modelBreakdown,
+  };
+}
+
+export async function getSpvDashboardData(input: DashboardFilterInput) {
+  const supabase = await createClient();
+  const period = resolveDashboardPeriod(input);
+  const { mode, month: selectedMonth, dateFrom: startDate, dateTo: endDate, periodLabel, startIso, endIso } = period;
   const targetMonthKey = `${startDate.slice(0, 7)}-01`;
   const targetMonthRange = getWibMonthRange(startDate.slice(0, 7));
 
