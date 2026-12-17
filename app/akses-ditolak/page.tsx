@@ -13,7 +13,7 @@ export default async function AccessDeniedPage() {
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
-      <header className="bg-aletra-gradient text-white shadow-sm">
+      <header className="border-b border-white/10 bg-aletra-header text-white shadow-md shadow-slate-950/10">
         <div className="flex h-16 w-full items-center px-4 sm:px-6">
           <BrandLogo />
         </div>

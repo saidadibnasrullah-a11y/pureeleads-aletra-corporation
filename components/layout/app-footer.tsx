@@ -1,9 +1,9 @@
 export function AppFooter({ className = "" }: { className?: string }) {
   return (
     <footer
-      className={`border-t border-border bg-white/70 px-4 py-4 text-center text-xs text-muted-foreground ${className}`}
+      className={`border-t border-slate-200/70 bg-white/60 px-6 py-4 text-center text-[11px] font-medium tracking-wide text-slate-400 ${className}`}
     >
-      © 2026 Said Adib — Aletra Puri
+      © 2026 Aletra Puri — PureEleads Corporate CRM
     </footer>
   );
 }

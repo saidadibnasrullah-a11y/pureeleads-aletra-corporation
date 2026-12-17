@@ -29,7 +29,7 @@ export function ModalDialog({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/45 p-0 backdrop-blur-[2px] animate-in fade-in-0 duration-200 sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/50 p-0 backdrop-blur-sm animate-in fade-in-0 duration-200 sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
@@ -39,7 +39,7 @@ export function ModalDialog({
         aria-hidden="true"
         onClick={onClose}
       />
-      <div className="animate-pop-in relative z-10 w-full max-w-lg rounded-t-2xl border border-border bg-white p-5 shadow-xl sm:rounded-2xl sm:p-6">
+      <div className="animate-pop-in relative z-10 w-full max-w-lg rounded-t-3xl border border-slate-200/80 bg-white p-5 shadow-2xl shadow-slate-950/15 sm:rounded-2xl sm:p-6">
         <div className="mb-4 flex items-start justify-between gap-3">
           <div>
             <h2 id="modal-title" className="text-lg font-semibold text-foreground">

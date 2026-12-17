@@ -29,18 +29,18 @@ export default async function LoginPage({
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
-      {/* Header gradasi hijau-teal */}
-      <header className="bg-aletra-gradient text-white shadow-sm">
+      {/* Header eksekutif deep slate-teal */}
+      <header className="border-b border-white/10 bg-aletra-header text-white shadow-md shadow-slate-950/10">
         <div className="flex h-16 w-full items-center justify-between gap-2 px-4 sm:px-6">
           <BrandLogo />
-          <span className="hidden shrink-0 text-xs font-medium text-white/90 sm:inline">
+          <span className="hidden shrink-0 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-medium tracking-wide text-teal-50 sm:inline">
             Dealer Aletra Puri
           </span>
         </div>
       </header>
 
-      <main className="flex flex-1 items-center justify-center px-4 py-10">
-        <div className="w-full max-w-md space-y-4">
+      <main className="flex flex-1 items-center justify-center px-4 py-12">
+        <div className="w-full max-w-md space-y-5">
           {!supabaseReady && (
             <div className="flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
               <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
@@ -55,17 +55,22 @@ export default async function LoginPage({
             </div>
           )}
 
-          <Card className="border-border/80 shadow-md">
-            <CardHeader className="space-y-2 pb-4 text-center">
-              <div className="mx-auto inline-flex rounded-xl bg-aletra-gradient px-4 py-2 shadow-sm">
+          <Card className="overflow-hidden border-slate-200/80 shadow-xl shadow-slate-900/[0.06]">
+            <div className="h-1.5 w-full bg-aletra-gradient" />
+            <CardHeader className="space-y-3 pb-4 pt-7 text-center">
+              <div className="mx-auto inline-flex rounded-2xl bg-aletra-header px-5 py-2.5 shadow-md shadow-teal-950/15">
                 <BrandLogo compact />
               </div>
-              <CardTitle className="pt-2 text-xl">Masuk ke PureEleads</CardTitle>
-              <CardDescription>
-                Gunakan username dan kata sandi akun tim Aletra Anda.
-              </CardDescription>
+              <div className="space-y-1 pt-1">
+                <CardTitle className="text-xl font-bold tracking-tight">
+                  Masuk ke PureEleads
+                </CardTitle>
+                <CardDescription className="text-xs sm:text-sm">
+                  Portal manajemen prospek &amp; kinerja tim Aletra Puri.
+                </CardDescription>
+              </div>
             </CardHeader>
-            <CardContent>
+            <CardContent className="pb-7">
               <LoginForm initialNotice={initialNotice} />
             </CardContent>
           </Card>
