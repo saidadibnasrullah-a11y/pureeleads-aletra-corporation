@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Design tokens ALETRA PureEleads (tema terang saja) */
+  --brand-emerald: #10b981;
+  --brand-teal: #0d9488;
+  --brand-cyan: #06b6d4;
+
+  --background: 210 40% 98%;
+  --foreground: 215 28% 17%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 215 28% 17%;
+
+  --primary: 175 84% 32%;
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 168 45% 94%;
+  --secondary-foreground: 175 72% 24%;
+
+  --muted: 210 30% 95%;
+  --muted-foreground: 215 16% 42%;
+
+  --accent: 174 58% 92%;
+  --accent-foreground: 175 75% 22%;
+
+  --destructive: 0 84% 55%;
+  --destructive-foreground: 0 0% 100%;
+
+  --border: 214 24% 89%;
+  --input: 214 24% 86%;
+  --ring: 175 84% 32%;
+
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: light;
+    overflow-x: clip;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-emerald-100 selection:text-teal-900;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+.bg-aletra-gradient {
+  background-image: linear-gradient(
+    135deg,
+    var(--brand-emerald) 0%,
+    var(--brand-teal) 52%,
+    var(--brand-cyan) 100%
+  );
+}
+
+@keyframes aletra-shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20%, 60% {
+    transform: translateX(-6px);
+  }
+  40%, 80% {
+    transform: translateX(6px);
+  }
+}
+
+@keyframes aletra-pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.94) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-shake {
+  animation: aletra-shake 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+.animate-pop-in {
+  animation: aletra-pop-in 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}

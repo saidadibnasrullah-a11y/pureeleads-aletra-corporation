@@ -1,0 +1,47 @@
+import Link from "next/link";
+import { ShieldAlert } from "lucide-react";
+import { BrandLogo } from "@/components/layout/brand-logo";
+import { AppFooter } from "@/components/layout/app-footer";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { getCurrentProfile } from "@/lib/auth/session";
+
+export default async function AccessDeniedPage() {
+  const profile = await getCurrentProfile();
+  const homeHref = !profile
+    ? "/login"
+    : profile.role === "spv"
+      ? "/dashboard"
+      : "/hari-ini";
+
+  return (
+    <div className="flex min-h-screen flex-col bg-background">
+      <header className="bg-aletra-gradient text-white shadow-sm">
+        <div className="flex h-16 w-full items-center px-4 sm:px-6">
+          <BrandLogo />
+        </div>
+      </header>
+
+      <main className="flex flex-1 items-center justify-center px-4 py-10">
+        <Card className="w-full max-w-md text-center shadow-md">
+          <CardHeader>
+            <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-red-50 text-red-600">
+              <ShieldAlert className="h-6 w-6" />
+            </div>
+            <CardTitle>Akses Ditolak</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <p className="text-sm text-muted-foreground">
+              Maaf, halaman ini hanya dapat diakses oleh Supervisor (SPV).
+            </p>
+            <Link href={homeHref} className="block">
+              <Button className="w-full">Kembali ke Beranda</Button>
+            </Link>
+          </CardContent>
+        </Card>
+      </main>
+
+      <AppFooter />
+    </div>
+  );
+}
