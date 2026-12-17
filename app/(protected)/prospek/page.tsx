@@ -17,7 +17,7 @@ export default async function ProspekPage({
 
   const [leads, options] = await Promise.all([
     getLeadsList(filters),
-    getActiveMasterOptions(),
+    getActiveMasterOptions(profile.role),
   ]);
 
   const isManager = isManagerRole(profile.role);

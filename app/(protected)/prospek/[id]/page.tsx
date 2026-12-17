@@ -16,7 +16,7 @@ export default async function ProspekDetailPage({
 
   const [detail, options] = await Promise.all([
     getLeadDetail(id),
-    getActiveMasterOptions(),
+    getActiveMasterOptions(profile.role),
   ]);
 
   if (!detail) {

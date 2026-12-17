@@ -308,6 +308,13 @@ export async function toggleTeamActiveAction(input: {
 }): Promise<{ ok: boolean; message: string }> {
   const actor = await requireProfile(MANAGER_ROLES);
 
+  if (actor.role !== "admin") {
+    return {
+      ok: false,
+      message: "Hanya Admin yang dapat mengaktifkan atau menonaktifkan akun.",
+    };
+  }
+
   if (input.userId === actor.id && !input.nextActive) {
     return {
       ok: false,

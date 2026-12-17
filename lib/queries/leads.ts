@@ -7,6 +7,7 @@ import type {
   LeadStage,
   LostReason,
   Profile,
+  UserRole,
 } from "@/types/database";
 
 export interface LeadListItem extends Lead {
@@ -48,8 +49,18 @@ export interface LeadFilters {
   archived?: string;
 }
 
-export async function getActiveMasterOptions() {
+export async function getActiveMasterOptions(viewerRole?: UserRole) {
   const supabase = await createClient();
+
+  let teamQuery = supabase
+    .from("profiles")
+    .select("id, full_name, username, role, job_title, is_active")
+    .eq("is_active", true)
+    .order("full_name", { ascending: true });
+
+  if (viewerRole && viewerRole !== "admin") {
+    teamQuery = teamQuery.neq("role", "admin");
+  }
 
   const [carsRes, sourcesRes, reasonsRes, teamRes] = await Promise.all([
     supabase
@@ -70,11 +81,7 @@ export async function getActiveMasterOptions() {
       .eq("is_active", true)
       .order("sort_order", { ascending: true })
       .order("name", { ascending: true }),
-    supabase
-      .from("profiles")
-      .select("id, full_name, username, role, job_title, is_active")
-      .eq("is_active", true)
-      .order("full_name", { ascending: true }),
+    teamQuery,
   ]);
 
   return {

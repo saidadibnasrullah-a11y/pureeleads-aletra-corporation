@@ -338,12 +338,15 @@ BEGIN
         IF NEW.role IS DISTINCT FROM OLD.role THEN
           RAISE EXCEPTION 'Hanya Admin yang dapat mengubah peran akun.';
         END IF;
+        IF NEW.is_active IS DISTINCT FROM OLD.is_active THEN
+          RAISE EXCEPTION 'Hanya Admin yang dapat mengaktifkan atau menonaktifkan akun.';
+        END IF;
       END IF;
     ELSE
       IF NEW.role IS DISTINCT FROM OLD.role
         OR NEW.is_active IS DISTINCT FROM OLD.is_active
         OR NEW.job_title IS DISTINCT FROM OLD.job_title THEN
-        RAISE EXCEPTION 'Hanya Admin atau SPV yang dapat mengubah peran, jabatan, atau status aktif akun.';
+        RAISE EXCEPTION 'Hanya Admin yang dapat mengubah peran, jabatan, atau status aktif akun.';
       END IF;
     END IF;
   END IF;

@@ -5,7 +5,7 @@ import { getActiveMasterOptions } from "@/lib/queries/leads";
 
 export default async function ProspekBaruPage() {
   const profile = await requireProfile();
-  const options = await getActiveMasterOptions();
+  const options = await getActiveMasterOptions(profile.role);
 
   return (
     <div className="space-y-5">

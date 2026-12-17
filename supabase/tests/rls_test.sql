@@ -153,11 +153,22 @@ BEGIN
     RAISE EXCEPTION 'GAGAL UJI 6c: SPV berhasil menaikkan Sales menjadi admin!';
   END IF;
 
-  -- UJI 6d: SPV BISA mengubah nama akun Sales
+  -- UJI 6d: SPV TIDAK bisa menonaktifkan akun Sales
+  v_blocked := false;
+  BEGIN
+    UPDATE public.profiles SET is_active = false WHERE id = v_sales_a_id;
+  EXCEPTION WHEN others THEN
+    v_blocked := true;
+  END;
+  IF NOT v_blocked THEN
+    RAISE EXCEPTION 'GAGAL UJI 6d: SPV berhasil menonaktifkan akun Sales!';
+  END IF;
+
+  -- UJI 6e: SPV BISA mengubah nama akun Sales
   UPDATE public.profiles SET full_name = 'Uji Sales A Diubah SPV' WHERE id = v_sales_a_id;
   GET DIAGNOSTICS v_count = ROW_COUNT;
   IF v_count <> 1 THEN
-    RAISE EXCEPTION 'GAGAL UJI 6d: SPV gagal memperbarui nama akun Sales!';
+    RAISE EXCEPTION 'GAGAL UJI 6e: SPV gagal memperbarui nama akun Sales!';
   END IF;
 
   -- Beralih menjadi Admin (role authenticated)

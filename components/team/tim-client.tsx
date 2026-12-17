@@ -285,7 +285,8 @@ export function TimClient({
                       <KeyRound className="h-3.5 w-3.5" />
                       Reset Sandi
                     </Button>
-                    {m.id !== currentUserId &&
+                    {isAdmin &&
+                      m.id !== currentUserId &&
                       (m.is_active ? (
                         <Button
                           size="sm"
@@ -311,7 +312,7 @@ export function TimClient({
                   <p className="text-xs text-muted-foreground">
                     {m.id === currentUserId
                       ? "Akun Anda (kelola di menu Profil)"
-                      : "Dikelola oleh Admin"}
+                      : "Tidak dapat diubah"}
                   </p>
                 )}
               </CardContent>
@@ -382,7 +383,8 @@ export function TimClient({
                           >
                             Reset Sandi
                           </Button>
-                          {m.id !== currentUserId &&
+                          {isAdmin &&
+                            m.id !== currentUserId &&
                             (m.is_active ? (
                               <Button
                                 size="sm"
@@ -404,9 +406,7 @@ export function TimClient({
                         </div>
                       ) : (
                         <span className="text-xs text-muted-foreground">
-                          {m.id === currentUserId
-                            ? "Akun Anda"
-                            : "Dikelola Admin"}
+                          {m.id === currentUserId ? "Akun Anda" : "—"}
                         </span>
                       )}
                     </td>
