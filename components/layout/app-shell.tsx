@@ -145,7 +145,7 @@ export function AppShell({
   return (
     <div className="flex min-h-screen flex-col bg-background">
       {/* Header cerah & tegas */}
-      <header className="sticky top-0 z-40 border-b border-white/15 bg-aletra-header text-white shadow-md shadow-teal-900/15">
+      <header className="sticky top-0 z-40 border-b border-white/15 bg-aletra-header text-white shadow-md shadow-teal-900/15 dark:border-white/[0.07] dark:shadow-black/40">
         <div className="flex h-14 w-full items-center justify-between gap-2 px-3 sm:h-16 sm:px-5">
           <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
             {/* Tombol buka Sidebar di HP (< md) */}
@@ -210,7 +210,7 @@ export function AppShell({
         <aside
           aria-label="Sidebar Menu Utama"
           className={cn(
-            "relative hidden shrink-0 border-r border-slate-200 bg-white/95 backdrop-blur-md transition-[width] duration-300 ease-out dark:border-slate-800 dark:bg-slate-900/95 md:sticky md:top-16 md:flex md:h-[calc(100vh-4rem)] md:flex-col",
+            "relative hidden shrink-0 border-r border-slate-200/60 bg-white/95 backdrop-blur-md transition-[width] duration-300 ease-out dark:border-white/[0.06] dark:bg-[#0b1120]/95 md:sticky md:top-16 md:flex md:h-[calc(100vh-4rem)] md:flex-col",
             sidebarCollapsed ? "w-[78px] px-2.5 py-4" : "w-64 px-3.5 py-4"
           )}
         >
@@ -220,7 +220,7 @@ export function AppShell({
             onClick={toggleDesktopSidebar}
             aria-label={sidebarCollapsed ? "Perlebar sidebar" : "Lipat sidebar"}
             title={sidebarCollapsed ? "Perlebar Sidebar" : "Lipat Sidebar"}
-            className="ease-spring absolute -right-3.5 top-5 z-20 flex h-7 w-7 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-md transition-all duration-300 hover:scale-110 hover:border-teal-400 hover:text-teal-700 active:scale-95 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-teal-400 dark:hover:text-teal-300"
+            className="ease-spring absolute -right-3.5 top-5 z-20 flex h-7 w-7 items-center justify-center rounded-full border border-slate-200/80 bg-white text-slate-600 shadow-md transition-all duration-300 hover:scale-110 hover:border-teal-400 hover:text-teal-700 active:scale-95 dark:border-white/[0.1] dark:bg-[#131c31] dark:text-slate-300 dark:hover:border-teal-400/60 dark:hover:text-teal-300"
           >
             <ChevronLeft
               className={cn(
@@ -358,7 +358,7 @@ export function AppShell({
         <aside
           aria-label="Sidebar Menu Mobile"
           className={cn(
-            "relative flex h-full w-[280px] max-w-[82vw] flex-col justify-between border-r border-slate-200 bg-white shadow-2xl transition-transform duration-300 ease-out dark:border-slate-800 dark:bg-slate-900",
+            "relative flex h-full w-[280px] max-w-[82vw] flex-col justify-between border-r border-slate-200/60 bg-white shadow-2xl transition-transform duration-300 ease-out dark:border-white/[0.07] dark:bg-[#0b1120]",
             mobileSidebarOpen ? "translate-x-0" : "-translate-x-full"
           )}
         >
@@ -377,11 +377,11 @@ export function AppShell({
             </div>
 
             {/* Ringkasan profil di dalam drawer */}
-            <div className="border-b border-slate-200/80 px-4 py-3.5 dark:border-slate-800">
+            <div className="px-4 py-3.5">
               <Link
                 href="/profil"
                 onClick={() => setMobileSidebarOpen(false)}
-                className="flex items-center gap-3 rounded-xl bg-slate-50 p-2.5 transition hover:bg-teal-50/70 dark:bg-slate-800/70 dark:hover:bg-teal-500/15"
+                className="flex items-center gap-3 rounded-2xl bg-slate-50 p-2.5 transition hover:bg-teal-50/70 dark:bg-white/[0.04] dark:hover:bg-teal-500/15"
               >
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-aletra-gradient text-xs font-bold text-white shadow-sm">
                   {getInitials(profile.full_name)}
@@ -461,7 +461,7 @@ export function AppShell({
       {/* Navigasi Bawah HP (< md) */}
       <nav
         aria-label="Navigasi Bawah"
-        className="fixed bottom-0 left-0 right-0 z-40 border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-6px_20px_rgba(15,23,42,0.07)] backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/95 dark:shadow-[0_-6px_24px_rgba(0,0,0,0.45)] md:hidden"
+        className="fixed bottom-0 left-0 right-0 z-40 border-t border-slate-200/60 bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-6px_20px_rgba(15,23,42,0.06)] backdrop-blur-xl dark:border-white/[0.06] dark:bg-[#0b1120]/95 dark:shadow-[0_-8px_28px_rgba(0,0,0,0.55)] md:hidden"
       >
         <div className="grid h-16 grid-cols-5 items-center gap-0.5 px-1.5">
           {(isManager ? managerMobilePrimary : SALES_NAV).map((item) => {

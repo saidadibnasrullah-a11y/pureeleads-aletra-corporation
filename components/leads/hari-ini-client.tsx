@@ -103,10 +103,10 @@ export function HariIniClient({ leads }: { leads: LeadListItem[] }) {
         key={lead.id}
         className={
           variant === "overdue"
-            ? "border-2 border-red-400 bg-red-50/60 shadow-sm"
+            ? "border-rose-300/80 bg-rose-50/55 shadow-sm dark:border-rose-500/30 dark:bg-rose-500/[0.08]"
             : variant === "missed"
-              ? "border-amber-200 bg-amber-50/40"
-              : "border-border bg-white"
+              ? "border-amber-200/80 bg-amber-50/45 dark:border-amber-500/25 dark:bg-amber-500/[0.07]"
+              : ""
         }
       >
         <CardContent className="space-y-3 p-4">

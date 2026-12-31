@@ -110,49 +110,49 @@ export const LEAD_STAGE_META: Record<
   new_lead: {
     label: "New Lead",
     badgeClass:
-      "bg-sky-100 text-sky-900 border-sky-300 dark:bg-sky-500/20 dark:text-sky-200 dark:border-sky-400/40",
+      "bg-sky-100/90 text-sky-900 dark:bg-sky-500/15 dark:text-sky-300",
     order: 1,
   },
   contacted: {
     label: "Contacted",
     badgeClass:
-      "bg-cyan-100 text-cyan-900 border-cyan-300 dark:bg-cyan-500/20 dark:text-cyan-200 dark:border-cyan-400/40",
+      "bg-cyan-100/90 text-cyan-900 dark:bg-cyan-500/15 dark:text-cyan-300",
     order: 2,
   },
   prospect: {
     label: "Prospect",
     badgeClass:
-      "bg-teal-100 text-teal-900 border-teal-300 dark:bg-teal-500/20 dark:text-teal-200 dark:border-teal-400/40",
+      "bg-teal-100/90 text-teal-900 dark:bg-teal-500/15 dark:text-teal-300",
     order: 3,
   },
   test_drive: {
     label: "Test Drive",
     badgeClass:
-      "bg-indigo-100 text-indigo-900 border-indigo-300 dark:bg-indigo-500/20 dark:text-indigo-200 dark:border-indigo-400/40",
+      "bg-indigo-100/90 text-indigo-900 dark:bg-indigo-500/15 dark:text-indigo-300",
     order: 4,
   },
   hot_prospect: {
     label: "Hot Prospect",
     badgeClass:
-      "bg-amber-100 text-amber-900 border-amber-300 dark:bg-amber-500/20 dark:text-amber-200 dark:border-amber-400/40",
+      "bg-amber-100/90 text-amber-900 dark:bg-amber-500/15 dark:text-amber-300",
     order: 5,
   },
   spk: {
     label: "SPK",
     badgeClass:
-      "bg-emerald-100 text-emerald-900 border-emerald-400 dark:bg-emerald-500/20 dark:text-emerald-200 dark:border-emerald-400/40",
+      "bg-emerald-100/90 text-emerald-900 dark:bg-emerald-500/15 dark:text-emerald-300",
     order: 6,
   },
   do: {
     label: "DO",
     badgeClass:
-      "bg-green-100 text-green-900 border-green-400 dark:bg-green-500/20 dark:text-green-200 dark:border-green-400/40",
+      "bg-green-100/90 text-green-900 dark:bg-green-500/15 dark:text-green-300",
     order: 7,
   },
   lost: {
     label: "Lost",
     badgeClass:
-      "bg-rose-100 text-rose-900 border-rose-300 dark:bg-rose-500/20 dark:text-rose-200 dark:border-rose-400/40",
+      "bg-rose-100/90 text-rose-900 dark:bg-rose-500/15 dark:text-rose-300",
     order: 8,
   },
 };

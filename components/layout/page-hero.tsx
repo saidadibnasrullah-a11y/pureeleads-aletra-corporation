@@ -25,7 +25,7 @@ export function PageHero({
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-2xl bg-aletra-header p-4 text-white shadow-lg shadow-teal-900/15 sm:px-6 sm:py-5",
+        "relative overflow-hidden rounded-2xl bg-aletra-header p-4 text-white shadow-lg shadow-teal-900/15 dark:border dark:border-white/[0.08] dark:shadow-black/40 sm:px-6 sm:py-5",
         className
       )}
     >

@@ -170,7 +170,7 @@ export function ProfileForms({ profile }: { profile: Profile }) {
   return (
     <div className="space-y-4">
       {/* Hero Banner Profil Eksekutif */}
-      <div className="relative overflow-hidden rounded-2xl bg-aletra-header p-5 text-white shadow-lg shadow-teal-950/15 sm:px-6 sm:py-5">
+      <div className="relative overflow-hidden rounded-2xl bg-aletra-header p-5 text-white shadow-lg shadow-teal-950/15 dark:border dark:border-white/[0.08] dark:shadow-black/40 sm:px-6 sm:py-5">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full bg-emerald-400/20 blur-3xl"
@@ -237,11 +237,10 @@ export function ProfileForms({ profile }: { profile: Profile }) {
       {/* 2 Kartu Modern Sejajar (Muat 1 Layar Tanpa Scroll) */}
       <div className="grid gap-4 lg:grid-cols-2">
         {/* Kartu 1: Informasi Akun */}
-        <Card className="flex flex-col overflow-hidden">
-          <div className="h-1 w-full bg-gradient-to-r from-teal-700 via-teal-500 to-emerald-400" />
+        <Card className="flex flex-col">
           <CardHeader className="p-4 pb-2 sm:p-5 sm:pb-3">
             <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-700 ring-1 ring-teal-100">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-700 dark:bg-teal-500/15 dark:text-teal-300">
                 <UserCheck className="h-4 w-4" />
               </div>
               <div>
@@ -267,7 +266,7 @@ export function ProfileForms({ profile }: { profile: Profile }) {
                     <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                     <Input
                       id="fullName"
-                      className="min-h-[40px] bg-slate-50/50 pl-10 focus:bg-white"
+                      className="min-h-[40px] pl-10"
                       disabled={isSavingProfile}
                       {...profileForm.register("fullName")}
                     />
@@ -290,7 +289,7 @@ export function ProfileForms({ profile }: { profile: Profile }) {
                     <AtSign className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                     <Input
                       id="profileUsername"
-                      className="min-h-[40px] bg-slate-50/50 pl-10 focus:bg-white"
+                      className="min-h-[40px] pl-10"
                       autoCapitalize="none"
                       spellCheck={false}
                       disabled={isSavingProfile}
@@ -309,7 +308,7 @@ export function ProfileForms({ profile }: { profile: Profile }) {
                 </div>
               </div>
 
-              <div className="flex items-center justify-between gap-3 border-t border-slate-100 pt-3">
+              <div className="flex items-center justify-between gap-3 pt-2">
                 <span className="hidden text-[11px] text-slate-400 sm:inline">
                   Perubahan langsung diterapkan
                 </span>
@@ -336,11 +335,10 @@ export function ProfileForms({ profile }: { profile: Profile }) {
         </Card>
 
         {/* Kartu 2: Keamanan & Kata Sandi */}
-        <Card className="flex flex-col overflow-hidden">
-          <div className="h-1 w-full bg-gradient-to-r from-slate-800 via-teal-700 to-cyan-600" />
+        <Card className="flex flex-col">
           <CardHeader className="p-4 pb-2 sm:p-5 sm:pb-3">
             <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-700 ring-1 ring-indigo-100">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
                 <ShieldCheck className="h-4 w-4" />
               </div>
               <div>
@@ -371,7 +369,7 @@ export function ProfileForms({ profile }: { profile: Profile }) {
                       id="currentPassword"
                       type={showCurrentPw ? "text" : "password"}
                       placeholder="Masukkan kata sandi saat ini"
-                      className="min-h-[40px] bg-slate-50/50 pl-10 pr-10 focus:bg-white"
+                      className="min-h-[40px] pl-10 pr-10"
                       autoComplete="current-password"
                       disabled={isSavingPassword}
                       {...passwordForm.register("currentPassword")}
@@ -411,7 +409,7 @@ export function ProfileForms({ profile }: { profile: Profile }) {
                         id="newPassword"
                         type={showNewPw ? "text" : "password"}
                         placeholder="Min. 8 karakter"
-                        className="min-h-[40px] bg-slate-50/50 pl-10 pr-9 focus:bg-white"
+                        className="min-h-[40px] pl-10 pr-9"
                         autoComplete="new-password"
                         disabled={isSavingPassword}
                         {...passwordForm.register("newPassword")}
@@ -450,7 +448,7 @@ export function ProfileForms({ profile }: { profile: Profile }) {
                         id="confirmPassword"
                         type={showConfirmPw ? "text" : "password"}
                         placeholder="Ulangi sandi baru"
-                        className="min-h-[40px] bg-slate-50/50 pl-10 pr-9 focus:bg-white"
+                        className="min-h-[40px] pl-10 pr-9"
                         autoComplete="new-password"
                         disabled={isSavingPassword}
                         {...passwordForm.register("confirmPassword")}
@@ -478,7 +476,7 @@ export function ProfileForms({ profile }: { profile: Profile }) {
                 </div>
               </div>
 
-              <div className="flex flex-col gap-2.5 border-t border-slate-100 pt-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+              <div className="flex flex-col gap-2.5 pt-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
                 <div className="flex min-w-0 flex-1 items-center gap-2">
                   {pwStrength.level > 0 ? (
                     <>

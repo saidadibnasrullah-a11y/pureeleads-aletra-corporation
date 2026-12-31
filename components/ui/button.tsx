@@ -10,11 +10,11 @@ const buttonVariants = cva(
         default:
           "bg-aletra-gradient text-white shadow-sm shadow-teal-950/15 hover:brightness-110 hover:shadow-md hover:shadow-teal-950/20",
         secondary:
-          "border border-teal-200/70 bg-secondary text-secondary-foreground hover:bg-teal-100/80 dark:border-teal-500/30 dark:hover:bg-teal-500/25",
+          "bg-secondary text-secondary-foreground hover:bg-teal-100/90 dark:bg-teal-500/15 dark:text-teal-200 dark:hover:bg-teal-500/25",
         outline:
-          "border border-slate-200/90 bg-white text-foreground shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900/80 dark:hover:border-slate-600 dark:hover:bg-slate-800",
+          "border border-slate-200/80 bg-white text-foreground hover:bg-slate-50 dark:border-white/[0.09] dark:bg-white/[0.04] dark:hover:bg-white/[0.08]",
         ghost:
-          "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-slate-100",
+          "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-white/[0.07] dark:hover:text-white",
         destructive:
           "bg-destructive text-destructive-foreground shadow-sm shadow-red-900/10 hover:bg-destructive/90",
       },

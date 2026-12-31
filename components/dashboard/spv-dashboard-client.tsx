@@ -81,23 +81,25 @@ export function SpvDashboardClient({ data }: DashboardProps) {
   const router = useRouter();
   const { theme, mounted } = useTheme();
   const isDark = mounted && theme === "dark";
-  const chartGridStroke = isDark ? "#1e293b" : "#e2e8f0";
-  const chartTickFill = isDark ? "#cbd5e1" : "#334155";
-  const chartCategoryTickFill = isDark ? "#e2e8f0" : "#1e293b";
+  const chartGridStroke = isDark
+    ? "rgba(255, 255, 255, 0.06)"
+    : "rgba(148, 163, 184, 0.22)";
+  const chartTickFill = isDark ? "#94a3b8" : "#475569";
+  const chartCategoryTickFill = isDark ? "#cbd5e1" : "#334155";
   const chartTooltipStyle = isDark
     ? {
-        backgroundColor: "#0f172a",
+        backgroundColor: "#0e1525",
         borderRadius: 12,
-        border: "1px solid #334155",
-        boxShadow: "0 12px 28px -6px rgba(0, 0, 0, 0.55)",
-        color: "#f1f5f9",
+        border: "1px solid rgba(255, 255, 255, 0.09)",
+        boxShadow: "0 16px 36px -8px rgba(0, 0, 0, 0.7)",
+        color: "#f8fafc",
         fontSize: 12,
       }
     : {
         backgroundColor: "#ffffff",
         borderRadius: 12,
-        border: "1px solid #cbd5e1",
-        boxShadow: "0 10px 25px -5px rgba(15, 23, 42, 0.12)",
+        border: "1px solid rgba(148, 163, 184, 0.25)",
+        boxShadow: "0 12px 28px -8px rgba(15, 23, 42, 0.12)",
         color: "#0f172a",
         fontSize: 12,
       };
@@ -166,7 +168,7 @@ export function SpvDashboardClient({ data }: DashboardProps) {
           </div>
 
           <div className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:flex-wrap sm:items-end">
-            <div className="grid w-full grid-cols-2 rounded-xl border border-slate-200 bg-slate-100/90 p-1 sm:inline-flex sm:w-auto">
+            <div className="grid w-full grid-cols-2 rounded-xl bg-slate-100/85 p-1 dark:bg-white/[0.06] sm:inline-flex sm:w-auto">
               <button
                 type="button"
                 onClick={() => {
@@ -175,8 +177,8 @@ export function SpvDashboardClient({ data }: DashboardProps) {
                 }}
                 className={`min-h-[38px] rounded-lg px-3 text-xs font-semibold transition ${
                   mode === "month"
-                    ? "bg-white text-teal-800 shadow-sm"
-                    : "text-slate-600 hover:text-slate-900"
+                    ? "bg-white text-teal-800 shadow-sm dark:bg-teal-500/20 dark:text-teal-200"
+                    : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
                 }`}
               >
                 Per Bulan
@@ -186,8 +188,8 @@ export function SpvDashboardClient({ data }: DashboardProps) {
                 onClick={() => setMode("range")}
                 className={`min-h-[38px] rounded-lg px-3 text-xs font-semibold transition ${
                   mode === "range"
-                    ? "bg-white text-teal-800 shadow-sm"
-                    : "text-slate-600 hover:text-slate-900"
+                    ? "bg-white text-teal-800 shadow-sm dark:bg-teal-500/20 dark:text-teal-200"
+                    : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
                 }`}
               >
                 Rentang Tanggal
@@ -258,18 +260,18 @@ export function SpvDashboardClient({ data }: DashboardProps) {
       <Card
         className={
           data.overdueLeads.length > 0
-            ? "border-red-200/90 border-l-4 border-l-red-500 bg-red-50/40"
-            : "border-slate-200/80 border-l-4 border-l-emerald-600 bg-white"
+            ? "border-rose-200/70 bg-rose-50/60 dark:border-rose-500/20 dark:bg-rose-500/[0.08]"
+            : "border-emerald-200/60 bg-emerald-50/45 dark:border-emerald-500/15 dark:bg-emerald-500/[0.06]"
         }
       >
         <CardHeader className="pb-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-3">
               <div
                 className={
                   data.overdueLeads.length > 0
-                    ? "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-red-100 text-red-600"
-                    : "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700"
+                    ? "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-100 text-rose-600 dark:bg-rose-500/20 dark:text-rose-300"
+                    : "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-100/90 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300"
                 }
               >
                 {data.overdueLeads.length > 0 ? (
@@ -300,7 +302,7 @@ export function SpvDashboardClient({ data }: DashboardProps) {
               <Link
                 key={item.id}
                 href={`/prospek/${item.id}`}
-                className="flex flex-col justify-between gap-2 rounded-xl border border-red-200 bg-white p-3 transition hover:border-red-400 sm:flex-row sm:items-center"
+                className="flex flex-col justify-between gap-2 rounded-xl bg-white/90 p-3 shadow-sm transition hover:bg-white dark:bg-slate-900/70 dark:hover:bg-slate-900 sm:flex-row sm:items-center"
               >
                 <div className="min-w-0">
                   <p className="truncate font-semibold text-foreground">
@@ -315,7 +317,7 @@ export function SpvDashboardClient({ data }: DashboardProps) {
                   </p>
                 </div>
                 <div className="flex shrink-0 items-center gap-2">
-                  <Badge variant="danger" className="bg-red-600 text-white">
+                  <Badge variant="danger" className="bg-rose-600 text-white dark:bg-rose-500 dark:text-white">
                     {formatOverdueLabel(item.created_at, nowMs)}
                   </Badge>
                   <ChevronRight className="h-4 w-4 text-muted-foreground" />
@@ -326,28 +328,28 @@ export function SpvDashboardClient({ data }: DashboardProps) {
         )}
       </Card>
 
-      {/* 6 Kartu Ringkasan (Dapat Diklik ke Halaman Detail Khusus) */}
+      {/* 6 Kartu Ringkasan (Bersih tanpa garis berlebih, Dapat Diklik) */}
       <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3.5 lg:grid-cols-6">
         <Link
           href={buildSummaryHref("total-leads")}
           className="group block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
         >
-          <Card className="h-full cursor-pointer border-t-4 border-t-sky-500 transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-400 hover:shadow-lg hover:shadow-sky-600/10 active:translate-y-0">
-            <CardContent className="p-3.5 sm:p-5">
+          <Card className="h-full cursor-pointer transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-300/80 hover:shadow-lg hover:shadow-sky-500/10 active:translate-y-0 dark:hover:border-sky-400/30 dark:hover:bg-[#131d33]">
+            <CardContent className="p-4 sm:p-5">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-bold tracking-wide text-slate-700">
+                <span className="text-xs font-semibold text-slate-600 dark:text-slate-400">
                   Total Leads
                 </span>
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-100 text-sky-700 ring-1 ring-sky-200">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-sky-100/90 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300">
                   <Users className="h-4 w-4" />
                 </span>
               </div>
-              <p className="mt-3 text-3xl font-extrabold leading-none tracking-tight tabular-nums text-sky-700">
+              <p className="mt-3 text-3xl font-extrabold leading-none tracking-tight tabular-nums text-sky-700 dark:text-sky-300">
                 {data.summary.totalLeads}
               </p>
-              <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-xs font-semibold text-sky-700">
+              <div className="mt-3.5 flex items-center justify-between text-xs font-semibold text-sky-600/90 dark:text-sky-400/90">
                 <span>Lihat rincian</span>
-                <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
               </div>
             </CardContent>
           </Card>
@@ -357,22 +359,22 @@ export function SpvDashboardClient({ data }: DashboardProps) {
           href={buildSummaryHref("total-prospek")}
           className="group block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
         >
-          <Card className="h-full cursor-pointer border-t-4 border-t-teal-500 transition-all duration-200 hover:-translate-y-0.5 hover:border-teal-400 hover:shadow-lg hover:shadow-teal-600/10 active:translate-y-0">
-            <CardContent className="p-3.5 sm:p-5">
+          <Card className="h-full cursor-pointer transition-all duration-200 hover:-translate-y-0.5 hover:border-teal-300/80 hover:shadow-lg hover:shadow-teal-500/10 active:translate-y-0 dark:hover:border-teal-400/30 dark:hover:bg-[#131d33]">
+            <CardContent className="p-4 sm:p-5">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-bold tracking-wide text-slate-700">
+                <span className="text-xs font-semibold text-slate-600 dark:text-slate-400">
                   Total Prospek
                 </span>
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-100 text-teal-700 ring-1 ring-teal-200">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-teal-100/90 text-teal-700 dark:bg-teal-500/15 dark:text-teal-300">
                   <UserCheck className="h-4 w-4" />
                 </span>
               </div>
-              <p className="mt-3 text-3xl font-extrabold leading-none tracking-tight tabular-nums text-slate-900">
+              <p className="mt-3 text-3xl font-extrabold leading-none tracking-tight tabular-nums text-slate-900 dark:text-white">
                 {data.summary.totalProspek}
               </p>
-              <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-xs font-semibold text-teal-700">
+              <div className="mt-3.5 flex items-center justify-between text-xs font-semibold text-teal-600/90 dark:text-teal-400/90">
                 <span>Lihat rincian</span>
-                <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
               </div>
             </CardContent>
           </Card>
@@ -382,22 +384,22 @@ export function SpvDashboardClient({ data }: DashboardProps) {
           href={buildSummaryHref("test-drive")}
           className="group block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
         >
-          <Card className="h-full cursor-pointer border-t-4 border-t-indigo-500 transition-all duration-200 hover:-translate-y-0.5 hover:border-indigo-400 hover:shadow-lg hover:shadow-indigo-600/10 active:translate-y-0">
-            <CardContent className="p-3.5 sm:p-5">
+          <Card className="h-full cursor-pointer transition-all duration-200 hover:-translate-y-0.5 hover:border-indigo-300/80 hover:shadow-lg hover:shadow-indigo-500/10 active:translate-y-0 dark:hover:border-indigo-400/30 dark:hover:bg-[#131d33]">
+            <CardContent className="p-4 sm:p-5">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-bold tracking-wide text-slate-700">
+                <span className="text-xs font-semibold text-slate-600 dark:text-slate-400">
                   Test Drive
                 </span>
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-100 text-indigo-700 ring-1 ring-indigo-200">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-indigo-100/90 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
                   <Car className="h-4 w-4" />
                 </span>
               </div>
-              <p className="mt-3 text-3xl font-extrabold leading-none tracking-tight tabular-nums text-indigo-700">
+              <p className="mt-3 text-3xl font-extrabold leading-none tracking-tight tabular-nums text-indigo-700 dark:text-indigo-300">
                 {data.summary.testDrive}
               </p>
-              <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-xs font-semibold text-indigo-700">
+              <div className="mt-3.5 flex items-center justify-between text-xs font-semibold text-indigo-600/90 dark:text-indigo-400/90">
                 <span>Lihat rincian</span>
-                <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
               </div>
             </CardContent>
           </Card>
@@ -407,22 +409,22 @@ export function SpvDashboardClient({ data }: DashboardProps) {
           href={buildSummaryHref("spk")}
           className="group block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
         >
-          <Card className="h-full cursor-pointer border-t-4 border-t-emerald-500 transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-400 hover:shadow-lg hover:shadow-emerald-600/10 active:translate-y-0">
-            <CardContent className="p-3.5 sm:p-5">
+          <Card className="h-full cursor-pointer transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-300/80 hover:shadow-lg hover:shadow-emerald-500/10 active:translate-y-0 dark:hover:border-emerald-400/30 dark:hover:bg-[#131d33]">
+            <CardContent className="p-4 sm:p-5">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-bold tracking-wide text-slate-700">
+                <span className="text-xs font-semibold text-slate-600 dark:text-slate-400">
                   SPK
                 </span>
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 ring-1 ring-emerald-200">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-emerald-100/90 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
                   <Flame className="h-4 w-4" />
                 </span>
               </div>
-              <p className="mt-3 text-3xl font-extrabold leading-none tracking-tight tabular-nums text-emerald-700">
+              <p className="mt-3 text-3xl font-extrabold leading-none tracking-tight tabular-nums text-emerald-700 dark:text-emerald-300">
                 {data.summary.spk}
               </p>
-              <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-xs font-semibold text-emerald-700">
+              <div className="mt-3.5 flex items-center justify-between text-xs font-semibold text-emerald-600/90 dark:text-emerald-400/90">
                 <span>Lihat rincian</span>
-                <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
               </div>
             </CardContent>
           </Card>
@@ -432,22 +434,22 @@ export function SpvDashboardClient({ data }: DashboardProps) {
           href={buildSummaryHref("do")}
           className="group block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-600"
         >
-          <Card className="h-full cursor-pointer border-t-4 border-t-green-600 transition-all duration-200 hover:-translate-y-0.5 hover:border-green-500 hover:shadow-lg hover:shadow-green-600/10 active:translate-y-0">
-            <CardContent className="p-3.5 sm:p-5">
+          <Card className="h-full cursor-pointer transition-all duration-200 hover:-translate-y-0.5 hover:border-green-300/80 hover:shadow-lg hover:shadow-green-500/10 active:translate-y-0 dark:hover:border-green-400/30 dark:hover:bg-[#131d33]">
+            <CardContent className="p-4 sm:p-5">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-bold tracking-wide text-slate-700">
+                <span className="text-xs font-semibold text-slate-600 dark:text-slate-400">
                   DO
                 </span>
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-green-100 text-green-700 ring-1 ring-green-200">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-green-100/90 text-green-700 dark:bg-green-500/15 dark:text-green-300">
                   <TrendingUp className="h-4 w-4" />
                 </span>
               </div>
-              <p className="mt-3 text-3xl font-extrabold leading-none tracking-tight tabular-nums text-green-700">
+              <p className="mt-3 text-3xl font-extrabold leading-none tracking-tight tabular-nums text-green-700 dark:text-green-300">
                 {data.summary.do}
               </p>
-              <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-xs font-semibold text-green-700">
+              <div className="mt-3.5 flex items-center justify-between text-xs font-semibold text-green-600/90 dark:text-green-400/90">
                 <span>Lihat rincian</span>
-                <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
               </div>
             </CardContent>
           </Card>
@@ -457,22 +459,22 @@ export function SpvDashboardClient({ data }: DashboardProps) {
           href={buildSummaryHref("lost")}
           className="group block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
         >
-          <Card className="h-full cursor-pointer border-t-4 border-t-rose-500 transition-all duration-200 hover:-translate-y-0.5 hover:border-rose-400 hover:shadow-lg hover:shadow-rose-600/10 active:translate-y-0">
-            <CardContent className="p-3.5 sm:p-5">
+          <Card className="h-full cursor-pointer transition-all duration-200 hover:-translate-y-0.5 hover:border-rose-300/80 hover:shadow-lg hover:shadow-rose-500/10 active:translate-y-0 dark:hover:border-rose-400/30 dark:hover:bg-[#131d33]">
+            <CardContent className="p-4 sm:p-5">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-bold tracking-wide text-slate-700">
+                <span className="text-xs font-semibold text-slate-600 dark:text-slate-400">
                   Lost
                 </span>
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-rose-100 text-rose-700 ring-1 ring-rose-200">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-rose-100/90 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300">
                   <XCircle className="h-4 w-4" />
                 </span>
               </div>
-              <p className="mt-3 text-3xl font-extrabold leading-none tracking-tight tabular-nums text-rose-700">
+              <p className="mt-3 text-3xl font-extrabold leading-none tracking-tight tabular-nums text-rose-700 dark:text-rose-300">
                 {data.summary.lost}
               </p>
-              <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-xs font-semibold text-rose-700">
+              <div className="mt-3.5 flex items-center justify-between text-xs font-semibold text-rose-600/90 dark:text-rose-400/90">
                 <span>Lihat rincian</span>
-                <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
               </div>
             </CardContent>
           </Card>
@@ -480,12 +482,11 @@ export function SpvDashboardClient({ data }: DashboardProps) {
       </div>
 
       {/* Pencapaian Tim vs Target Bulanan */}
-      <Card className="overflow-hidden">
-        <div className="h-1 w-full bg-gradient-to-r from-teal-700 via-teal-500 to-emerald-400" />
+      <Card>
         <CardHeader className="pb-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-700 ring-1 ring-teal-100">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-700 dark:bg-teal-500/15 dark:text-teal-300">
                 <Target className="h-4 w-4" />
               </span>
               <div>
@@ -507,17 +508,17 @@ export function SpvDashboardClient({ data }: DashboardProps) {
         <CardContent className="space-y-4">
           <div>
             <div className="mb-2 flex items-center justify-between text-sm">
-              <span className="font-medium text-slate-600">
+              <span className="font-medium text-slate-600 dark:text-slate-400">
                 Target Utama DO:{" "}
-                <strong className="font-bold tabular-nums text-slate-900">
+                <strong className="font-bold tabular-nums text-slate-900 dark:text-white">
                   {data.teamTarget.actualDo} / {data.teamTarget.targetDo} unit
                 </strong>
               </span>
-              <span className="rounded-full bg-teal-50 px-2.5 py-0.5 text-xs font-bold tabular-nums text-teal-800 ring-1 ring-teal-200/70">
+              <span className="rounded-full bg-teal-50 px-2.5 py-0.5 text-xs font-bold tabular-nums text-teal-800 dark:bg-teal-500/15 dark:text-teal-300">
                 {data.teamTarget.pctDo}%
               </span>
             </div>
-            <div className="h-3 w-full overflow-hidden rounded-full bg-slate-100 ring-1 ring-inset ring-slate-200/60">
+            <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-white/[0.07]">
               <div
                 className="h-full rounded-full bg-aletra-gradient transition-all duration-500"
                 style={{ width: `${Math.min(100, data.teamTarget.pctDo)}%` }}
@@ -559,10 +560,12 @@ export function SpvDashboardClient({ data }: DashboardProps) {
                   data={data.charts.byStage}
                   margin={{ top: 8, right: 12, left: -16, bottom: 28 }}
                 >
-                  <CartesianGrid strokeDasharray="3 3" stroke={chartGridStroke} />
+                  <CartesianGrid vertical={false} strokeDasharray="3 3" stroke={chartGridStroke} />
                   <XAxis
                     dataKey="stage"
                     height={52}
+                    axisLine={false}
+                    tickLine={false}
                     tick={{ fontSize: 11, fill: chartTickFill, fontWeight: 500 }}
                     interval={0}
                     angle={-25}
@@ -570,9 +573,11 @@ export function SpvDashboardClient({ data }: DashboardProps) {
                   />
                   <YAxis
                     allowDecimals={false}
+                    axisLine={false}
+                    tickLine={false}
                     tick={{ fontSize: 11, fill: chartTickFill, fontWeight: 500 }}
                   />
-                  <Tooltip contentStyle={chartTooltipStyle} />
+                  <Tooltip contentStyle={chartTooltipStyle} cursor={{ fill: isDark ? "rgba(255,255,255,0.04)" : "rgba(15,23,42,0.04)" }} />
                   <Bar dataKey="total" name="Jumlah" fill={isDark ? "#14b8a6" : "#0d9488"} radius={[8, 8, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
@@ -605,10 +610,12 @@ export function SpvDashboardClient({ data }: DashboardProps) {
                       <stop offset="95%" stopColor="#06b6d4" stopOpacity={0.06} />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke={chartGridStroke} />
-                  <XAxis dataKey="label" tick={{ fontSize: 11, fill: chartTickFill, fontWeight: 500 }} />
+                  <CartesianGrid vertical={false} strokeDasharray="3 3" stroke={chartGridStroke} />
+                  <XAxis dataKey="label" axisLine={false} tickLine={false} tick={{ fontSize: 11, fill: chartTickFill, fontWeight: 500 }} />
                   <YAxis
                     allowDecimals={false}
+                    axisLine={false}
+                    tickLine={false}
                     tick={{ fontSize: 11, fill: chartTickFill, fontWeight: 500 }}
                   />
                   <Tooltip contentStyle={chartTooltipStyle} />
@@ -646,19 +653,23 @@ export function SpvDashboardClient({ data }: DashboardProps) {
                   layout="vertical"
                   margin={{ top: 8, right: 20, left: 16, bottom: 8 }}
                 >
-                  <CartesianGrid strokeDasharray="3 3" stroke={chartGridStroke} />
+                  <CartesianGrid horizontal={false} strokeDasharray="3 3" stroke={chartGridStroke} />
                   <XAxis
                     type="number"
                     allowDecimals={false}
+                    axisLine={false}
+                    tickLine={false}
                     tick={{ fontSize: 11, fill: chartTickFill, fontWeight: 500 }}
                   />
                   <YAxis
                     type="category"
                     dataKey="name"
                     width={112}
+                    axisLine={false}
+                    tickLine={false}
                     tick={{ fontSize: 11, fill: chartCategoryTickFill, fontWeight: 500 }}
                   />
-                  <Tooltip contentStyle={chartTooltipStyle} />
+                  <Tooltip contentStyle={chartTooltipStyle} cursor={{ fill: isDark ? "rgba(255,255,255,0.04)" : "rgba(15,23,42,0.04)" }} />
                   <Bar dataKey="total" name="Prospek" fill={isDark ? "#22d3ee" : "#0891b2"} radius={[0, 8, 8, 0]} />
                 </BarChart>
               </ResponsiveContainer>
@@ -686,19 +697,23 @@ export function SpvDashboardClient({ data }: DashboardProps) {
                   layout="vertical"
                   margin={{ top: 8, right: 20, left: 16, bottom: 8 }}
                 >
-                  <CartesianGrid strokeDasharray="3 3" stroke={chartGridStroke} />
+                  <CartesianGrid horizontal={false} strokeDasharray="3 3" stroke={chartGridStroke} />
                   <XAxis
                     type="number"
                     allowDecimals={false}
+                    axisLine={false}
+                    tickLine={false}
                     tick={{ fontSize: 11, fill: chartTickFill, fontWeight: 500 }}
                   />
                   <YAxis
                     type="category"
                     dataKey="name"
                     width={112}
+                    axisLine={false}
+                    tickLine={false}
                     tick={{ fontSize: 11, fill: chartCategoryTickFill, fontWeight: 500 }}
                   />
-                  <Tooltip contentStyle={chartTooltipStyle} />
+                  <Tooltip contentStyle={chartTooltipStyle} cursor={{ fill: isDark ? "rgba(255,255,255,0.04)" : "rgba(15,23,42,0.04)" }} />
                   <Bar dataKey="total" name="Lost" fill={isDark ? "#fb7185" : "#e11d48"} radius={[0, 8, 8, 0]} />
                 </BarChart>
               </ResponsiveContainer>
