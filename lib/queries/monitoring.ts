@@ -12,6 +12,7 @@ export interface DashboardFilterInput {
 }
 
 export type DashboardSummaryCategory =
+  | "total-leads"
   | "total-prospek"
   | "test-drive"
   | "spk"
@@ -20,13 +21,14 @@ export type DashboardSummaryCategory =
 
 export const DASHBOARD_SUMMARY_CATEGORY_STAGE: Record<
   DashboardSummaryCategory,
-  LeadStage | null
+  LeadStage[] | null
 > = {
-  "total-prospek": null,
-  "test-drive": "test_drive",
-  spk: "spk",
-  do: "do",
-  lost: "lost",
+  "total-leads": null,
+  "total-prospek": ["prospect", "hot_prospect"],
+  "test-drive": ["test_drive"],
+  spk: ["spk"],
+  do: ["do"],
+  lost: ["lost"],
 };
 
 export interface DashboardSummaryLeadItem {
@@ -172,8 +174,8 @@ export async function getDashboardSummaryCategoryData(
     .lte("created_at", period.endIso)
     .order("created_at", { ascending: false });
 
-  if (stageFilter) {
-    query = query.eq("stage", stageFilter);
+  if (stageFilter && stageFilter.length > 0) {
+    query = query.in("stage", stageFilter);
   }
 
   const { data, error } = await query;
@@ -446,6 +448,7 @@ export async function getSpvDashboardData(input: DashboardFilterInput) {
     },
     summary: {
       totalLeads: periodLeads.length,
+      totalProspek: stageCounts.prospect + stageCounts.hot_prospect,
       testDrive: stageCounts.test_drive,
       spk: stageCounts.spk,
       do: stageCounts.do,

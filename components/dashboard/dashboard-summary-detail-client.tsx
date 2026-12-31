@@ -12,6 +12,7 @@ import {
   Search,
   TrendingUp,
   User,
+  UserCheck,
   Users,
   XCircle,
 } from "lucide-react";
@@ -46,13 +47,22 @@ interface CategoryMeta {
 
 const CATEGORY_LIST: CategoryMeta[] = [
   {
+    slug: "total-leads",
+    title: "Total Leads",
+    shortLabel: "Total Leads",
+    description: "Seluruh data leads masuk (semua tahap) pada periode yang dipilih.",
+    accentText: "text-sky-700",
+    accentBg: "bg-sky-50 border-sky-200",
+    icon: Users,
+  },
+  {
     slug: "total-prospek",
     title: "Total Prospek",
     shortLabel: "Total Prospek",
-    description: "Seluruh prospek masuk (aktif) pada periode yang dipilih.",
+    description: "Daftar calon pelanggan pada tahap Prospect dan Hot Prospect.",
     accentText: "text-teal-700",
     accentBg: "bg-teal-50 border-teal-200",
-    icon: Users,
+    icon: UserCheck,
   },
   {
     slug: "test-drive",

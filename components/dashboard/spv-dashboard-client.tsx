@@ -9,6 +9,7 @@ import {
   Flame,
   Target,
   TrendingUp,
+  UserCheck,
   Users,
   XCircle,
 } from "lucide-react";
@@ -51,6 +52,7 @@ interface DashboardProps {
     };
     summary: {
       totalLeads: number;
+      totalProspek: number;
       testDrive: number;
       spk: number;
       do: number;
@@ -105,7 +107,13 @@ export function SpvDashboardClient({ data }: DashboardProps) {
   };
 
   const buildSummaryHref = (
-    kategori: "total-prospek" | "test-drive" | "spk" | "do" | "lost"
+    kategori:
+      | "total-leads"
+      | "total-prospek"
+      | "test-drive"
+      | "spk"
+      | "do"
+      | "lost"
   ) => {
     const params = new URLSearchParams();
     params.set("mode", data.filter.mode);
@@ -295,8 +303,33 @@ export function SpvDashboardClient({ data }: DashboardProps) {
         )}
       </Card>
 
-      {/* 5 Kartu Ringkasan (Dapat Diklik ke Halaman Detail Khusus) */}
-      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3.5 lg:grid-cols-5">
+      {/* 6 Kartu Ringkasan (Dapat Diklik ke Halaman Detail Khusus) */}
+      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3.5 lg:grid-cols-6">
+        <Link
+          href={buildSummaryHref("total-leads")}
+          className="group block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+        >
+          <Card className="h-full cursor-pointer border-t-4 border-t-sky-500 transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-400 hover:shadow-lg hover:shadow-sky-600/10 active:translate-y-0">
+            <CardContent className="p-3.5 sm:p-5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-bold tracking-wide text-slate-700">
+                  Total Leads
+                </span>
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-100 text-sky-700 ring-1 ring-sky-200">
+                  <Users className="h-4 w-4" />
+                </span>
+              </div>
+              <p className="mt-3 text-3xl font-extrabold leading-none tracking-tight tabular-nums text-sky-700">
+                {data.summary.totalLeads}
+              </p>
+              <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-xs font-semibold text-sky-700">
+                <span>Lihat rincian</span>
+                <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+              </div>
+            </CardContent>
+          </Card>
+        </Link>
+
         <Link
           href={buildSummaryHref("total-prospek")}
           className="group block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
@@ -308,11 +341,11 @@ export function SpvDashboardClient({ data }: DashboardProps) {
                   Total Prospek
                 </span>
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-100 text-teal-700 ring-1 ring-teal-200">
-                  <Users className="h-4 w-4" />
+                  <UserCheck className="h-4 w-4" />
                 </span>
               </div>
               <p className="mt-3 text-3xl font-extrabold leading-none tracking-tight tabular-nums text-slate-900">
-                {data.summary.totalLeads}
+                {data.summary.totalProspek}
               </p>
               <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-xs font-semibold text-teal-700">
                 <span>Lihat rincian</span>
@@ -399,7 +432,7 @@ export function SpvDashboardClient({ data }: DashboardProps) {
 
         <Link
           href={buildSummaryHref("lost")}
-          className="group col-span-2 block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 sm:col-span-1"
+          className="group block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
         >
           <Card className="h-full cursor-pointer border-t-4 border-t-rose-500 transition-all duration-200 hover:-translate-y-0.5 hover:border-rose-400 hover:shadow-lg hover:shadow-rose-600/10 active:translate-y-0">
             <CardContent className="p-3.5 sm:p-5">
