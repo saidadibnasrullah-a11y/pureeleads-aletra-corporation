@@ -28,6 +28,7 @@ import {
   YAxis,
 } from "recharts";
 import { AutoRefresh } from "@/components/layout/auto-refresh";
+import { useTheme } from "@/components/theme/theme-provider";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -78,6 +79,28 @@ interface DashboardProps {
 
 export function SpvDashboardClient({ data }: DashboardProps) {
   const router = useRouter();
+  const { theme, mounted } = useTheme();
+  const isDark = mounted && theme === "dark";
+  const chartGridStroke = isDark ? "#1e293b" : "#e2e8f0";
+  const chartTickFill = isDark ? "#cbd5e1" : "#334155";
+  const chartCategoryTickFill = isDark ? "#e2e8f0" : "#1e293b";
+  const chartTooltipStyle = isDark
+    ? {
+        backgroundColor: "#0f172a",
+        borderRadius: 12,
+        border: "1px solid #334155",
+        boxShadow: "0 12px 28px -6px rgba(0, 0, 0, 0.55)",
+        color: "#f1f5f9",
+        fontSize: 12,
+      }
+    : {
+        backgroundColor: "#ffffff",
+        borderRadius: 12,
+        border: "1px solid #cbd5e1",
+        boxShadow: "0 10px 25px -5px rgba(15, 23, 42, 0.12)",
+        color: "#0f172a",
+        fontSize: 12,
+      };
   const [mode, setMode] = useState<"month" | "range">(data.filter.mode);
   const [month, setMonth] = useState(data.filter.month);
   const [dateFrom, setDateFrom] = useState(data.filter.dateFrom);
@@ -536,28 +559,21 @@ export function SpvDashboardClient({ data }: DashboardProps) {
                   data={data.charts.byStage}
                   margin={{ top: 8, right: 12, left: -16, bottom: 28 }}
                 >
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                  <CartesianGrid strokeDasharray="3 3" stroke={chartGridStroke} />
                   <XAxis
                     dataKey="stage"
                     height={52}
-                    tick={{ fontSize: 11, fill: "#334155", fontWeight: 500 }}
+                    tick={{ fontSize: 11, fill: chartTickFill, fontWeight: 500 }}
                     interval={0}
                     angle={-25}
                     textAnchor="end"
                   />
                   <YAxis
                     allowDecimals={false}
-                    tick={{ fontSize: 11, fill: "#334155", fontWeight: 500 }}
+                    tick={{ fontSize: 11, fill: chartTickFill, fontWeight: 500 }}
                   />
-                  <Tooltip
-                    contentStyle={{
-                      borderRadius: 12,
-                      border: "1px solid #cbd5e1",
-                      boxShadow: "0 10px 25px -5px rgba(15, 23, 42, 0.12)",
-                      fontSize: 12,
-                    }}
-                  />
-                  <Bar dataKey="total" name="Jumlah" fill="#0d9488" radius={[8, 8, 0, 0]} />
+                  <Tooltip contentStyle={chartTooltipStyle} />
+                  <Bar dataKey="total" name="Jumlah" fill={isDark ? "#14b8a6" : "#0d9488"} radius={[8, 8, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             )}
@@ -589,25 +605,18 @@ export function SpvDashboardClient({ data }: DashboardProps) {
                       <stop offset="95%" stopColor="#06b6d4" stopOpacity={0.06} />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                  <XAxis dataKey="label" tick={{ fontSize: 11, fill: "#334155", fontWeight: 500 }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke={chartGridStroke} />
+                  <XAxis dataKey="label" tick={{ fontSize: 11, fill: chartTickFill, fontWeight: 500 }} />
                   <YAxis
                     allowDecimals={false}
-                    tick={{ fontSize: 11, fill: "#334155", fontWeight: 500 }}
+                    tick={{ fontSize: 11, fill: chartTickFill, fontWeight: 500 }}
                   />
-                  <Tooltip
-                    contentStyle={{
-                      borderRadius: 12,
-                      border: "1px solid #cbd5e1",
-                      boxShadow: "0 10px 25px -5px rgba(15, 23, 42, 0.12)",
-                      fontSize: 12,
-                    }}
-                  />
+                  <Tooltip contentStyle={chartTooltipStyle} />
                   <Area
                     type="monotone"
                     dataKey="total"
                     name="Prospek Masuk"
-                    stroke="#059669"
+                    stroke={isDark ? "#34d399" : "#059669"}
                     strokeWidth={2.5}
                     fill="url(#trendGrad)"
                   />
@@ -637,27 +646,20 @@ export function SpvDashboardClient({ data }: DashboardProps) {
                   layout="vertical"
                   margin={{ top: 8, right: 20, left: 16, bottom: 8 }}
                 >
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                  <CartesianGrid strokeDasharray="3 3" stroke={chartGridStroke} />
                   <XAxis
                     type="number"
                     allowDecimals={false}
-                    tick={{ fontSize: 11, fill: "#334155", fontWeight: 500 }}
+                    tick={{ fontSize: 11, fill: chartTickFill, fontWeight: 500 }}
                   />
                   <YAxis
                     type="category"
                     dataKey="name"
                     width={112}
-                    tick={{ fontSize: 11, fill: "#1e293b", fontWeight: 500 }}
+                    tick={{ fontSize: 11, fill: chartCategoryTickFill, fontWeight: 500 }}
                   />
-                  <Tooltip
-                    contentStyle={{
-                      borderRadius: 12,
-                      border: "1px solid #cbd5e1",
-                      boxShadow: "0 10px 25px -5px rgba(15, 23, 42, 0.12)",
-                      fontSize: 12,
-                    }}
-                  />
-                  <Bar dataKey="total" name="Prospek" fill="#0891b2" radius={[0, 8, 8, 0]} />
+                  <Tooltip contentStyle={chartTooltipStyle} />
+                  <Bar dataKey="total" name="Prospek" fill={isDark ? "#22d3ee" : "#0891b2"} radius={[0, 8, 8, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             )}
@@ -684,27 +686,20 @@ export function SpvDashboardClient({ data }: DashboardProps) {
                   layout="vertical"
                   margin={{ top: 8, right: 20, left: 16, bottom: 8 }}
                 >
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                  <CartesianGrid strokeDasharray="3 3" stroke={chartGridStroke} />
                   <XAxis
                     type="number"
                     allowDecimals={false}
-                    tick={{ fontSize: 11, fill: "#334155", fontWeight: 500 }}
+                    tick={{ fontSize: 11, fill: chartTickFill, fontWeight: 500 }}
                   />
                   <YAxis
                     type="category"
                     dataKey="name"
                     width={112}
-                    tick={{ fontSize: 11, fill: "#1e293b", fontWeight: 500 }}
+                    tick={{ fontSize: 11, fill: chartCategoryTickFill, fontWeight: 500 }}
                   />
-                  <Tooltip
-                    contentStyle={{
-                      borderRadius: 12,
-                      border: "1px solid #cbd5e1",
-                      boxShadow: "0 10px 25px -5px rgba(15, 23, 42, 0.12)",
-                      fontSize: 12,
-                    }}
-                  />
-                  <Bar dataKey="total" name="Lost" fill="#e11d48" radius={[0, 8, 8, 0]} />
+                  <Tooltip contentStyle={chartTooltipStyle} />
+                  <Bar dataKey="total" name="Lost" fill={isDark ? "#fb7185" : "#e11d48"} radius={[0, 8, 8, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             )}

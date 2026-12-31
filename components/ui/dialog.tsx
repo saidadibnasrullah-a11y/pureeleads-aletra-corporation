@@ -39,7 +39,7 @@ export function ModalDialog({
         aria-hidden="true"
         onClick={onClose}
       />
-      <div className="animate-pop-in relative z-10 w-full max-w-lg rounded-t-3xl border border-slate-200/80 bg-white p-5 shadow-2xl shadow-slate-950/15 sm:rounded-2xl sm:p-6">
+      <div className="animate-pop-in relative z-10 w-full max-w-lg rounded-t-3xl border border-slate-200/80 bg-white p-5 shadow-2xl shadow-slate-950/15 dark:border-slate-800 dark:bg-slate-900 dark:shadow-black/50 sm:rounded-2xl sm:p-6">
         <div className="mb-4 flex items-start justify-between gap-3">
           <div>
             <h2 id="modal-title" className="text-lg font-semibold text-foreground">

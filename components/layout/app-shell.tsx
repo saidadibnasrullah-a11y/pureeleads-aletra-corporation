@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { BrandLogo } from "./brand-logo";
 import { AppFooter } from "./app-footer";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
 import {
   getProfileRoleLabel,
   getRoleHomePath,
@@ -102,7 +103,8 @@ export function AppShell({
             <BrandLogo />
           </Link>
 
-          <div className="flex shrink-0 items-center">
+          <div className="flex shrink-0 items-center gap-2">
+            <ThemeToggle variant="header" showLabel />
             <Link
               href="/profil"
               className="flex min-h-[38px] items-center gap-1.5 rounded-full border border-white/30 bg-white/15 py-1 pl-1 pr-2.5 text-xs font-medium text-white backdrop-blur-sm transition hover:bg-white/25 sm:min-h-[40px] sm:gap-2.5 sm:pl-1.5 sm:pr-3"
@@ -123,9 +125,9 @@ export function AppShell({
 
       <div className="flex w-full flex-1">
         {/* Menu Samping Desktop (md ke atas) */}
-        <aside className="hidden w-64 shrink-0 border-r border-slate-200 bg-white px-3.5 py-6 md:flex md:flex-col md:justify-between">
+        <aside className="hidden w-64 shrink-0 border-r border-slate-200 bg-white px-3.5 py-6 dark:border-slate-800 dark:bg-slate-900/90 md:flex md:flex-col md:justify-between">
           <div>
-            <p className="mb-2.5 px-3 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-500">
+            <p className="mb-2.5 px-3 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">
               Menu Utama
             </p>
             <nav aria-label="Menu Utama" className="space-y-1">
@@ -140,7 +142,7 @@ export function AppShell({
                       "group flex min-h-[42px] items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-all duration-150",
                       active
                         ? "bg-aletra-gradient text-white shadow-md shadow-teal-600/20"
-                        : "text-slate-700 hover:bg-teal-50/80 hover:text-teal-900"
+                        : "text-slate-700 hover:bg-teal-50/80 hover:text-teal-900 dark:text-slate-300 dark:hover:bg-teal-500/15 dark:hover:text-teal-200"
                     )}
                   >
                     <Icon
@@ -148,7 +150,7 @@ export function AppShell({
                         "h-4 w-4 shrink-0 transition-colors",
                         active
                           ? "text-white"
-                          : "text-slate-500 group-hover:text-teal-700"
+                          : "text-slate-500 group-hover:text-teal-700 dark:text-slate-400 dark:group-hover:text-teal-300"
                       )}
                     />
                     <span>{item.label}</span>
@@ -158,14 +160,14 @@ export function AppShell({
             </nav>
           </div>
 
-          <div className="mt-6 rounded-2xl border border-teal-200/80 bg-teal-50/60 p-3.5">
+          <div className="mt-6 rounded-2xl border border-teal-200/80 bg-teal-50/60 p-3.5 dark:border-teal-500/25 dark:bg-teal-500/10">
             <div className="flex items-center gap-2">
               <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 ring-4 ring-emerald-500/20" />
-              <span className="text-xs font-bold tracking-tight text-slate-900">
+              <span className="text-xs font-bold tracking-tight text-slate-900 dark:text-slate-100">
                 Dealer Aletra Puri
               </span>
             </div>
-            <p className="mt-1 text-[11px] font-medium leading-relaxed text-slate-600">
+            <p className="mt-1 text-[11px] font-medium leading-relaxed text-slate-600 dark:text-slate-400">
               Sistem pemantauan prospek &amp; kinerja cabang real-time.
             </p>
           </div>
@@ -187,8 +189,8 @@ export function AppShell({
 
       {/* Menu Bawah Lainnya untuk Admin/SPV di HP */}
       {isManager && moreOpen && (
-        <div className="fixed inset-0 z-50 flex flex-col justify-end bg-slate-950/45 backdrop-blur-sm md:hidden">
-          <div className="rounded-t-3xl border-t border-slate-200 bg-white p-5 pb-7 shadow-2xl">
+        <div className="fixed inset-0 z-50 flex flex-col justify-end bg-slate-950/60 backdrop-blur-sm md:hidden">
+          <div className="rounded-t-3xl border-t border-slate-200 bg-white p-5 pb-7 shadow-2xl dark:border-slate-800 dark:bg-slate-900">
             <div className="mb-3.5 flex items-center justify-between">
               <span className="text-sm font-bold tracking-tight text-foreground">
                 Menu Lainnya
@@ -214,11 +216,11 @@ export function AppShell({
                     className={cn(
                       "flex min-h-[48px] items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-sm font-medium transition-colors",
                       active
-                        ? "border-teal-600 bg-teal-50/90 font-semibold text-teal-950"
-                        : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+                        ? "border-teal-600 bg-teal-50/90 font-semibold text-teal-950 dark:border-teal-400/60 dark:bg-teal-500/20 dark:text-teal-200"
+                        : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-800/70 dark:text-slate-200 dark:hover:bg-slate-800"
                     )}
                   >
-                    <Icon className="h-4 w-4 shrink-0 text-teal-700" />
+                    <Icon className="h-4 w-4 shrink-0 text-teal-700 dark:text-teal-300" />
                     <span>{item.label}</span>
                   </Link>
                 );
@@ -231,7 +233,7 @@ export function AppShell({
       {/* Navigasi Bawah HP (< md) */}
       <nav
         aria-label="Navigasi Bawah"
-        className="fixed bottom-0 left-0 right-0 z-40 border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-6px_20px_rgba(15,23,42,0.07)] backdrop-blur-md md:hidden"
+        className="fixed bottom-0 left-0 right-0 z-40 border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-6px_20px_rgba(15,23,42,0.07)] backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/95 dark:shadow-[0_-6px_24px_rgba(0,0,0,0.45)] md:hidden"
       >
         <div className="grid h-16 grid-cols-5 items-center gap-0.5 px-1.5">
           {(isManager ? managerMobilePrimary : SALES_NAV).map((item) => {
@@ -244,14 +246,16 @@ export function AppShell({
                 className={cn(
                   "flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-xl px-1 text-[10px] font-semibold transition-all",
                   active
-                    ? "bg-teal-50 text-teal-800"
-                    : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                    ? "bg-teal-50 text-teal-800 dark:bg-teal-500/20 dark:text-teal-200"
+                    : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
                 )}
               >
                 <Icon
                   className={cn(
                     "h-5 w-5",
-                    active ? "text-teal-600" : "text-slate-500"
+                    active
+                      ? "text-teal-600 dark:text-teal-300"
+                      : "text-slate-500 dark:text-slate-400"
                   )}
                 />
                 <span className="max-w-full truncate">{item.label}</span>
@@ -266,16 +270,16 @@ export function AppShell({
               className={cn(
                 "flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-xl px-1 text-[10px] font-semibold transition-all",
                 managerMobileMore.some((i) => isActive(i.href))
-                  ? "bg-teal-50 text-teal-800"
-                  : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                  ? "bg-teal-50 text-teal-800 dark:bg-teal-500/20 dark:text-teal-200"
+                  : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
               )}
             >
               <Menu
                 className={cn(
                   "h-5 w-5",
                   managerMobileMore.some((i) => isActive(i.href))
-                    ? "text-teal-600"
-                    : "text-slate-500"
+                    ? "text-teal-600 dark:text-teal-300"
+                    : "text-slate-500 dark:text-slate-400"
                 )}
               />
               <span>Lainnya</span>
