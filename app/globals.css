@@ -432,9 +432,64 @@
   animation: aletra-float-reverse 15s ease-in-out infinite;
 }
 
+@keyframes aletra-twinkle {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes aletra-sun-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes aletra-toggle-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+.animate-twinkle {
+  animation: aletra-twinkle 2.4s ease-in-out infinite;
+}
+
+.animate-twinkle-delay {
+  animation: aletra-twinkle 2.8s ease-in-out 0.9s infinite;
+}
+
+.animate-sun-spin {
+  animation: aletra-sun-spin 16s linear infinite;
+}
+
+.animate-toggle-ring {
+  animation: aletra-toggle-ring 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.ease-spring {
+  transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-float-slow,
-  .animate-float-reverse {
+  .animate-float-reverse,
+  .animate-twinkle,
+  .animate-twinkle-delay,
+  .animate-sun-spin,
+  .animate-toggle-ring {
     animation: none;
   }
 }
