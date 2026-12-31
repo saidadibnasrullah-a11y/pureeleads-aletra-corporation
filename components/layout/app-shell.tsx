@@ -206,12 +206,12 @@ export function AppShell({
       </header>
 
       <div className="flex w-full flex-1">
-        {/* Sidebar Desktop Animasi (Lipat ↔ Lebar + Tooltip + Hover Slide) */}
+        {/* Sidebar Desktop Animasi (Lipat ↔ Lebar + Tooltip + Hover Slide, Tanpa Scroll) */}
         <aside
           aria-label="Sidebar Menu Utama"
           className={cn(
-            "relative hidden shrink-0 border-r border-slate-200 bg-white/95 backdrop-blur-md transition-[width] duration-300 ease-out dark:border-slate-800 dark:bg-slate-900/95 md:sticky md:top-16 md:flex md:h-[calc(100vh-4rem)] md:flex-col md:justify-between",
-            sidebarCollapsed ? "w-[78px] px-2.5 py-5" : "w-64 px-3.5 py-5"
+            "relative hidden shrink-0 border-r border-slate-200 bg-white/95 backdrop-blur-md transition-[width] duration-300 ease-out dark:border-slate-800 dark:bg-slate-900/95 md:sticky md:top-16 md:flex md:h-[calc(100vh-4rem)] md:flex-col",
+            sidebarCollapsed ? "w-[78px] px-2.5 py-4" : "w-64 px-3.5 py-4"
           )}
         >
           {/* Tombol bulat animasi di tepi sidebar */}
@@ -220,7 +220,7 @@ export function AppShell({
             onClick={toggleDesktopSidebar}
             aria-label={sidebarCollapsed ? "Perlebar sidebar" : "Lipat sidebar"}
             title={sidebarCollapsed ? "Perlebar Sidebar" : "Lipat Sidebar"}
-            className="ease-spring absolute -right-3.5 top-6 z-20 flex h-7 w-7 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-md transition-all duration-300 hover:scale-110 hover:border-teal-400 hover:text-teal-700 active:scale-95 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-teal-400 dark:hover:text-teal-300"
+            className="ease-spring absolute -right-3.5 top-5 z-20 flex h-7 w-7 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-md transition-all duration-300 hover:scale-110 hover:border-teal-400 hover:text-teal-700 active:scale-95 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-teal-400 dark:hover:text-teal-300"
           >
             <ChevronLeft
               className={cn(
@@ -230,15 +230,10 @@ export function AppShell({
             />
           </button>
 
-          <div
-            className={cn(
-              "min-h-0 flex-1",
-              sidebarCollapsed ? "overflow-visible" : "overflow-y-auto pr-0.5"
-            )}
-          >
+          <div className="min-h-0 flex-1 overflow-visible">
             <div
               className={cn(
-                "mb-3 flex items-center overflow-hidden transition-all duration-300",
+                "mb-2.5 flex items-center overflow-hidden transition-all duration-300",
                 sidebarCollapsed ? "justify-center px-0" : "justify-between px-3"
               )}
             >
@@ -257,7 +252,7 @@ export function AppShell({
               )}
             </div>
 
-            <nav aria-label="Menu Utama" className="space-y-1.5">
+            <nav aria-label="Menu Utama" className="space-y-1">
               {navItems.map((item) => {
                 const Icon = item.icon;
                 const active = isActive(item.href);
@@ -266,10 +261,10 @@ export function AppShell({
                     key={item.href}
                     href={item.href}
                     className={cn(
-                      "group relative flex min-h-[44px] items-center rounded-xl text-sm font-semibold transition-all duration-200 ease-out",
+                      "group relative flex min-h-[40px] items-center rounded-xl text-sm font-semibold transition-all duration-200 ease-out",
                       sidebarCollapsed
                         ? "justify-center px-0"
-                        : "gap-3 px-3.5 py-2.5",
+                        : "gap-3 px-3.5 py-2",
                       active
                         ? "bg-aletra-gradient text-white shadow-md shadow-teal-600/25"
                         : "text-slate-700 hover:bg-teal-50/90 hover:text-teal-900 dark:text-slate-300 dark:hover:bg-teal-500/15 dark:hover:text-teal-200",
@@ -280,7 +275,7 @@ export function AppShell({
                     <span
                       aria-hidden="true"
                       className={cn(
-                        "ease-spring absolute left-0 top-1/2 h-6 w-1 -translate-y-1/2 rounded-r-full bg-white/95 transition-all duration-300",
+                        "ease-spring absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-r-full bg-white/95 transition-all duration-300",
                         active
                           ? "scale-y-100 opacity-100"
                           : "scale-y-0 opacity-0"
@@ -325,33 +320,6 @@ export function AppShell({
                 );
               })}
             </nav>
-          </div>
-
-          {/* Kartu info cabang di bawah sidebar */}
-          <div
-            className={cn(
-              "mt-4 overflow-hidden rounded-2xl border border-teal-200/80 bg-teal-50/60 transition-all duration-300 dark:border-teal-500/25 dark:bg-teal-500/10",
-              sidebarCollapsed ? "p-2.5" : "p-3.5"
-            )}
-          >
-            <div
-              className={cn(
-                "flex items-center",
-                sidebarCollapsed ? "justify-center" : "gap-2"
-              )}
-            >
-              <span className="h-2.5 w-2.5 shrink-0 animate-pulse rounded-full bg-emerald-500 ring-4 ring-emerald-500/20" />
-              {!sidebarCollapsed && (
-                <span className="truncate text-xs font-bold tracking-tight text-slate-900 dark:text-slate-100">
-                  Dealer Aletra Puri
-                </span>
-              )}
-            </div>
-            {!sidebarCollapsed && (
-              <p className="mt-1 text-[11px] font-medium leading-relaxed text-slate-600 dark:text-slate-400">
-                Sistem pemantauan prospek &amp; kinerja cabang real-time.
-              </p>
-            )}
           </div>
         </aside>
 
@@ -430,12 +398,12 @@ export function AppShell({
               </Link>
             </div>
 
-            {/* Daftar Menu dengan Staggered Entrance Animation */}
-            <div className="flex-1 overflow-y-auto px-3 py-4">
-              <p className="mb-2.5 px-3 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">
+            {/* Daftar Menu dengan Staggered Entrance Animation (Tanpa Scroll) */}
+            <div className="flex-1 overflow-hidden px-3 py-3">
+              <p className="mb-2 px-3 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">
                 Menu Utama
               </p>
-              <nav aria-label="Navigasi Sidebar Mobile" className="space-y-1.5">
+              <nav aria-label="Navigasi Sidebar Mobile" className="space-y-1">
                 {navItems.map((item, idx) => {
                   const Icon = item.icon;
                   const active = isActive(item.href);
@@ -450,7 +418,7 @@ export function AppShell({
                           : "0ms",
                       }}
                       className={cn(
-                        "group relative flex min-h-[46px] items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-all duration-300 ease-out",
+                        "group relative flex min-h-[42px] items-center gap-3 rounded-xl px-3.5 py-2 text-sm font-semibold transition-all duration-300 ease-out",
                         mobileSidebarOpen
                           ? "translate-x-0 opacity-100"
                           : "-translate-x-4 opacity-0",
@@ -462,7 +430,7 @@ export function AppShell({
                       <span
                         aria-hidden="true"
                         className={cn(
-                          "absolute left-0 top-1/2 h-6 w-1 -translate-y-1/2 rounded-r-full bg-white/95 transition-transform duration-300",
+                          "absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-r-full bg-white/95 transition-transform duration-300",
                           active ? "scale-y-100" : "scale-y-0"
                         )}
                       />
@@ -485,21 +453,6 @@ export function AppShell({
                   );
                 })}
               </nav>
-            </div>
-          </div>
-
-          {/* Footer info cabang di bawah drawer */}
-          <div className="shrink-0 border-t border-slate-200/80 p-3.5 dark:border-slate-800">
-            <div className="rounded-2xl border border-teal-200/80 bg-teal-50/60 p-3 dark:border-teal-500/25 dark:bg-teal-500/10">
-              <div className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-emerald-500 ring-4 ring-emerald-500/20" />
-                <span className="text-xs font-bold tracking-tight text-slate-900 dark:text-slate-100">
-                  Dealer Aletra Puri
-                </span>
-              </div>
-              <p className="mt-1 text-[11px] font-medium leading-relaxed text-slate-600 dark:text-slate-400">
-                Sistem pemantauan prospek &amp; kinerja cabang real-time.
-              </p>
             </div>
           </div>
         </aside>
