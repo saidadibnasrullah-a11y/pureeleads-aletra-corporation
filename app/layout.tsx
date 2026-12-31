@@ -16,8 +16,11 @@ export const metadata: Metadata = {
     "Sistem pemantauan prospek dan kinerja Sales dealer mobil listrik Aletra Puri.",
   manifest: "/manifest.webmanifest",
   icons: {
-    icon: "/icons/icon-192.png",
-    apple: "/icons/icon-192.png",
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/pureeleads-icon-transparent.svg", type: "image/svg+xml" },
+    ],
+    apple: "/apple-touch-icon.png",
   },
   appleWebApp: {
     capable: true,
